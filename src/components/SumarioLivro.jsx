@@ -6,7 +6,7 @@
 // fotos das páginas vão para o espaço privado dela (ou para este aparelho, sem conta).
 import { useEffect, useMemo, useState } from 'react';
 import { apagarFotosSumario, linkFotoSumario, salvarFotosSumario } from '../lib/remoto.js';
-import { faixaDe } from '../lib/sumario.js';
+import { escreverFaixas, faixaDe, juntarFaixas, lerFaixas, progressoDoSumario, tirarFaixa } from '../lib/sumario.js';
 
 const chaveObra = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
 const fmtData = (d) => (d ? new Date(d).toLocaleDateString('pt-BR') : '');
@@ -124,6 +124,7 @@ export default function SumarioLivro({ obra, setObra, sumarios, setPrefs, aoEsco
         obra: nome,
         itens: rascunho.itens,
         origem: rascunho.origem,
+        lidas: juntarFaixas([...(antigo?.lidas || []), ...(rascunho.lidas || [])]),
         folhas: rascunho.folhas.map((f, i) => ({ ref: refs[i], largura: f.largura, altura: f.altura, pdfPagina: f.pdfPagina })),
         em: new Date().toISOString(),
       };
@@ -152,6 +153,45 @@ export default function SumarioLivro({ obra, setObra, sumarios, setPrefs, aoEsco
     apagarFotosSumario((sumAtual.folhas || []).map((f) => f.ref).filter(Boolean)).catch(() => {});
     setAviso(null);
     setAberto(false);
+  };
+
+  // ----- páginas já lidas -----
+  // O texto do campo vale na hora (a marcação ✓ aparece enquanto você digita); vai para a
+  // conta quando você sai do campo ou aperta Enter.
+  // a edição vale só para o sumário em que foi feita: trocar de livro não carrega o texto junto
+  const chaveAtual = rascunho ? '#rascunho' : chaveObra(obra);
+  const [edicao, setEdicao] = useState(null); // { chave, texto }
+  const textoLidas = edicao?.chave === chaveAtual ? edicao.texto : null;
+  const setTextoLidas = (texto) => setEdicao(texto == null ? null : { chave: chaveAtual, texto });
+  const [qtdLidas, setQtdLidas] = useState('');
+  const faixasGuardadas = useMemo(() => atual?.lidas || [], [atual]);
+  const faixas = useMemo(() => (textoLidas != null ? lerFaixas(textoLidas) : faixasGuardadas), [textoLidas, faixasGuardadas]);
+  const prog = useMemo(() => progressoDoSumario(atual?.itens || [], faixas), [atual, faixas]);
+
+  const guardarLidas = (novas, aviso = null) => {
+    const lidas = juntarFaixas(novas);
+    if (rascunho) setRascunho({ ...rascunho, lidas });
+    else if (sumAtual) setPrefs({ sumarios: { ...sumarios, [chaveObra(obra)]: { ...sumAtual, lidas, lidasEm: new Date().toISOString() } } });
+    setTextoLidas(null);
+    if (aviso) setAviso({ ok: true, texto: aviso });
+  };
+  const confirmarTexto = () => { if (textoLidas != null) guardarLidas(lerFaixas(textoLidas)); };
+
+  // "Já li 189 páginas": conta a partir da primeira página do sumário
+  const inicioLivro = prog.ini || 1;
+  const qtd = Math.max(0, Math.floor(Number(qtdLidas) || 0));
+  const registrarQtd = () => {
+    if (!qtd) return;
+    const fim = inicioLivro + qtd - 1;
+    guardarLidas([...faixas, [inicioLivro, fim]], `✓ Registrado: ${qtd} páginas lidas (páginas ${inicioLivro} a ${fim}).`);
+    setQtdLidas('');
+  };
+
+  const alternarLido = (i) => {
+    const x = prog.itens[i];
+    if (!x || x.ini == null) return;
+    if (x.situacao === 'lido') guardarLidas(tirarFaixa(faixas, x.ini, x.fim));
+    else guardarLidas([...faixas, [x.ini, x.fim]]);
   };
 
   const removerItem = (i) => {
@@ -245,6 +285,38 @@ export default function SumarioLivro({ obra, setObra, sumarios, setPrefs, aoEsco
             </p>
           )}
 
+          {prog.itensTotal > 0 && (
+            <div className="sum-progresso">
+              <div className="linha entre" style={{ gap: 6 }}>
+                <b>📈 Progresso do livro: {prog.pct}%</b>
+                <span className="sub peq">{prog.lidas} de {prog.total} páginas · {prog.itensLidos} de {prog.itensTotal} itens lidos</span>
+              </div>
+              <div className="sum-barra" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={prog.pct} aria-label="Progresso do livro">
+                <div style={{ width: `${prog.pct}%` }} />
+              </div>
+              <div className="filtros" style={{ marginTop: 8 }}>
+                <label className="campo">Páginas já lidas
+                  <input type="text" value={textoLidas ?? escreverFaixas(faixasGuardadas)} placeholder="Ex.: 15-120, 130, 140-189"
+                    onChange={(e) => setTextoLidas(e.target.value)} onBlur={confirmarTexto}
+                    onKeyDown={(e) => { if (e.key === 'Enter') confirmarTexto(); }} />
+                </label>
+                <label className="campo">Ou: já li quantas páginas desde o começo?
+                  <span className="linha" style={{ gap: 6, flexWrap: 'nowrap' }}>
+                    <input type="text" inputMode="numeric" value={qtdLidas} placeholder="Ex.: 189" style={{ maxWidth: 110 }}
+                      onChange={(e) => setQtdLidas(e.target.value.replace(/\D/g, ''))}
+                      onKeyDown={(e) => { if (e.key === 'Enter') registrarQtd(); }} />
+                    <button type="button" className="btn peq" disabled={!qtd} onClick={registrarQtd}>Registrar</button>
+                  </span>
+                </label>
+              </div>
+              <p className="sub peq" style={{ margin: '2px 0 0' }}>
+                {qtd ? `= páginas ${inicioLivro} a ${inicioLivro + qtd - 1} do livro (a contagem começa na página ${inicioLivro}, onde o sumário começa).`
+                  : 'Use os números impressos nas páginas do livro. Cada capítulo com todas as páginas lidas ganha "✓ lido" no sumário. As leituras em voz alta guardadas também entram aqui sozinhas.'}
+                {textoLidas != null && ' Saia do campo ou aperte Enter para guardar.'}
+              </p>
+            </div>
+          )}
+
           {aberto && (
             <>
               {temFotos && (
@@ -261,7 +333,7 @@ export default function SumarioLivro({ obra, setObra, sumarios, setPrefs, aoEsco
               {temFotos && vista === 'livro' ? (
                 <>
                   <p className="sub peq" style={{ margin: '0 0 6px' }}>
-                    Clique na linha do capítulo que você vai ler. A linha escolhida ganha um contorno e o sinal ✓.
+                    Clique na linha do capítulo que você vai ler. A linha escolhida ganha um contorno e o sinal ▶; as já lidas mostram ✓ lido na margem.
                   </p>
                   <div className="sum-folhas">
                     {atual.folhas.map((f, fi) => (
@@ -273,13 +345,15 @@ export default function SumarioLivro({ obra, setObra, sumarios, setPrefs, aoEsco
                           <button
                             key={i}
                             type="button"
-                            className={`sum-alvo${escolhido === i ? ' escolhido' : ''}`}
+                            className={`sum-alvo${escolhido === i ? ' escolhido' : ''}${prog.itens[i]?.situacao === 'lido' ? ' lido' : ''}`}
                             style={{ left: `${it.caixa.x * 100}%`, top: `${it.caixa.y * 100}%`, width: `${it.caixa.w * 100}%`, height: `${it.caixa.h * 100}%` }}
                             onClick={() => escolher(i)}
-                            aria-label={`Vou ler: ${it.titulo}${it.pagina != null ? `, página ${it.pagina}` : ''}`}
+                            aria-label={`Vou ler: ${it.titulo}${it.pagina != null ? `, página ${it.pagina}` : ''}${prog.itens[i]?.situacao === 'lido' ? ' (já lido)' : ''}`}
                             title={`${it.titulo}${it.pagina != null ? ` · p. ${it.pagina}` : ''}`}
                           >
-                            {escolhido === i && <span className="sum-ok">✓ escolhido</span>}
+                            {escolhido === i ? <span className="sum-ok">▶ vou ler</span>
+                              : prog.itens[i]?.situacao === 'lido' ? <span className="sum-ok sum-lido">✓ lido</span>
+                                : prog.itens[i]?.situacao === 'parcial' ? <span className="sum-ok sum-parcial">◐ {Math.round((prog.itens[i].lidas / prog.itens[i].total) * 100)}%</span> : null}
                           </button>
                         ) : null))}
                       </div>
@@ -305,6 +379,14 @@ export default function SumarioLivro({ obra, setObra, sumarios, setPrefs, aoEsco
                           <span className="sum-pontos" aria-hidden="true" />
                           <span className="sum-pag">{it.pagina ?? ''}</span>
                         </button>
+                        {prog.itens[i]?.ini != null && (
+                          <button type="button" className={`btn peq sum-marca ${prog.itens[i].situacao}`} onClick={() => alternarLido(i)}
+                            aria-label={prog.itens[i].situacao === 'lido' ? `Desmarcar "${it.titulo}" como lido` : `Marcar "${it.titulo}" como lido`}
+                            title={prog.itens[i].situacao === 'lido' ? 'Clique para desmarcar' : `Marcar as páginas ${prog.itens[i].ini} a ${prog.itens[i].fim} como lidas`}>
+                            {prog.itens[i].situacao === 'lido' ? '✓ lido'
+                              : prog.itens[i].situacao === 'parcial' ? `◐ ${Math.round((prog.itens[i].lidas / prog.itens[i].total) * 100)}%` : '○ ler'}
+                          </button>
+                        )}
                         <button className="btn peq" onClick={() => removerItem(i)} aria-label={`Tirar "${it.titulo}" do sumário`}>✕</button>
                       </div>
                     );

@@ -13,6 +13,7 @@ import {
 import { getModo } from '../lib/store.js';
 import * as sessao from '../lib/sessaoLeitura.js';
 import SumarioLivro from './SumarioLivro.jsx';
+import { juntarFaixas } from '../lib/sumario.js';
 import { TEXTO_GRAVACAO, emMB, suporteGravacao } from '../lib/gravadorAudio.js';
 import { CONFIANCA_MINIMA, TEXTO_SUPORTE, contarPalavras, porMinuto, suporteVoz } from '../lib/vozLeitura.js';
 
@@ -20,6 +21,7 @@ const LIMIAR_MIN = 2;
 const LIMIAR_MAX = 120;
 const ATALHOS_LIMIAR = [3, 6, 10, 20, 30];
 
+const chaveSumario = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
 const dois = (n) => String(n).padStart(2, '0');
 export const fmtTempo = (seg) => {
   const s = Math.max(0, Math.round(seg));
@@ -157,6 +159,13 @@ export default function LeituraVoz({ ctx }) {
         if (st.audio && comConta) await anexarAudioLeitura(st.idRemoto, st.audio);
       } else {
         await salvarLeitura({ ...dados, audio: comConta ? st.audio : null });
+      }
+      // as páginas desta leitura entram no progresso do sumário do livro
+      const sum = (prefs.sumarios || {})[chaveSumario(st.cfg.obra)];
+      const pi = Number(st.cfg.paginaIni);
+      const pf = Number(st.cfg.paginaFim) || pi;
+      if (sum && pi > 0 && pf >= pi) {
+        setPrefs({ sumarios: { ...prefs.sumarios, [chaveSumario(st.cfg.obra)]: { ...sum, lidas: juntarFaixas([...(sum.lidas || []), [pi, pf]]), lidasEm: new Date().toISOString() } } });
       }
       let baixa = null;
       if (st.segLidos >= 1) {

@@ -422,8 +422,8 @@ mark { background: #ffe082; color: #000; border-radius: 2px; }
 .sum-alvo:hover, .sum-alvo:focus-visible { border-color: #2457d6; background: rgba(36, 87, 214, 0.12); outline: none; }
 .sum-alvo.escolhido { border: 3px solid #157a3d; background: rgba(21, 122, 61, 0.14); }
 .sum-ok {
-  position: absolute; right: 2px; top: 50%; transform: translateY(-50%);
-  background: #157a3d; color: #fff; font-size: 0.75rem; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+  position: absolute; left: calc(100% + 2px); top: 50%; transform: translateY(-50%); white-space: nowrap;
+  background: #157a3d; color: #fff; font-size: 0.7rem; font-weight: 700; padding: 1px 6px; border-radius: 999px;
 }
 .sum-papel { background: #fff; color: #1b1f2a; border: 1px solid var(--borda); border-radius: 6px; padding: 8px 4px; max-height: 60vh; overflow-y: auto; font-family: Georgia, 'Times New Roman', serif; }
 .sum-item { display: flex; align-items: center; gap: 6px; border-radius: 4px; padding-right: 4px; }
@@ -437,3 +437,13 @@ mark { background: #ffe082; color: #000; border-radius: 2px; }
 .sum-titulo { min-width: 0; }
 .sum-pontos { flex: 1; border-bottom: 2px dotted #9aa1ad; min-width: 12px; transform: translateY(-4px); }
 .sum-pag { font-variant-numeric: tabular-nums; }
+
+.sum-progresso { margin: 8px 0; padding: 10px 12px; border: 1px solid var(--borda); border-radius: 10px; background: var(--pri-claro); }
+.sum-barra { height: 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--borda); overflow: hidden; margin-top: 6px; }
+.sum-barra > div { height: 100%; background: var(--ok); transition: width 0.3s; }
+.sum-alvo.lido { background: rgba(21, 122, 61, 0.08); }
+.sum-ok.sum-lido { background: #157a3d; }
+.sum-ok.sum-parcial { background: #8a5a00; }
+.sum-item .btn.peq.sum-marca { min-width: 64px; font-weight: 700; }
+.sum-item .btn.peq.sum-marca.lido { background: #e3f5ea; color: #157a3d; border-color: #157a3d; }
+.sum-item .btn.peq.sum-marca.parcial { background: #fff4d6; color: #8a5a00; border-color: #8a5a00; }
