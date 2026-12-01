@@ -12,11 +12,10 @@ import {
 } from '../lib/remoto.js';
 import { getModo } from '../lib/store.js';
 import * as sessao from '../lib/sessaoLeitura.js';
-import { analisarSumario, faixaDe } from '../lib/sumario.js';
+import SumarioLivro from './SumarioLivro.jsx';
 import { TEXTO_GRAVACAO, emMB, suporteGravacao } from '../lib/gravadorAudio.js';
 import { CONFIANCA_MINIMA, TEXTO_SUPORTE, contarPalavras, porMinuto, suporteVoz } from '../lib/vozLeitura.js';
 
-const PAGINAS_SUMARIO = 60;
 const LIMIAR_MIN = 2;
 const LIMIAR_MAX = 120;
 const ATALHOS_LIMIAR = [3, 6, 10, 20, 30];
@@ -30,7 +29,6 @@ export const fmtTempo = (seg) => {
 };
 const fmtDH = (d) => (d ? new Date(d).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—');
 const horaCurta = (t) => new Date(t).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-const chaveObra = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
 const duvidoso = (t) => typeof t.confianca === 'number' && t.confianca < CONFIANCA_MINIMA;
 
 // Trecho que o navegador ouviu com pouca certeza. Nunca marcamos só pela cor: quem não
@@ -51,7 +49,9 @@ export default function LeituraVoz({ ctx }) {
   const salvo = prefs.leituraVoz || {};
   const [materia, setMateria] = useState(salvo.materia || materias[0] || '');
   const [assunto, setAssunto] = useState('');
-  const [obra, setObra] = useState(salvo.obra || '');
+  // sem livro escolhido, abre o último sumário salvo
+  const [obra, setObra] = useState(() => salvo.obra || Object.values(prefs.sumarios || {})
+    .filter((x) => x?.itens).sort((a, b) => String(b.em || '').localeCompare(String(a.em || '')))[0]?.obra || '');
   const [paginaIni, setPaginaIni] = useState('');
   const [paginaFim, setPaginaFim] = useState('');
   const [limiar, setLimiar] = useState(salvo.limiar || 6);
@@ -73,10 +73,6 @@ export default function LeituraVoz({ ctx }) {
   const [aberta, setAberta] = useState(null);
   const [recuperavel, setRecuperavel] = useState(null);
 
-  const [carregandoSum, setCarregandoSum] = useState(false);
-  const [progressoSum, setProgressoSum] = useState('');
-  const [avisoSum, setAvisoSum] = useState(null);
-  const [sumAberto, setSumAberto] = useState(false);
 
   const fimRef = useRef(null);
   const suporte = useMemo(suporteVoz, []);
@@ -106,66 +102,10 @@ export default function LeituraVoz({ ctx }) {
   }, [st.trechos, st.parcial, st.fase]);
 
   // ----- sumário do livro -----
-  const sumarios = prefs.sumarios || {};
-  const sumAtual = sumarios[chaveObra(obra)] || null;
-
-  const carregarSumario = async (arquivo) => {
-    if (!arquivo) return;
-    setAvisoSum(null);
-    setCarregandoSum(true);
-    setProgressoSum('Abrindo o PDF…');
-    try {
-      const { sumarioDosMarcadores, textoDoPdf } = await import('../lib/pdf.js');
-      let itens = await sumarioDosMarcadores(arquivo);
-      let origem = 'marcadores';
-      let relatorio = null;
-      if (!itens.length) {
-        setProgressoSum('Sem índice embutido. Procurando a página de sumário…');
-        const linhas = await textoDoPdf(arquivo, (pg, t) => setProgressoSum(`Lendo página ${pg} de ${Math.min(t, PAGINAS_SUMARIO)}…`), PAGINAS_SUMARIO);
-        const r = analisarSumario(linhas);
-        itens = r.itens;
-        relatorio = r.relatorio;
-        origem = 'texto';
-      }
-      if (!itens.length) {
-        setAvisoSum({ ok: false, texto: 'Não encontrei o sumário neste PDF. Ele pode ser um arquivo escaneado (imagem sem texto). Você ainda pode digitar o assunto e as páginas à mão.' });
-        return;
-      }
-      const nome = obra.trim() || arquivo.name.replace(/\.pdf$/i, '');
-      if (!obra.trim()) setObra(nome);
-      setPrefs({ sumarios: { ...sumarios, [chaveObra(nome)]: { obra: nome, itens: itens.slice(0, 400), origem, em: new Date().toISOString() } } });
-      setSumAberto(true);
-      setAvisoSum({
-        ok: true,
-        texto: origem === 'marcadores'
-          ? `✓ ${itens.length} itens lidos do índice do PDF.`
-          : `✓ ${itens.length} itens lidos da página de sumário${relatorio?.descartados ? ` (${relatorio.descartados} linhas descartadas)` : ''}. Confira se ficou certo.`,
-      });
-    } catch (e) {
-      setAvisoSum({ ok: false, texto: `Não foi possível ler o PDF: ${e.message}` });
-    } finally {
-      setCarregandoSum(false);
-      setProgressoSum('');
-    }
-  };
-
-  const escolherItem = (i) => {
-    const it = sumAtual.itens[i];
-    const f = faixaDe(sumAtual.itens, i);
-    setAssunto(it.titulo);
-    setPaginaIni(f.ini);
-    setPaginaFim(f.fim);
-    setSumAberto(false);
-  };
-  const apagarSumario = () => {
-    const resto = { ...sumarios };
-    delete resto[chaveObra(obra)];
-    setPrefs({ sumarios: resto });
-    setAvisoSum(null);
-  };
-  const removerItem = (i) => {
-    const novos = sumAtual.itens.filter((_, j) => j !== i);
-    setPrefs({ sumarios: { ...sumarios, [chaveObra(obra)]: { ...sumAtual, itens: novos } } });
+  const escolherDoSumario = ({ titulo, ini, fim }) => {
+    setAssunto(titulo);
+    setPaginaIni(ini);
+    setPaginaFim(fim);
   };
 
   // ----- começar -----
@@ -414,62 +354,13 @@ export default function LeituraVoz({ ctx }) {
       )}
 
       {!ativo && !revisando && (
-        <div className="card">
-          <div className="linha entre">
-            <b>📑 Sumário do livro</b>
-            {sumAtual && (
-              <button className="btn peq" onClick={() => setSumAberto(!sumAberto)} aria-expanded={sumAberto}>
-                {sumAberto ? 'Esconder' : `Ver os ${sumAtual.itens.length} itens`}
-              </button>
-            )}
-          </div>
-          {!sumAtual && (
-            <>
-              <p className="sub peq">
-                Carregue o PDF do livro e a plataforma lê o sumário. Depois você só clica no
-                capítulo que vai ler, em vez de digitar assunto e páginas toda vez.
-              </p>
-              <label className="btn" style={{ display: 'inline-block', cursor: 'pointer' }}>
-                {carregandoSum ? 'Lendo o PDF…' : '📄 Carregar sumário de um PDF'}
-                <input type="file" accept="application/pdf,.pdf" disabled={carregandoSum}
-                  onChange={(e) => { carregarSumario(e.target.files?.[0]); e.target.value = ''; }} style={{ display: 'none' }} />
-              </label>
-              {carregandoSum && <p className="sub peq" role="status">{progressoSum}</p>}
-            </>
-          )}
-          {sumAtual && (
-            <>
-              <p className="sub peq" style={{ margin: '4px 0' }}>
-                {sumAtual.obra} · {sumAtual.itens.length} itens · {sumAtual.origem === 'marcadores' ? 'lido do índice do PDF' : 'lido da página de sumário'}
-              </p>
-              {sumAberto && (
-                <div style={{ maxHeight: 320, overflowY: 'auto', borderTop: '1px solid var(--borda)', paddingTop: 8 }}>
-                  {sumAtual.itens.map((it, i) => (
-                    <div key={`${it.titulo}-${it.pagina}-${i}`} className="linha entre" style={{ gap: 8, padding: '4px 0', paddingLeft: (it.nivel - 1) * 14 }}>
-                      <span style={{ flex: 1, minWidth: 0, fontWeight: it.nivel === 1 ? 700 : 400 }}>
-                        {it.titulo}{it.pagina != null && <span className="sub peq"> · p. {it.pagina}</span>}
-                      </span>
-                      <button className="btn peq" onClick={() => escolherItem(i)}>Vou ler este</button>
-                      <button className="btn peq" onClick={() => removerItem(i)} aria-label={`Tirar "${it.titulo}" do sumário`}>✕</button>
-                    </div>
-                  ))}
-                </div>
-              )}
-              <div className="linha" style={{ marginTop: 8 }}>
-                <label className="btn peq" style={{ cursor: 'pointer' }}>
-                  Trocar o PDF
-                  <input type="file" accept="application/pdf,.pdf" disabled={carregandoSum} onChange={(e) => { carregarSumario(e.target.files?.[0]); e.target.value = ''; }} style={{ display: 'none' }} />
-                </label>
-                <button className="btn peq perigo" onClick={apagarSumario}>Apagar este sumário</button>
-              </div>
-            </>
-          )}
-          {avisoSum && (
-            <p className="aviso" role="status" style={avisoSum.ok ? { background: 'var(--ok-bg)', color: 'var(--ok)', marginTop: 10 } : { marginTop: 10 }}>
-              {avisoSum.ok ? '' : '✗ '}{avisoSum.texto}
-            </p>
-          )}
-        </div>
+        <SumarioLivro
+          obra={obra}
+          setObra={setObra}
+          sumarios={prefs.sumarios || {}}
+          setPrefs={setPrefs}
+          aoEscolher={escolherDoSumario}
+        />
       )}
 
       {(erro || st.erro) && <p className="aviso" role="alert" style={{ background: 'var(--erro-bg)', color: 'var(--erro)' }}>✗ {erro || st.erro}</p>}

@@ -25,10 +25,13 @@ const PONTINHOS = /[.·•‥…_\s]{4,}\s*\d{1,4}$/;
 // linhas que nunca são item de sumário
 const LIXO = /^(p[áa]gina|p[áa]g\.?|sum[áa]rio|[íi]ndice|conte[úu]do|table of contents)\s*$/i;
 
-const limpar = (t) => String(t || '').replace(/\s+/g, ' ').trim();
+export const limpar = (t) => String(t || '').replace(/\s+/g, ' ').trim();
 
 // "SUMÁRIO" sozinho, "ÍNDICE", números de página soltos
-const ehCabecalho = (t) => LIXO.test(t) || /^\d{1,4}$/.test(t);
+export const ehCabecalho = (t) => LIXO.test(t) || /^\d{1,4}$/.test(t);
+
+// O título "SUMÁRIO" / "ÍNDICE" no alto da página: sinal forte de que a página é o sumário.
+export const ehTituloSumario = (t) => /^(sum[áa]rio|[íi]ndice(\s+geral|\s+sistem[áa]tico)?|conte[úu]do|table of contents)$/i.test(limpar(t));
 
 const soMaiusculas = (t) => {
   const letras = t.replace(/[^\p{L}]/gu, '');
@@ -45,7 +48,7 @@ function nivelDe(titulo) {
 
 // Tira a numeração repetida do começo? Não: ela ajuda a pessoa a se achar no livro.
 // Só tiramos os pontinhos e a página do fim.
-function partir(linha) {
+export function partir(linha) {
   const t = limpar(linha);
   if (!t || t.length > 200 || ehCabecalho(t)) return null;
   const m = /^(.*?)[\s.·•‥…_-]*(\d{1,4})$/.exec(t);

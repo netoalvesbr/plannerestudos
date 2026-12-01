@@ -726,3 +726,90 @@ export async function espacoDasLeituras() {
   if (error) return 0;
   return (data || []).reduce((a, l) => a + (l.audio_bytes || 0), 0);
 }
+
+// ---------- fotos das páginas de sumário (📑 Sumário do livro, na leitura em voz alta) ----------
+// A lista de itens fica nas preferências (pequena, vai junto com a conta). As fotos das páginas
+// do sumário são maiores: com conta vão para o balde privado "sumarios" (014_sumarios.sql);
+// sem conta, ou se o balde ainda não existir, ficam guardadas neste aparelho (IndexedDB).
+const IDB_NOME = 'estudaai-sumarios';
+function idb() {
+  return new Promise((ok, falha) => {
+    if (typeof indexedDB === 'undefined') return falha(new Error('Este navegador não guarda arquivos.'));
+    const r = indexedDB.open(IDB_NOME, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('fotos');
+    r.onsuccess = () => ok(r.result);
+    r.onerror = () => falha(r.error);
+  });
+}
+async function idbFazer(modo, fn) {
+  const db = await idb();
+  return new Promise((ok, falha) => {
+    const tx = db.transaction('fotos', modo);
+    const req = fn(tx.objectStore('fotos'));
+    tx.oncomplete = () => ok(req?.result);
+    tx.onerror = () => falha(tx.error);
+  });
+}
+
+const semBaldeSum = (msg) => /bucket|not found|does not exist/i.test(msg || '');
+
+/** Guarda as fotos e devolve as referências: [{ onde: 'nuvem'|'aparelho', caminho }]. */
+export async function salvarFotosSumario(blobs) {
+  const marca = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  let user = null;
+  if (supabase) user = (await supabase.auth.getUser()).data?.user || null;
+  if (user) {
+    const refs = [];
+    let falhou = null;
+    for (let i = 0; i < blobs.length; i++) {
+      const caminho = `${user.id}/${marca}-${i + 1}.jpg`;
+      const { error } = await supabase.storage.from('sumarios').upload(caminho, blobs[i], { contentType: 'image/jpeg', upsert: false });
+      if (error) {
+        falhou = error;
+        break;
+      }
+      refs.push({ onde: 'nuvem', caminho });
+    }
+    if (!falhou) return { refs, aviso: null };
+    if (refs.length) await supabase.storage.from('sumarios').remove(refs.map((r) => r.caminho));
+    if (!semBaldeSum(falhou.message)) throw new Error(`Não foi possível enviar as páginas do sumário: ${falhou.message}`);
+    // balde ainda não criado: guarda no aparelho para não perder o trabalho
+    const locais = await fotosNoAparelho(blobs, marca);
+    return { refs: locais, aviso: 'As páginas do sumário ficaram só neste aparelho: o espaço delas ainda não foi criado no banco (014_sumarios.sql).' };
+  }
+  return { refs: await fotosNoAparelho(blobs, marca), aviso: null };
+}
+
+async function fotosNoAparelho(blobs, marca) {
+  const refs = blobs.map((_, i) => ({ onde: 'aparelho', caminho: `${marca}-${i + 1}` }));
+  await idbFazer('readwrite', (st) => {
+    blobs.forEach((b, i) => st.put(b, refs[i].caminho));
+    return null;
+  });
+  return refs;
+}
+
+/** Endereço para mostrar a foto. Com conta vale 2 horas; no aparelho, até fechar a página. */
+export async function linkFotoSumario(ref) {
+  if (!ref) return null;
+  if (ref.onde === 'nuvem') {
+    if (!supabase) return null;
+    const { data, error } = await supabase.storage.from('sumarios').createSignedUrl(ref.caminho, 7200);
+    if (error) throw new Error(error.message);
+    return data.signedUrl;
+  }
+  const blob = await idbFazer('readonly', (st) => st.get(ref.caminho));
+  return blob ? URL.createObjectURL(blob) : null;
+}
+
+export async function apagarFotosSumario(refs = []) {
+  const nuvem = refs.filter((r) => r.onde === 'nuvem').map((r) => r.caminho);
+  const aparelho = refs.filter((r) => r.onde === 'aparelho').map((r) => r.caminho);
+  if (nuvem.length && supabase) await supabase.storage.from('sumarios').remove(nuvem);
+  if (aparelho.length) {
+    await idbFazer('readwrite', (st) => {
+      aparelho.forEach((c) => st.delete(c));
+      return null;
+    }).catch(() => {});
+  }
+}
