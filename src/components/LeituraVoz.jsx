@@ -13,6 +13,8 @@ import {
 import { getModo } from '../lib/store.js';
 import * as sessao from '../lib/sessaoLeitura.js';
 import SumarioLivro from './SumarioLivro.jsx';
+import EditorTexto, { TextoLido } from './EditorTexto.jsx';
+import { organizarParagrafos } from '../lib/textoLeitura.js';
 import { juntarFaixas } from '../lib/sumario.js';
 import { TEXTO_GRAVACAO, emMB, suporteGravacao } from '../lib/gravadorAudio.js';
 import { CONFIANCA_MINIMA, TEXTO_SUPORTE, contarPalavras, porMinuto, suporteVoz } from '../lib/vozLeitura.js';
@@ -73,6 +75,8 @@ export default function LeituraVoz({ ctx }) {
   const [espaco, setEspaco] = useState(0);
   const [leituras, setLeituras] = useState([]);
   const [aberta, setAberta] = useState(null);
+  const [editando, setEditando] = useState(null); // { id, texto }
+  const [salvandoTexto, setSalvandoTexto] = useState(false);
   const [recuperavel, setRecuperavel] = useState(null);
 
 
@@ -133,7 +137,7 @@ export default function LeituraVoz({ ctx }) {
 
   // ----- revisão -----
   const trechos = trechosRev || st.trechos;
-  const textoFinal = textoLivre != null ? textoLivre : trechos.map((t) => t.texto).join(' ');
+  const textoFinal = textoLivre != null ? textoLivre : organizarParagrafos('', trechos);
   const palavras = contarPalavras(textoFinal);
   const ritmo = porMinuto(palavras, st.segLidos);
   const segPausado = (st.pausas || []).reduce((a, p) => a + p.segundos, 0);
@@ -222,6 +226,27 @@ export default function LeituraVoz({ ctx }) {
     } catch (e) {
       setErro(e.message);
     }
+  };
+
+  // corrigir o texto de uma leitura já guardada
+  const salvarTextoEditado = async (l) => {
+    setSalvandoTexto(true);
+    setErro(null);
+    try {
+      const texto = editando.texto.trim();
+      const palavrasNovas = contarPalavras(texto);
+      await atualizarLeitura(l.id, {
+        materia: l.materia, assunto: l.assunto, obra: l.obra, paginaIni: l.pagina_ini, paginaFim: l.pagina_fim,
+        texto, palavras: palavrasNovas, segundos: l.segundos,
+      });
+      setLeituras((v) => v.map((x) => (x.id === l.id ? { ...x, texto, palavras: palavrasNovas } : x)));
+      setEditando(null);
+      setAberta(l.id);
+      setAviso('✓ Texto da leitura corrigido e salvo.');
+    } catch (e) {
+      setErro(e.message);
+    }
+    setSalvandoTexto(false);
   };
 
   const ouvir = async (l) => {
@@ -424,7 +449,7 @@ export default function LeituraVoz({ ctx }) {
       {ativo && (
         <div className="card">
           <h3 style={{ marginTop: 0 }}>O que você está lendo</h3>
-          <div style={{ maxHeight: 260, overflowY: 'auto', whiteSpace: 'pre-wrap', lineHeight: 1.8 }}>
+          <div style={{ maxHeight: 260, overflowY: 'auto', whiteSpace: 'pre-wrap', lineHeight: 1.8, textAlign: 'justify', hyphens: 'auto' }} lang="pt-BR">
             {st.trechos.length
               ? st.trechos.map((t, i) => (
                 <span key={`${t.em}-${i}`} style={duvidoso(t) ? estiloDuvida : undefined} title={duvidoso(t) ? 'O navegador não teve certeza deste trecho' : undefined}>
@@ -458,7 +483,7 @@ export default function LeituraVoz({ ctx }) {
 
           {textoLivre == null ? (
             <>
-              <div style={{ lineHeight: 2, marginBottom: 10 }}>
+              <div style={{ lineHeight: 2, marginBottom: 10, textAlign: "justify" }}>
                 {trechos.map((t, i) => (
                   duvidoso(t) ? (
                     <button
@@ -500,12 +525,12 @@ export default function LeituraVoz({ ctx }) {
                   <button className="btn peq" onClick={() => setAbertoAlt(null)}>Fechar</button>
                 </div>
               )}
-              <button className="btn peq" onClick={() => setTextoLivre(textoFinal)}>✏️ Editar o texto inteiro</button>
+              <button className="btn peq" onClick={() => setTextoLivre(textoFinal)}>✏️ Editar o texto (corrigir, tirar repetições, parágrafos)</button>
             </>
           ) : (
             <>
               <p className="sub peq">A marcação em vermelho some quando você edita o texto corrido.</p>
-              <textarea rows={10} value={textoLivre} onChange={(e) => setTextoLivre(e.target.value)} />
+              <EditorTexto valor={textoLivre} aoMudar={setTextoLivre} />
             </>
           )}
 
@@ -554,13 +579,21 @@ export default function LeituraVoz({ ctx }) {
             <button className="btn peq" onClick={() => setAberta(aberta === l.id ? null : l.id)} aria-expanded={aberta === l.id}>
               {aberta === l.id ? 'Esconder o texto' : 'Ver o texto lido'}
             </button>
+            <button className="btn peq" onClick={() => { setEditando({ id: l.id, texto: organizarParagrafos(l.texto || '') }); setAberta(null); }}
+              disabled={editando?.id === l.id}>✏️ Editar o texto</button>
             <button className="btn peq" onClick={() => navigator.clipboard?.writeText(l.texto || '')}>📋 Copiar</button>
             <button className="btn peq perigo" onClick={() => apagar(l)}>Apagar</button>
           </div>
-          {aberta === l.id && (
-            <p style={{ whiteSpace: 'pre-wrap', lineHeight: 1.7, marginBottom: 0, marginTop: 10 }}>
-              {l.texto || <span className="sub">Esta leitura foi guardada sem texto.</span>}
-            </p>
+          {aberta === l.id && editando?.id !== l.id && (
+            <div style={{ marginTop: 10 }}>
+              <TextoLido texto={/\n\s*\n/.test(l.texto || '') ? l.texto : organizarParagrafos(l.texto || '')} vazio="Esta leitura foi guardada sem texto." />
+            </div>
+          )}
+          {editando?.id === l.id && (
+            <div style={{ marginTop: 10 }}>
+              <EditorTexto valor={editando.texto} aoMudar={(t) => setEditando({ id: l.id, texto: t })}
+                aoSalvar={() => salvarTextoEditado(l)} aoCancelar={() => setEditando(null)} salvando={salvandoTexto} />
+            </div>
           )}
         </div>
       ))}

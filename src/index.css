@@ -447,3 +447,9 @@ mark { background: #ffe082; color: #000; border-radius: 2px; }
 .sum-item .btn.peq.sum-marca { min-width: 64px; font-weight: 700; }
 .sum-item .btn.peq.sum-marca.lido { background: #e3f5ea; color: #157a3d; border-color: #157a3d; }
 .sum-item .btn.peq.sum-marca.parcial { background: #fff4d6; color: #8a5a00; border-color: #8a5a00; }
+
+/* texto lido em voz alta: parágrafos justificados, como num livro */
+.texto-lido { text-align: justify; hyphens: auto; -webkit-hyphens: auto; line-height: 1.75; }
+.texto-lido p { margin: 0 0 0.9em; text-indent: 1.5em; }
+.texto-lido p:last-child { margin-bottom: 0; }
+.texto-editavel { width: 100%; line-height: 1.7; text-align: justify; font: inherit; padding: 10px; border-radius: 10px; border: 1px solid var(--borda); background: var(--card); color: var(--txt); }
