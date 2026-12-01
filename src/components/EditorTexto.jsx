@@ -3,15 +3,60 @@
 import { useState } from 'react';
 import { corrigirRepeticoes, lerTopico, organizarParagrafos, paragrafosDe, textoDoTopico } from '../lib/textoLeitura.js';
 
-/** O texto lido, em parágrafos e justificado. */
-export function TextoLido({ texto, vazio = 'Sem texto.' }) {
+/** O texto lido, em parágrafos e justificado. Com tópicos, cada um abre e fecha num clique. */
+export function TextoLido({ texto, vazio = 'Sem texto.', topicosAbertos = false }) {
   const pars = paragrafosDe(texto);
+  // separa em seções: o que vem antes do primeiro tópico e um bloco por tópico
+  const inicio = [];
+  const secoes = [];
+  for (const p of pars) {
+    const t = lerTopico(p);
+    if (t) secoes.push({ titulo: textoDoTopico(t), pars: [] });
+    else if (secoes.length) secoes[secoes.length - 1].pars.push(p);
+    else inicio.push(p);
+  }
+  const [abertos, setAbertos] = useState(() => new Set(topicosAbertos ? secoes.map((_, i) => i) : []));
   if (!pars.length) return <p className="sub">{vazio}</p>;
+
+  const alternar = (i) => setAbertos((v) => {
+    const n = new Set(v);
+    if (n.has(i)) n.delete(i);
+    else n.add(i);
+    return n;
+  });
+  const todosAbertos = secoes.length > 0 && secoes.every((_, i) => abertos.has(i));
+  const palavras = (lista) => lista.join(' ').split(/\s+/).filter(Boolean).length;
+
   return (
     <div className="texto-lido" lang="pt-BR">
-      {pars.map((p, i) => {
-        const t = lerTopico(p);
-        return t ? <h4 key={i} className="topico-lido">{textoDoTopico(t)}</h4> : <p key={i}>{p}</p>;
+      {inicio.map((p, i) => <p key={`i${i}`}>{p}</p>)}
+      {secoes.length > 1 && (
+        <div className="linha entre" style={{ margin: '0 0 6px' }}>
+          <span className="sub peq">{secoes.length} tópicos · clique num tópico para ver o que foi lido nele</span>
+          <button type="button" className="btn peq" onClick={() => setAbertos(todosAbertos ? new Set() : new Set(secoes.map((_, i) => i)))}>
+            {todosAbertos ? '▴ Fechar todos' : '▾ Abrir todos'}
+          </button>
+        </div>
+      )}
+      {secoes.map((sec, i) => {
+        const aberto = abertos.has(i);
+        const id = `topico-${i}-${sec.titulo.length}`;
+        return (
+          <section key={i} className={`secao-topico${aberto ? ' aberta' : ''}`}>
+            <h4 className="topico-lido" style={{ margin: 0 }}>
+              <button type="button" className="topico-botao" onClick={() => alternar(i)} aria-expanded={aberto} aria-controls={id}>
+                <span aria-hidden="true" className="topico-seta">{aberto ? '▾' : '▸'}</span>
+                <span style={{ flex: 1 }}>{sec.titulo}</span>
+                <span className="topico-info">{sec.pars.length ? `${palavras(sec.pars)} palavras` : 'sem texto'} · {aberto ? 'fechar' : 'abrir'}</span>
+              </button>
+            </h4>
+            {aberto && (
+              <div id={id} className="topico-conteudo">
+                {sec.pars.length ? sec.pars.map((p, j) => <p key={j}>{p}</p>) : <p className="sub peq">Nada foi lido depois deste tópico.</p>}
+              </div>
+            )}
+          </section>
+        );
       })}
     </div>
   );
@@ -64,7 +109,7 @@ export default function EditorTexto({ valor, aoMudar, aoSalvar, aoCancelar, salv
         </button>
       </div>
       {verComo
-        ? <div className="card" style={{ marginBottom: 0 }}><TextoLido texto={valor} /></div>
+        ? <div className="card" style={{ marginBottom: 0 }}><TextoLido texto={valor} topicosAbertos /></div>
         : (
           <>
             <textarea rows={14} value={valor} onChange={(e) => aoMudar(e.target.value)} className="texto-editavel"
