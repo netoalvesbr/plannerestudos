@@ -9,8 +9,14 @@ const PAUSA_PARAGRAFO = 4000;   // ms: uma parada maior na leitura costuma ser t
 const limpo = (t) => String(t || '').replace(/[ \t]+/g, ' ').trim();
 
 /** Separa um texto corrido em frases. */
+// pontos que não terminam frase: "7.1", "art. 5º", "inc. II", "p. 15"
+const PONTO_FALSO = '\u2024';
+const ABREVIACOES = /\b(arts?|incs?|al|par|p|p[áa]gs?|fls?|n|cf|ex|sr|sra|dr|dra|prof|profa|min|des|v|vol|ed|obs)\.(?=\s*\S)/gi;
 export function frasesDe(texto) {
-  return (limpo(texto).match(FRASES) || []).map((f) => f.trim()).filter(Boolean);
+  const protegido = limpo(texto)
+    .replace(/(\d)\.(?=\d)/g, `$1${PONTO_FALSO}`)
+    .replace(ABREVIACOES, `$1${PONTO_FALSO}`);
+  return (protegido.match(FRASES) || []).map((f) => f.trim().replaceAll(PONTO_FALSO, '.')).filter(Boolean);
 }
 
 /** Agrupa frases em parágrafos de tamanho razoável. */
@@ -19,6 +25,14 @@ function agrupar(frases) {
   let atual = [];
   let tam = 0;
   for (const f of frases) {
+    const topico = lerTopico(f);
+    if (topico) {
+      if (atual.length) pars.push(atual.join(' '));
+      pars.push(textoDoTopico(topico));
+      atual = [];
+      tam = 0;
+      continue;
+    }
     if (atual.length && (atual.length >= MAX_FRASES || tam + f.length > MAX_PARAGRAFO)) {
       pars.push(atual.join(' '));
       atual = [];
@@ -97,3 +111,84 @@ export function corrigirRepeticoes(texto) {
   });
   return { texto: paragrafosDe(paragrafos.join('\n\n')).join('\n\n'), correcoes };
 }
+
+// ---------------------------------------------------------------- tópicos
+// Quando a pessoa lê "tópico 7.1, poder constituinte", aquilo é título: vira um parágrafo
+// próprio, em negrito e maior. O navegador às vezes escreve os números por extenso
+// ("tópico sete ponto um") ou com vírgula ("7,1"); tudo isso vira "7.1".
+
+const UNIDADES = {
+  zero: 0, um: 1, uma: 1, primeiro: 1, dois: 2, duas: 2, segundo: 2, tres: 3, terceiro: 3, quatro: 4, cinco: 5,
+  seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, onze: 11, doze: 12, treze: 13, catorze: 14, quatorze: 14,
+  quinze: 15, dezesseis: 16, dezessete: 17, dezoito: 18, dezenove: 19,
+};
+const DEZENAS = { vinte: 20, trinta: 30, quarenta: 40, cinquenta: 50, sessenta: 60, setenta: 70, oitenta: 80, noventa: 90 };
+const semAcento = (w) => w.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+
+// lê um número a partir de palavras[i] ("7", "sete", "vinte e um"); devolve [valor, próximo índice]
+function lerNumero(palavras, i) {
+  const w = semAcento(palavras[i] || '');
+  if (/^\d{1,3}$/.test(w)) return [Number(w), i + 1];
+  if (w in UNIDADES) return [UNIDADES[w], i + 1];
+  if (w in DEZENAS) {
+    const e = semAcento(palavras[i + 1] || '');
+    const u = semAcento(palavras[i + 2] || '');
+    if (e === 'e' && u in UNIDADES && UNIDADES[u] < 10) return [DEZENAS[w] + UNIDADES[u], i + 3];
+    return [DEZENAS[w], i + 1];
+  }
+  return null;
+}
+
+const CHAVE_TOPICO = /^(t[óo]picos?|subt[óo]picos?|itens|item|cap[íi]tulos?|se[çc][ãa]o|subse[çc][ãa]o|t[íi]tulo|parte|unidade|m[óo]dulo)$/i;
+const NOMES_CHAVE = { topico: 'Tópico', topicos: 'Tópico', subtopico: 'Subtópico', subtopicos: 'Subtópico', item: 'Item', itens: 'Item', capitulo: 'Capítulo', capitulos: 'Capítulo', secao: 'Seção', subsecao: 'Subseção', titulo: 'Título', parte: 'Parte', unidade: 'Unidade', modulo: 'Módulo' };
+const MAX_PALAVRAS_TITULO = 16;
+
+/**
+ * Se a frase é a leitura de um tópico, devolve { rotulo: 'Tópico 7.1', titulo: 'Poder constituinte' }.
+ * Aceita "Tópico 7.1 poder constituinte", "tópico sete ponto um, poder constituinte",
+ * "7.1 Poder constituinte" e o título marcado à mão com "#" no começo.
+ */
+export function lerTopico(frase) {
+  let t = String(frase || '').trim();
+  const manual = /^#+\s*/.test(t);
+  t = t.replace(/^#+\s*/, '').replace(/[.!?…]+$/, '').trim();
+  if (!t) return null;
+  const palavras = t.replace(/(\d),(\d)/g, '$1.$2').replace(/[–—]/g, ' ').split(/\s+/);
+
+  let i = 0;
+  let chave = null;
+  if (CHAVE_TOPICO.test(palavras[0].replace(/[,:;]$/, ''))) {
+    chave = NOMES_CHAVE[semAcento(palavras[0])] || 'Tópico';
+    i = 1;
+    if (/^(n[º°o]|n[uú]mero)$/i.test(palavras[i] || '')) i++;
+  }
+  // a numeração: "7.1.2", ou "sete ponto um ponto dois"
+  const partes = [];
+  const pedaco = (j) => {
+    const d = /^(\d{1,3}(?:\.\d{1,3})*)\.?,?$/.exec(palavras[j] || '');
+    if (d) return [d[1].split('.').map(Number), j + 1];
+    const n = lerNumero(palavras, j);
+    return n ? [[n[0]], n[1]] : null;
+  };
+  let pd = pedaco(i);
+  while (pd) {
+    partes.push(...pd[0]);
+    i = pd[1];
+    if (semAcento(palavras[i] || '') !== 'ponto') break;
+    pd = pedaco(i + 1);
+    if (!pd) break;
+  }
+  if (!partes.length && !manual) return null;
+  // sem a palavra "tópico", só vale numeração com ponto (7.1), para não pegar frase comum
+  if (!chave && !manual && partes.length < 2) return null;
+
+  const resto = palavras.slice(i).join(' ').replace(/^[\s,:;.\-–—]+/, '').trim();
+  if (resto.split(/\s+/).length > MAX_PALAVRAS_TITULO) return null;
+  const numero = partes.join('.');
+  const rotulo = [chave, numero].filter(Boolean).join(' ');
+  const titulo = resto ? resto.charAt(0).toUpperCase() + resto.slice(1) : '';
+  if (!rotulo && !titulo) return null;
+  return { rotulo, titulo };
+}
+
+export const textoDoTopico = ({ rotulo, titulo }) => [rotulo, titulo].filter(Boolean).join(' – ');

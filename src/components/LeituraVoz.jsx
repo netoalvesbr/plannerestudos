@@ -14,7 +14,7 @@ import { getModo } from '../lib/store.js';
 import * as sessao from '../lib/sessaoLeitura.js';
 import SumarioLivro from './SumarioLivro.jsx';
 import EditorTexto, { TextoLido } from './EditorTexto.jsx';
-import { organizarParagrafos } from '../lib/textoLeitura.js';
+import { lerTopico, organizarParagrafos, textoDoTopico } from '../lib/textoLeitura.js';
 import { juntarFaixas } from '../lib/sumario.js';
 import { TEXTO_GRAVACAO, emMB, suporteGravacao } from '../lib/gravadorAudio.js';
 import { CONFIANCA_MINIMA, TEXTO_SUPORTE, contarPalavras, porMinuto, suporteVoz } from '../lib/vozLeitura.js';
@@ -451,11 +451,13 @@ export default function LeituraVoz({ ctx }) {
           <h3 style={{ marginTop: 0 }}>O que você está lendo</h3>
           <div style={{ maxHeight: 260, overflowY: 'auto', whiteSpace: 'pre-wrap', lineHeight: 1.8, textAlign: 'justify', hyphens: 'auto' }} lang="pt-BR">
             {st.trechos.length
-              ? st.trechos.map((t, i) => (
+              ? st.trechos.map((t, i) => (lerTopico(t.texto) ? (
+                <span key={`${t.em}-${i}`} className="topico-lido">{textoDoTopico(lerTopico(t.texto))}</span>
+              ) : (
                 <span key={`${t.em}-${i}`} style={duvidoso(t) ? estiloDuvida : undefined} title={duvidoso(t) ? 'O navegador não teve certeza deste trecho' : undefined}>
                   {duvidoso(t) ? '⚠ ' : ''}{t.texto}{' '}
                 </span>
-              ))
+              )))
               : <span className="sub">Comece a ler — o texto aparece aqui.</span>}
             {st.parcial && <span className="sub" style={{ fontStyle: 'italic' }}>{st.parcial}…</span>}
             <div ref={fimRef} />
@@ -495,7 +497,9 @@ export default function LeituraVoz({ ctx }) {
                     >
                       ⚠ {t.texto}
                     </button>
-                  ) : <span key={`${t.em}-${i}`}>{t.texto} </span>
+                  ) : lerTopico(t.texto)
+                    ? <span key={`${t.em}-${i}`} className="topico-lido">{textoDoTopico(lerTopico(t.texto))}</span>
+                    : <span key={`${t.em}-${i}`}>{t.texto} </span>
                 ))}
               </div>
               {abertoAlt != null && trechos[abertoAlt] && (

@@ -1,13 +1,20 @@
 // Editor do texto lido em voz alta: corrigir palavras, tirar repetições e organizar em
 // parágrafos. Usado na revisão antes de guardar e nas leituras já guardadas.
 import { useState } from 'react';
-import { corrigirRepeticoes, organizarParagrafos, paragrafosDe } from '../lib/textoLeitura.js';
+import { corrigirRepeticoes, lerTopico, organizarParagrafos, paragrafosDe, textoDoTopico } from '../lib/textoLeitura.js';
 
 /** O texto lido, em parágrafos e justificado. */
 export function TextoLido({ texto, vazio = 'Sem texto.' }) {
   const pars = paragrafosDe(texto);
   if (!pars.length) return <p className="sub">{vazio}</p>;
-  return <div className="texto-lido" lang="pt-BR">{pars.map((p, i) => <p key={i}>{p}</p>)}</div>;
+  return (
+    <div className="texto-lido" lang="pt-BR">
+      {pars.map((p, i) => {
+        const t = lerTopico(p);
+        return t ? <h4 key={i} className="topico-lido">{textoDoTopico(t)}</h4> : <p key={i}>{p}</p>;
+      })}
+    </div>
+  );
 }
 
 export default function EditorTexto({ valor, aoMudar, aoSalvar, aoCancelar, salvando = false }) {
@@ -63,7 +70,7 @@ export default function EditorTexto({ valor, aoMudar, aoSalvar, aoCancelar, salv
             <textarea rows={14} value={valor} onChange={(e) => aoMudar(e.target.value)} className="texto-editavel"
               aria-label="Texto lido (pode editar)" />
             <p className="sub peq" style={{ margin: '4px 0 0' }}>
-              Clique no texto e corrija o que quiser. Para separar parágrafos, deixe uma linha em branco entre eles.
+              Clique no texto e corrija o que quiser. Para separar parágrafos, deixe uma linha em branco entre eles. Quando você lê "tópico 7.1, poder constituinte", ele vira título em negrito; para marcar outro título, comece a linha com #.
             </p>
           </>
         )}

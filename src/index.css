@@ -453,3 +453,10 @@ mark { background: #ffe082; color: #000; border-radius: 2px; }
 .texto-lido p { margin: 0 0 0.9em; text-indent: 1.5em; }
 .texto-lido p:last-child { margin-bottom: 0; }
 .texto-editavel { width: 100%; line-height: 1.7; text-align: justify; font: inherit; padding: 10px; border-radius: 10px; border: 1px solid var(--borda); background: var(--card); color: var(--txt); }
+
+/* tópico lido ("tópico 7.1, poder constituinte"): título do trecho, em negrito e maior */
+.topico-lido {
+  display: block; font-weight: 800; font-size: 1.18em; line-height: 1.35; text-align: left; text-indent: 0;
+  margin: 0.9em 0 0.35em; padding-left: 10px; border-left: 4px solid var(--pri); color: var(--txt);
+}
+.texto-lido .topico-lido:first-child, .topico-lido:first-child { margin-top: 0; }
