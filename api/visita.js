@@ -6,7 +6,8 @@
 // Usa as mesmas variáveis de ambiente do Mercado Pago (já configuradas na Vercel):
 //   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 
-const env = (n) => process.env[n] || '';
+// tira espaços e quebras de linha que às vezes entram ao colar a chave no painel da Vercel
+const env = (n) => (process.env[n] || '').replace(/\s+/g, '');
 const ROBO = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|headless|lighthouse|pingdom|uptime|monitor/i;
 const VISITANTE = /^[a-z0-9-]{8,40}$/i;
 

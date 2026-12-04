@@ -22,7 +22,8 @@ import crypto from 'node:crypto';
 const DIAS_CARENCIA = 3; // atraso na cobrança não derruba o acesso no mesmo dia
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-const env = (nome) => process.env[nome] || '';
+// tira espaços e quebras de linha que às vezes entram ao colar a chave no painel da Vercel
+const env = (nome) => (process.env[nome] || '').replace(/\s+/g, '');
 
 // --- assinatura do aviso -----------------------------------------------------------------
 // O Mercado Pago manda x-signature: ts=...,v1=...  e o manifesto é
