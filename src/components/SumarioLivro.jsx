@@ -88,14 +88,17 @@ export default function SumarioLivro({ obra, setObra, sumarios, setPrefs, aoEsco
         obra: nome, itens: r.itens, folhas: r.folhas, origem: r.origem,
         urls: r.folhas.map((f) => URL.createObjectURL(f.blob)), totalPaginas: r.totalPaginas,
       });
-      setManual(null);
+      // achou a lista (pelo índice do PDF), mas não a página colorida: pede as páginas
+      setManual(r.folhas.length ? null : { ini: '', fim: '', total: r.totalPaginas });
       setAberto(true);
       setVista(r.folhas.length ? 'livro' : 'lista');
       setEscolhido(null);
       const pags = r.folhas.length ? ` nas páginas ${r.folhas[0].pdfPagina}${r.folhas.length > 1 ? ` a ${r.folhas[r.folhas.length - 1].pdfPagina}` : ''} do PDF` : '';
       setAviso({
         ok: true,
-        texto: r.itens.length
+        texto: !r.folhas.length
+          ? `Achei a lista do sumário (${r.itens.length} itens) pelo índice interno do PDF, mas não encontrei sozinho a página de sumário com as cores do livro. Diga abaixo em quais páginas do PDF ela está para eu copiar igual ao livro.`
+          : r.itens.length
           ? `✓ Achei o sumário${pags}: ${r.itens.length} itens. Confira e clique em "Salvar sumário" para guardar.`
           : `✓ Copiei o sumário${pags ? ` (${pags.trim().replace(/^nas /, '')})` : ''}, mas o texto dele não pôde ser lido (PDF escaneado). Dá para salvar e consultar a imagem; o assunto e as páginas você digita.`,
       });
@@ -177,13 +180,24 @@ export default function SumarioLivro({ obra, setObra, sumarios, setPrefs, aoEsco
   };
   const confirmarTexto = () => { if (textoLidas != null) guardarLidas(lerFaixas(textoLidas)); };
 
-  // "Já li 189 páginas": conta a partir da primeira página do sumário
+  // "Parei na página 189": marca como lido do começo do livro até essa página, e desmarca
+  // o que estava marcado depois dela no mesmo trecho seguido (correção de um registro errado).
   const inicioLivro = prog.ini || 1;
-  const qtd = Math.max(0, Math.floor(Number(qtdLidas) || 0));
-  const registrarQtd = () => {
-    if (!qtd) return;
-    const fim = inicioLivro + qtd - 1;
-    guardarLidas([...faixas, [inicioLivro, fim]], `✓ Registrado: ${qtd} páginas lidas (páginas ${inicioLivro} a ${fim}).`);
+  const fimLivro = prog.fim || null;
+  const parada = Math.max(0, Math.floor(Number(qtdLidas) || 0));
+  const bloco = (n) => faixas.find(([a, b]) => a <= n && n <= b);
+  // onde a pessoa parou: fim do trecho lido que começa no início do livro (ou a maior página lida)
+  const paradoEm = (bloco(inicioLivro) || faixas[faixas.length - 1] || [])[1] || null;
+  const registrarParada = () => {
+    if (!parada) return;
+    if (parada < inicioLivro) {
+      setAviso({ ok: false, texto: `O livro começa na página ${inicioLivro} (primeiro item do sumário). Digite uma página a partir dela.` });
+      return;
+    }
+    const b = bloco(parada);
+    const semExcesso = b && b[1] > parada ? tirarFaixa(faixas, parada + 1, b[1]) : faixas;
+    guardarLidas([...semExcesso, [inicioLivro, parada]],
+      `✓ Pronto: você parou na página ${parada}. Ficaram marcadas como lidas as páginas ${inicioLivro} a ${parada}.`);
     setQtdLidas('');
   };
 
@@ -266,6 +280,17 @@ export default function SumarioLivro({ obra, setObra, sumarios, setPrefs, aoEsco
         </div>
       )}
 
+      {!rascunho && sumAtual && !sumAtual.folhas?.length && !carregando && (
+        <div className="aviso" role="status" style={{ background: 'var(--alerta-bg)', color: 'var(--alerta)', marginTop: 10 }}>
+          ⚠ Este sumário está <b>só como lista, sem as cores e o formato do livro</b>
+          {sumAtual.origem === 'marcadores' ? ' (foi lido do índice interno do PDF)' : ' (foi salvo na versão antiga da plataforma)'}.
+          Carregue o PDF de novo para ver o sumário igual ao livro, clicável. As páginas que você já marcou como lidas continuam.
+          <div style={{ marginTop: 8 }}>
+            <BotaoPdf texto="📄 Carregar o PDF de novo" carregando={carregando} aoLer={ler} />
+          </div>
+        </div>
+      )}
+
       {rascunho && (
         <div className="aviso" role="status" style={{ background: 'var(--alerta-bg)', color: 'var(--alerta)', marginTop: 10 }}>
           ⚠ Este sumário ainda <b>não está salvo</b>. Confira e clique em <b>💾 Salvar sumário</b>.
@@ -287,33 +312,45 @@ export default function SumarioLivro({ obra, setObra, sumarios, setPrefs, aoEsco
 
           {prog.itensTotal > 0 && (
             <div className="sum-progresso">
-              <div className="linha entre" style={{ gap: 6 }}>
-                <b>📈 Progresso do livro: {prog.pct}%</b>
-                <span className="sub peq">{prog.lidas} de {prog.total} páginas · {prog.itensLidos} de {prog.itensTotal} itens lidos</span>
-              </div>
+              <b style={{ fontSize: '1.1rem' }}>
+                📍 {paradoEm ? <>Você parou na página <span style={{ fontSize: '1.3rem' }}>{paradoEm}</span>{fimLivro ? ` de ${fimLivro}` : ''}</> : 'Você ainda não marcou nenhuma página lida'}
+              </b>
               <div className="sum-barra" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={prog.pct} aria-label="Progresso do livro">
                 <div style={{ width: `${prog.pct}%` }} />
               </div>
-              <div className="filtros" style={{ marginTop: 8 }}>
-                <label className="campo">Páginas já lidas
-                  <input type="text" value={textoLidas ?? escreverFaixas(faixasGuardadas)} placeholder="Ex.: 15-120, 130, 140-189"
+              <ul className="sum-numeros">
+                <li>📈 <b>{prog.pct}% do livro</b>: {prog.lidas} páginas lidas de {prog.total} (o livro vai da página {inicioLivro} à {fimLivro})</li>
+                <li>✓ <b>{prog.itensLidos} de {prog.itensTotal} tópicos</b> do sumário concluídos</li>
+              </ul>
+
+              <label className="campo" style={{ marginTop: 8 }}>📍 Parei na página
+                <span className="linha" style={{ gap: 6, flexWrap: 'nowrap' }}>
+                  <input type="text" inputMode="numeric" value={qtdLidas} placeholder={paradoEm ? String(paradoEm) : 'Ex.: 189'} style={{ maxWidth: 120 }}
+                    onChange={(e) => setQtdLidas(e.target.value.replace(/\D/g, ''))}
+                    onKeyDown={(e) => { if (e.key === 'Enter') registrarParada(); }} />
+                  <button type="button" className="btn pri" disabled={!parada} onClick={registrarParada}>Salvar</button>
+                </span>
+              </label>
+              <p className="sub peq" style={{ margin: '4px 0 0' }}>
+                {parada
+                  ? (parada < inicioLivro
+                    ? `⚠ O livro começa na página ${inicioLivro}.`
+                    : `Vai marcar como lidas as páginas ${inicioLivro} a ${parada}${fimLivro && parada > fimLivro ? ` (⚠ o sumário vai só até a página ${fimLivro})` : ''}${paradoEm && paradoEm > parada ? ` e desmarcar da ${parada + 1} à ${paradoEm}` : ''}.`)
+                  : 'Digite o número impresso na página em que você parou. Os tópicos do sumário até ela ganham "✓ lido".'}
+              </p>
+
+              <details style={{ marginTop: 8 }}>
+                <summary className="sub">Leu fora de ordem? Marcar páginas soltas</summary>
+                <label className="campo" style={{ marginTop: 6 }}>Páginas lidas (todas)
+                  <input type="text" value={textoLidas ?? escreverFaixas(faixasGuardadas)} placeholder="Ex.: 14-189, 250-260"
                     onChange={(e) => setTextoLidas(e.target.value)} onBlur={confirmarTexto}
                     onKeyDown={(e) => { if (e.key === 'Enter') confirmarTexto(); }} />
                 </label>
-                <label className="campo">Ou: já li quantas páginas desde o começo?
-                  <span className="linha" style={{ gap: 6, flexWrap: 'nowrap' }}>
-                    <input type="text" inputMode="numeric" value={qtdLidas} placeholder="Ex.: 189" style={{ maxWidth: 110 }}
-                      onChange={(e) => setQtdLidas(e.target.value.replace(/\D/g, ''))}
-                      onKeyDown={(e) => { if (e.key === 'Enter') registrarQtd(); }} />
-                    <button type="button" className="btn peq" disabled={!qtd} onClick={registrarQtd}>Registrar</button>
-                  </span>
-                </label>
-              </div>
-              <p className="sub peq" style={{ margin: '2px 0 0' }}>
-                {qtd ? `= páginas ${inicioLivro} a ${inicioLivro + qtd - 1} do livro (a contagem começa na página ${inicioLivro}, onde o sumário começa).`
-                  : 'Use os números impressos nas páginas do livro. Cada capítulo com todas as páginas lidas ganha "✓ lido" no sumário. As leituras em voz alta guardadas também entram aqui sozinhas.'}
-                {textoLidas != null && ' Saia do campo ou aperte Enter para guardar.'}
-              </p>
+                <p className="sub peq" style={{ margin: '2px 0 0' }}>
+                  Separe com vírgula; use hífen para "de… até…". As leituras em voz alta guardadas entram aqui sozinhas.
+                  {textoLidas != null && ' Saia do campo ou aperte Enter para guardar.'}
+                </p>
+              </details>
             </div>
           )}
 
