@@ -70,6 +70,10 @@ export default function App() {
     setUsuario(u);
     if (u) {
       remoto.registrarAcesso();
+      // o administrador não entra na conta de visitas (dá para mudar no painel 🌎 Visitas)
+      if (u.admin && localStorage.getItem('estudaai.visitasAdminVisto') !== '1') {
+        try { localStorage.setItem('estudaai.naoContarVisitas', '1'); localStorage.setItem('estudaai.visitasAdminVisto', '1'); } catch { /* segue */ }
+      }
       const d = await store.carregarDados();
       setRespostas(d.respostas);
       setPrefsState(d.prefs);

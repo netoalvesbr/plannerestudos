@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { dadosAdmin, definirPlano, mudarSituacaoSugestao, planosDosUsuarios, todasSugestoes } from '../lib/remoto.js';
 import ImportarLeis from './ImportarLeis.jsx';
+import VisitasSite from './VisitasSite.jsx';
 
 // Painel do administrador: quantas pessoas têm conta, quantas já entraram e quantas vezes cada uma acessou.
 const DIA = 86400000;
@@ -103,6 +104,7 @@ export default function Admin() {
         <h1>👑 Painel do administrador</h1>
         <p className="aviso" role="alert">✗ {erro}</p>
         <button className="btn" onClick={carregar}>↻ Tentar de novo</button>
+        <VisitasSite />
         <ImportarLeis />
       </div>
     );
@@ -131,6 +133,8 @@ export default function Admin() {
         <div className="card"><div className="sub">Ativas na semana</div><div className="numero">{calc.ativos.semana}</div><div className="peq sub">{calc.acessos.semana} acessos</div></div>
         <div className="card"><div className="sub">Ativas no mês</div><div className="numero">{calc.ativos.mes}</div><div className="peq sub">{calc.acessos.mes} acessos</div></div>
       </div>
+
+      <VisitasSite />
 
       <section className="card">
         <h2>Acessos por dia (últimos 30 dias)</h2>

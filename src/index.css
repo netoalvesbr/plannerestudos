@@ -475,3 +475,19 @@ mark { background: #ffe082; color: #000; border-radius: 2px; }
 .topico-seta { width: 1em; color: var(--pri); }
 .topico-info { font-size: 0.72rem; font-weight: 500; color: var(--sub); white-space: nowrap; }
 .topico-conteudo { padding: 10px 14px 4px; }
+
+/* 🌎 visitas ao site (admin) */
+.grade-visitas { display: grid; gap: 4px 24px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.grade-visitas h3 { margin: 14px 0 6px; font-size: 1rem; }
+.lista-barras { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.lista-barras li { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(60px, 1fr) auto; align-items: center; gap: 8px; font-size: 0.9rem; }
+.lista-barras .nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lista-barras .trilho { height: 10px; background: var(--borda); border-radius: 999px; overflow: hidden; }
+.lista-barras .trilho i { display: block; height: 100%; background: var(--pri); border-radius: 999px; }
+.lista-barras .qtd { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+.lista-barras .qtd small { font-weight: 400; color: var(--sub); }
+/* celular: 30 barras não cabem com número em cima de cada uma; o valor fica no toque/dica */
+@media (max-width: 600px) {
+  .barras-dias .valor { display: none; }
+  .barras-dias .barra-dia:not(:nth-child(5n + 1)):not(:last-child) .rot { visibility: hidden; }
+}
