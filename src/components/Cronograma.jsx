@@ -137,6 +137,7 @@ export default function Cronograma({ ctx, voltar, combinado = null }) {
   const [cfg, setCfg] = useState(() => normalizar(salvo?.cfg, dataProva));
   const [todos, setTodos] = useState(false);
   const hojeIso = new Date().toLocaleDateString('sv-SE');
+  const [verTodosConteudo, setVerTodosConteudo] = useState(false);
   const [reforcoSel, setReforcoSel] = useState('');
   const [reforcoInicio, setReforcoInicio] = useState(() => somarDias(hojeIso, 1));
   const [reforcoFim, setReforcoFim] = useState('');
@@ -216,9 +217,39 @@ export default function Cronograma({ ctx, voltar, combinado = null }) {
     return gerarCronograma(usar, discs, { discursiva });
   }, [usar, discs.length, discursiva, concurso.id, fase, area, cargosSel.join(), segmentos]);
   const fimParaRevisoes = segmentos ? segmentos.at(-1)?.fim || usar.fim : usar.fim;
-  const revisoes = useMemo(() => gerarRevisoes(sessoes, { ...usar, fim: fimParaRevisoes }), [sessoes, usar, fimParaRevisoes]);
+  const revisoesBlocos = useMemo(() => gerarRevisoes(sessoes, { ...usar, fim: fimParaRevisoes }), [sessoes, usar, fimParaRevisoes]);
   const feitos = salvo?.feitos || {};
   const hoje = new Date().toLocaleDateString('sv-SE');
+
+  // 📋 Conteúdo programático: tópicos que você marcou como estudados fora dos blocos,
+  // com o dia em que marcou. Cada um pode ser mandado para a fila de revisões espaçadas.
+  const estudadoFora = useMemo(() => {
+    const marcas = vert?.feitos || {};
+    const out = [];
+    for (const d of vert?.disciplinas || []) {
+      (d.topicos || []).forEach((t, i) => {
+        const em = marcas[`${d.nome}#${i}`];
+        if (typeof em === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(em)) {
+          out.push({ k: `${d.nome}#${i}`, disciplina: d.nome, topico: String(t), data: em });
+        }
+      });
+    }
+    return out.sort((a, b) => b.data.localeCompare(a.data));
+  }, [vert]);
+  const revConteudo = salvo?.revConteudo || {};
+  const revisoesConteudo = useMemo(() => {
+    const escolhidos = estudadoFora.filter((x) => revConteudo[x.k]);
+    if (!escolhidos.length) return [];
+    const falsas = escolhidos.map((x) => ({
+      data: x.data, disciplina: x.disciplina, tema: `Revisão + questões: ${x.topico}`, tipo: 'estudo',
+    }));
+    // só as revisões que ainda estão por vir: as que já venceram não entram como atrasadas
+    return gerarRevisoes(falsas, { ...usar, fim: fimParaRevisoes })
+      .filter((r) => r.data >= hoje)
+      .map((r) => ({ ...r, deConteudo: true }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [estudadoFora, JSON.stringify(revConteudo), usar, fimParaRevisoes, hoje]);
+  const revisoes = useMemo(() => [...revisoesBlocos, ...revisoesConteudo], [revisoesBlocos, revisoesConteudo]);
 
   // reforço: plano pronto (dia a dia) ativado por cima deste cronograma, sem mexer nos blocos gerados
   const planoReforco = usar.reforco?.id ? REFORCOS.find((r) => r.id === usar.reforco.id) : null;
@@ -260,6 +291,14 @@ export default function Cronograma({ ctx, voltar, combinado = null }) {
     const n = { ...feitos };
     n[k] ? delete n[k] : (n[k] = 1);
     salvar({ ...salvo, feitos: n });
+  };
+
+  // liga/desliga as revisões de um tópico marcado no 📋 Conteúdo
+  const trocarRevConteudo = (k) => {
+    const n = { ...(salvo?.revConteudo || {}) };
+    if (n[k]) delete n[k];
+    else n[k] = 1;
+    salvar({ ...salvo, revConteudo: n });
   };
 
   const titulo = combinado ? `🔀 ${combinado.nome}` : `${concurso.sigla}${faseObj ? ` – ${faseObj.nome}` : ''}${areaObj ? ` – ${areaObj.nome}` : ''}`;
@@ -684,7 +723,13 @@ export default function Cronograma({ ctx, voltar, combinado = null }) {
     if (!porDia.has(s.data)) porDia.set(s.data, { s: [], r: [], f: [] });
     porDia.get(s.data).s.push(s);
   }
-  for (const r of revisoes) if (porDia.has(r.data)) porDia.get(r.data).r.push(r);
+  for (const r of revisoes) {
+    if (!porDia.has(r.data)) {
+      if (!r.deConteudo) continue; // revisão de bloco só aparece em dia que já tem bloco
+      porDia.set(r.data, { s: [], r: [], f: [] });
+    }
+    porDia.get(r.data).r.push(r);
+  }
   for (const f of sessoesReforco) {
     if (!porDia.has(f.data)) porDia.set(f.data, { s: [], r: [], f: [] });
     porDia.get(f.data).f.push(f);
@@ -718,7 +763,7 @@ export default function Cronograma({ ctx, voltar, combinado = null }) {
       <li className="sessao">
         <input type="checkbox" checked={ok} onChange={() => marcar(k)} aria-label={`Revisão feita: ${r.disciplina}`} />
         <div style={{ flex: 1, opacity: ok ? 0.6 : 1 }}>
-          <div className="peq sub">🔁 revisão de {r.intervalo} {r.intervalo === 1 ? 'dia' : 'dias'} · estudado em {fmtData(r.origem)} {ok && <b className="sobe">· ✓ feita</b>}</div>
+          <div className="peq sub">🔁 revisão de {r.intervalo} {r.intervalo === 1 ? 'dia' : 'dias'} · estudado em {fmtData(r.origem)}{r.deConteudo ? ' · 📋 marcado no Conteúdo' : ''} {ok && <b className="sobe">· ✓ feita</b>}</div>
           <b>{r.disciplina}</b>
           <div className="peq">{r.tema}</div>
         </div>
@@ -775,6 +820,60 @@ export default function Cronograma({ ctx, voltar, combinado = null }) {
         <div className="card"><div className="sub">Revisões pendentes</div><div className="numero">{revPendentes}</div><div className="peq sub">{usar.revisoes?.length ? `a cada ${usar.revisoes.join(', ')} dias` : 'revisões espaçadas desligadas'}</div></div>
         <div className="card"><div className="sub">Atrasadas</div><div className="numero" style={{ color: atrasadas ? 'var(--erro)' : 'var(--ok)' }}>{atrasadas}</div><div className="peq sub">{atrasadas ? 'sessões passadas não marcadas' : 'em dia ✓'}</div></div>
       </div>
+      {!combinado && estudadoFora.length > 0 && (
+        <div className="card">
+          <h3 className="col-tit">📋 Já estudado no Conteúdo ({estudadoFora.length})</h3>
+          <p className="peq sub">
+            Tópicos que você marcou como estudados na tela 📋 Conteúdo, com o dia da marcação.
+            Marque <b>🔁 revisar</b> no que você quer que volte depois
+            {usar.revisoes?.length ? ` (em ${usar.revisoes.join(', ')} dias)` : ' (ligue as revisões espaçadas em ⚙️ Ajustar → Revisões)'}
+            {' '}— a revisão entra no dia certo junto com as outras.
+          </p>
+          <div className="linha" style={{ gap: 8, flexWrap: 'wrap', marginBottom: 8 }}>
+            <button
+              className="btn peq"
+              type="button"
+              onClick={() => salvar({ ...salvo, revConteudo: Object.fromEntries(estudadoFora.map((x) => [x.k, 1])) })}
+            >
+              🔁 Revisar todos
+            </button>
+            {Object.keys(revConteudo).length > 0 && (
+              <button className="btn peq" type="button" onClick={() => salvar({ ...salvo, revConteudo: {} })}>
+                Tirar todos das revisões
+              </button>
+            )}
+            <span className="peq sub">
+              {revisoesConteudo.length} {revisoesConteudo.length === 1 ? 'revisão programada' : 'revisões programadas'} por aqui
+            </span>
+          </div>
+          <ul className="lista-sessoes">
+            {(verTodosConteudo ? estudadoFora : estudadoFora.slice(0, 8)).map((x) => (
+              <li className="sessao" key={x.k}>
+                <input
+                  type="checkbox"
+                  checked={!!revConteudo[x.k]}
+                  onChange={() => trocarRevConteudo(x.k)}
+                  aria-label={`Programar revisões de ${x.topico}`}
+                />
+                <div>
+                  <b>{x.disciplina}</b>
+                  <div className="peq">{x.topico}</div>
+                  <div className="peq sub">
+                    ✓ estudado em {fmtData(x.data)}
+                    {revConteudo[x.k] ? ' · 🔁 na fila de revisões' : ' · sem revisão programada'}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+          {estudadoFora.length > 8 && (
+            <button className="btn peq" type="button" onClick={() => setVerTodosConteudo((v) => !v)}>
+              {verTodosConteudo ? 'Mostrar menos' : `Ver todos os ${estudadoFora.length}`}
+            </button>
+          )}
+        </div>
+      )}
+
       <div className="card">
         {planoReforco ? (
           <>
