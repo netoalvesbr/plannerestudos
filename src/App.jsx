@@ -22,6 +22,7 @@ import Estudar from './components/Estudar.jsx';
 import Biblioteca from './components/Biblioteca.jsx';
 import MeusCronogramas from './components/MeusCronogramas.jsx';
 import MenuDesempenho from './components/MenuDesempenho.jsx';
+import Conteudo from './components/Conteudo.jsx';
 import MenuDivulgar from './components/Divulgar.jsx';
 import Admin from './components/Admin.jsx';
 import Cronometro, { alternarCronometro } from './components/Cronometro.jsx';
@@ -458,6 +459,8 @@ export default function App() {
     );
   } else if (tela.nome === 'cronograma') {
     conteudo = <Cronograma key={[concurso.id, fase, area].join('|')} ctx={ctx} voltar={() => setTela({ nome: 'cronograma' })} />;
+  } else if (tela.nome === 'conteudo') {
+    conteudo = <Conteudo ctx={ctx} />;
   } else if (tela.nome === 'painel') {
     conteudo = <Painel ctx={ctx} />;
   } else if (tela.nome === 'mapas') {
@@ -514,6 +517,7 @@ export default function App() {
               <button aria-current={naQuestoes} onClick={() => ir('questoes')}>📝 Questões</button>
               <button aria-current={tela.nome === 'cronograma'} onClick={() => ir('cronograma')}>📆 Cronograma</button>
               <button aria-current={tela.nome === 'calendario'} onClick={() => ir('calendario')}>📅 Calendário</button>
+              <button aria-current={tela.nome === 'conteudo'} onClick={() => ir('conteudo')}>📋 Conteúdo</button>
               <button aria-current={tela.nome === 'painel'} onClick={() => ir('painel')}>📊 Painel</button>
               <button aria-current={tela.nome.startsWith('mapa')} onClick={() => ir('mapas')}>📖 Estudar</button>
               <button aria-current={tela.nome === 'biblioteca'} onClick={() => ir('biblioteca')}>📚 Biblioteca</button>

@@ -12,7 +12,7 @@ export function verticalizadoDe(prefs, cid, fase, area) {
   return prefs.verticalizados?.[chaveVert(cid, fase, area)] || null;
 }
 
-function sugerir(concurso, cargo, fase, area) {
+export function sugerirVerticalizado(concurso, cargo, fase, area) {
   return disciplinasDo(concurso.id, cargo, fase, area).map((d) => ({
     nome: d.nome,
     topicos: d.topicos?.length ? d.topicos : SUGESTOES_OAB[d.nome] || [`${d.nome}: visão geral e questões`],
@@ -122,7 +122,7 @@ export default function EditalVerticalizado({ ctx, concurso, cargo, fase, area }
           O edital verticalizado é a lista de tudo o que você precisa estudar, matéria por matéria, para marcar o que já foi visto. Ele também alimenta o seu cronograma.
         </p>
         <div className="escolha">
-          <button className="card bloco-card" style={{ margin: 0 }} onClick={() => salvar({ origem: 'sugerido', disciplinas: sugerir(concurso, cargo, fase, area), feitos: {} })}>
+          <button className="card bloco-card" style={{ margin: 0 }} onClick={() => salvar({ origem: 'sugerido', disciplinas: sugerirVerticalizado(concurso, cargo, fase, area), feitos: {} })}>
             <h3>✨ Sugerir um edital verticalizado</h3>
             <p className="sub" style={{ margin: 0 }}>Montamos a partir das matérias e do conteúdo programático deste concurso{area ? ' (da sua área)' : ''}. Você pode trocar depois.</p>
           </button>
@@ -205,7 +205,7 @@ export default function EditalVerticalizado({ ctx, concurso, cargo, fase, area }
         {!vert.compartilhado && vert.origem !== 'baixado' && (
           <button className="btn peq" onClick={() => { setTituloComp([concurso.sigla, ctxTitulo].filter(Boolean).join(' – ')); setModo('compartilhar'); }}>🔗 Compartilhar com outros usuários</button>
         )}
-        <button className="btn peq" onClick={() => salvar({ origem: 'sugerido', disciplinas: sugerir(concurso, cargo, fase, area), feitos: vert.feitos || {} })}>✨ Refazer sugestão</button>
+        <button className="btn peq" onClick={() => salvar({ origem: 'sugerido', disciplinas: sugerirVerticalizado(concurso, cargo, fase, area), feitos: vert.feitos || {} })}>✨ Refazer sugestão</button>
         {!confirmarApagar ? (
           <button className="btn peq perigo" onClick={() => setConfirmarApagar(true)}>Apagar</button>
         ) : (
