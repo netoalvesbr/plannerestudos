@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { dadosAdmin, definirPlano, mudarSituacaoSugestao, planosDosUsuarios, todasSugestoes } from '../lib/remoto.js';
 import ImportarLeis from './ImportarLeis.jsx';
+import ObrasAdmin from './ObrasAdmin.jsx';
 import VisitasSite from './VisitasSite.jsx';
 
 // Painel do administrador: quantas pessoas têm conta, quantas já entraram e quantas vezes cada uma acessou.
@@ -105,6 +106,7 @@ export default function Admin() {
         <p className="aviso" role="alert">✗ {erro}</p>
         <button className="btn" onClick={carregar}>↻ Tentar de novo</button>
         <VisitasSite />
+        <ObrasAdmin />
         <ImportarLeis />
       </div>
     );
@@ -271,6 +273,7 @@ export default function Admin() {
           </div>
         ))}
       </section>
+      <ObrasAdmin />
       <ImportarLeis />
     </div>
   );

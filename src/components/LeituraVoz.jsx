@@ -20,6 +20,7 @@ import { lerTopico, organizarParagrafos, textoDoTopico } from '../lib/textoLeitu
 import { juntarFaixas } from '../lib/sumario.js';
 import { TEXTO_GRAVACAO, emMB, suporteGravacao } from '../lib/gravadorAudio.js';
 import { CONFIANCA_MINIMA, TEXTO_SUPORTE, contarPalavras, porMinuto, suporteVoz } from '../lib/vozLeitura.js';
+import { TIPOS_OBRA, comMinhaObra, juntarObras, obrasDoBanco } from '../lib/obras.js';
 
 const LIMIAR_MIN = 2;
 const LIMIAR_MAX = 120;
@@ -58,6 +59,15 @@ export default function LeituraVoz({ ctx }) {
   // sem livro escolhido, abre o último sumário salvo
   const [obra, setObra] = useState(() => salvo.obra || Object.values(prefs.sumarios || {})
     .filter((x) => x?.itens).sort((a, b) => String(b.em || '').localeCompare(String(a.em || '')))[0]?.obra || '');
+  // 📚 catálogo de livros e materiais: lista pronta + cadastro do administrador + os da pessoa
+  const minhasObras = useMemo(() => prefs.obras || [], [prefs.obras]);
+  const [obrasBanco, setObrasBanco] = useState([]);
+  const obras = useMemo(() => juntarObras(obrasBanco, minhasObras), [obrasBanco, minhasObras]);
+  const [novaObra, setNovaObra] = useState(null); // { titulo, autor, tipo } quando é um livro novo
+  useEffect(() => {
+    obrasDoBanco().then(({ lista }) => setObrasBanco(lista)).catch(() => setObrasBanco([]));
+  }, []);
+
   const [paginaIni, setPaginaIni] = useState('');
   const [paginaFim, setPaginaFim] = useState('');
   const [limiar, setLimiar] = useState(salvo.limiar || 6);
@@ -118,7 +128,7 @@ export default function LeituraVoz({ ctx }) {
   };
 
   // ----- começar -----
-  const comecar = async () => {
+  const comecar = async (obraDireta) => {
     setErro(null);
     setAviso(null);
     if (!suporte.ok) return;
@@ -126,13 +136,25 @@ export default function LeituraVoz({ ctx }) {
       setErro('Escolha a matéria antes de começar.');
       return;
     }
+    // livro digitado na hora: entra na lista da pessoa para a próxima vez
+    let obraEscolhida = obraDireta || obra;
+    if (!obraDireta && novaObra) {
+      if (!novaObra.titulo.trim()) {
+        setErro('Escreva o nome do livro ou escolha um da lista.');
+        return;
+      }
+      obraEscolhida = novaObra.titulo.trim();
+      setPrefs({ obras: comMinhaObra(minhasObras, novaObra) });
+      setObra(obraEscolhida);
+      setNovaObra(null);
+    }
     setTrechosRev(null);
     setTextoLivre(null);
     if (urlPreview) URL.revokeObjectURL(urlPreview);
     setUrlPreview(null);
-    setPrefs({ leituraVoz: { materia, obra, limiar, gravar, ditado } });
+    setPrefs({ leituraVoz: { materia, obra: obraEscolhida, limiar, gravar, ditado } });
     await sessao.iniciar({
-      concursoId: concurso?.id, materia, assunto, obra, paginaIni, paginaFim,
+      concursoId: concurso?.id, materia, assunto, obra: obraEscolhida, paginaIni, paginaFim,
       limiar: Math.min(LIMIAR_MAX, Math.max(LIMIAR_MIN, Number(limiar) || 6)),
       gravar: gravar && supGrav.ok,
       ditado,
@@ -336,7 +358,34 @@ export default function LeituraVoz({ ctx }) {
                 : <input type="text" value={materia} onChange={(e) => setMateria(e.target.value)} placeholder="Ex.: Direito Constitucional" />}
             </label>
             <label className="campo">Livro ou material
-              <input type="text" value={obra} onChange={(e) => setObra(e.target.value)} placeholder="Ex.: Curso de Direito Constitucional" />
+              <select
+                value={novaObra ? '__novo' : obra}
+                onChange={(e) => {
+                  const v = e.target.value;
+                  if (v === '__novo') {
+                    setNovaObra({ titulo: '', autor: '', tipo: 'livro' });
+                    return;
+                  }
+                  setNovaObra(null);
+                  setObra(v);
+                }}
+              >
+                <option value="">Escolha…</option>
+                {Object.entries(TIPOS_OBRA).map(([k, t]) => {
+                  const doTipo = obras.filter((o) => (o.tipo || 'outro') === k);
+                  if (!doTipo.length) return null;
+                  return (
+                    <optgroup key={k} label={`${t.icone} ${t.rotulo}`}>
+                      {doTipo.map((o) => (
+                        <option key={o.id} value={o.titulo}>
+                          {o.titulo}{o.autor ? ` — ${o.autor}` : ''}
+                        </option>
+                      ))}
+                    </optgroup>
+                  );
+                })}
+                <option value="__novo">➕ Outro livro (digitar)</option>
+              </select>
             </label>
             <label className="campo">Assunto / capítulo
               <input type="text" value={assunto} onChange={(e) => setAssunto(e.target.value)} placeholder="Ex.: Controle de constitucionalidade" />
@@ -348,6 +397,35 @@ export default function LeituraVoz({ ctx }) {
               <input type="text" inputMode="numeric" value={paginaFim} onChange={(e) => setPaginaFim(e.target.value)} />
             </label>
           </div>
+
+          {novaObra && (
+            <div className="filtros" style={{ marginTop: 4 }}>
+              <label className="campo">Nome do livro novo *
+                <input
+                  type="text"
+                  value={novaObra.titulo}
+                  onChange={(e) => setNovaObra((v) => ({ ...v, titulo: e.target.value }))}
+                  placeholder="Ex.: Manual de Direito Constitucional"
+                />
+              </label>
+              <label className="campo">Autor
+                <input
+                  type="text"
+                  value={novaObra.autor}
+                  onChange={(e) => setNovaObra((v) => ({ ...v, autor: e.target.value }))}
+                  placeholder="Ex.: Eduardo dos Santos"
+                />
+              </label>
+              <label className="campo">Tipo
+                <select value={novaObra.tipo} onChange={(e) => setNovaObra((v) => ({ ...v, tipo: e.target.value }))}>
+                  {Object.entries(TIPOS_OBRA).map(([k, t]) => <option key={k} value={k}>{t.icone} {t.rotulo}</option>)}
+                </select>
+              </label>
+              <p className="sub peq" style={{ gridColumn: '1 / -1', margin: 0 }}>
+                Este livro fica guardado na sua lista para as próximas leituras.
+              </p>
+            </div>
+          )}
 
           <div style={{ borderTop: '1px solid var(--borda)', marginTop: 12, paddingTop: 12 }}>
             <label className="campo" htmlFor="limiar">Pausar sozinho depois de quantos segundos em silêncio</label>
@@ -421,6 +499,39 @@ export default function LeituraVoz({ ctx }) {
         </div>
       )}
 
+      {!ativo && !revisando && obras.length > 0 && (
+        <div className="card">
+          <h3 style={{ marginTop: 0 }}>📚 Começar agora</h3>
+          <p className="sub peq" style={{ marginTop: 0 }}>
+            Clique no material que você vai ler e a leitura começa na hora, com a matéria
+            escolhida acima{materia ? ` (${materia})` : ''}.
+          </p>
+          <div className="filtros">
+            {obras.map((o) => {
+              const t = TIPOS_OBRA[o.tipo] || TIPOS_OBRA.outro;
+              return (
+                <button
+                  key={o.id}
+                  type="button"
+                  className="btn"
+                  onClick={() => { setObra(o.titulo); setNovaObra(null); comecar(o.titulo); }}
+                  style={{
+                    textAlign: 'left', display: 'block', width: '100%', height: 'auto', padding: '10px 12px',
+                    ...(obra === o.titulo ? { borderColor: 'var(--pri)', borderWidth: 2 } : null),
+                  }}
+                  title={`Ler ${o.titulo} em voz alta agora`}
+                >
+                  <b>🎙️ {t.icone} {o.titulo}</b>
+                  <span className="sub peq" style={{ display: 'block' }}>
+                    {o.autor || t.rotulo}{o.origem === 'minha' ? ' · seu cadastro' : ''}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       {!ativo && !revisando && (
         <SumarioLivro
           obra={obra}
@@ -467,7 +578,7 @@ export default function LeituraVoz({ ctx }) {
       )}
 
       <div className="linha" style={{ marginBottom: 14 }}>
-        {!ativo && !revisando && <button className="btn pri" onClick={comecar}>🎙️ Começar a ler</button>}
+        {!ativo && !revisando && <button className="btn pri" onClick={() => comecar()}>🎙️ Começar a ler</button>}
         {(lendo || emPausa) && <button className="btn" onClick={sessao.pausarManual}>⏸ Pausar</button>}
         {pausadoNaMao && <button className="btn pri" onClick={sessao.retomarManual}>▶️ Retomar</button>}
         {ativo && <button className="btn" onClick={() => sessao.encerrar()}>⏹ Terminar e guardar</button>}
