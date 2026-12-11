@@ -64,12 +64,21 @@ export function porMinuto(palavras, segundos) {
 
 // Primeira letra maiúscula e ponto no fim, para o registro não virar um bloco sem respiro.
 // Não corrige o conteúdo: só arruma a aparência do que o navegador devolveu.
-export function arrumarTrecho(trecho) {
+//
+// `continuacao` serve para quando o trecho anterior acabou numa vírgula, em dois pontos ou
+// num parêntese aberto: aí a frase continua e não se põe maiúscula no começo.
+export function arrumarTrecho(trecho, { continuacao = false } = {}) {
   const t = String(trecho || '').trim();
   if (!t) return '';
-  const comMaiuscula = t.charAt(0).toUpperCase() + t.slice(1);
-  return /[.!?…]$/.test(comMaiuscula) ? comMaiuscula : `${comMaiuscula}.`;
+  // "a)" é item de lista (alínea): a letra fica minúscula, como manda a técnica legislativa
+  const item = /^[a-z]\)/.test(t);
+  const comMaiuscula = (continuacao || item) ? t : t.charAt(0).toUpperCase() + t.slice(1);
+  // Quem ditou a pontuação manda: terminou em sinal, fica como está.
+  return /[.!?…,;:—([{“‘/-]$/.test(comMaiuscula) ? comMaiuscula : `${comMaiuscula}.`;
 }
+
+/** O trecho anterior deixou a frase em aberto? Então o próximo é continuação dela. */
+export const deixouAberto = (texto) => /[,;:—([{“‘/-]$/.test(String(texto || '').trim());
 
 /**
  * Cria o leitor. Devolve { iniciar, parar, ativo }.

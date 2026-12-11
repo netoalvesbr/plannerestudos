@@ -1,6 +1,8 @@
 // Arrumação do texto transcrito na leitura em voz alta: parágrafos e palavras repetidas.
 // Nada aqui inventa conteúdo: só junta, separa e tira repetições óbvias da transcrição.
 
+import { distancia } from './ditado.js';
+
 const FRASES = /[^.!?…]+(?:[.!?…]+["”’)]?|$)/g;
 const MAX_PARAGRAFO = 650;      // caracteres: passou disso, começa outro parágrafo
 const MAX_FRASES = 5;
@@ -29,8 +31,9 @@ function agrupar(frases) {
     if (topico) {
       if (atual.length) pars.push(atual.join(' '));
       pars.push(textoDoTopico(topico));
-      atual = [];
-      tam = 0;
+      // o que vinha depois do título na mesma frase começa o parágrafo seguinte
+      atual = topico.resto ? [topico.resto] : [];
+      tam = topico.resto ? topico.resto.length + 1 : 0;
       continue;
     }
     if (atual.length && (atual.length >= MAX_FRASES || tam + f.length > MAX_PARAGRAFO)) {
@@ -105,8 +108,9 @@ export function corrigirRepeticoes(texto) {
     }
     return palavras.join(' ')
       .replace(/\s+([,.;:!?…])/g, '$1')
-      .replace(/([.!?…]\s+)(\p{Ll})/gu, (_, p, l) => p + l.toUpperCase())
-      .replace(/^(\p{Ll})/u, (l) => l.toUpperCase())
+      // o (?!\)) guarda os itens de lista: "a) a dignidade" não vira "A) a dignidade"
+      .replace(/([.!?…]\s+)(\p{Ll})(?!\))/gu, (_, p, l) => p + l.toUpperCase())
+      .replace(/^(\p{Ll})(?!\))/u, (l) => l.toUpperCase())
       .replace(/([,;:])(?=\p{L})/gu, '$1 ');
   });
   return { texto: paragrafosDe(paragrafos.join('\n\n')).join('\n\n'), correcoes };
@@ -151,21 +155,27 @@ const MAX_PALAVRAS_TITULO = 16;
 export function lerTopico(frase) {
   let t = String(frase || '').trim();
   const manual = /^#+\s*/.test(t);
-  t = t.replace(/^#+\s*/, '').replace(/[.!?…]+$/, '').trim();
+  t = t.replace(/^#+\s*/, '').replace(/[.!?…:]+$/, '').trim();
   if (!t) return null;
   const palavras = t.replace(/(\d),(\d)/g, '$1.$2').replace(/[–—]/g, ' ').split(/\s+/);
 
   let i = 0;
   let chave = null;
-  if (CHAVE_TOPICO.test(palavras[0].replace(/[,:;]$/, ''))) {
-    chave = NOMES_CHAVE[semAcento(palavras[0])] || 'Tópico';
+  const primeira = semAcento(palavras[0].replace(/[,:;.]+$/, ''));
+  // O navegador erra a palavra de vez em quando ("tópica", "típico", "tópicos"): um erro
+  // de uma letra ainda conta como a palavra-chave, senão o título não virava título.
+  const chaveQuase = Object.keys(NOMES_CHAVE).find((k) => (
+    primeira === k || (k.length >= 5 && distancia(primeira, k) <= 1)
+  ));
+  if (CHAVE_TOPICO.test(primeira) || chaveQuase) {
+    chave = NOMES_CHAVE[primeira] || NOMES_CHAVE[chaveQuase] || 'Tópico';
     i = 1;
     if (/^(n[º°o]|n[uú]mero)$/i.test(palavras[i] || '')) i++;
   }
-  // a numeração: "7.1.2", ou "sete ponto um ponto dois"
+  // a numeração: "7.1.2", "sete ponto um ponto dois" ou só "sete um dois"
   const partes = [];
   const pedaco = (j) => {
-    const d = /^(\d{1,3}(?:\.\d{1,3})*)\.?,?$/.exec(palavras[j] || '');
+    const d = /^(\d{1,3}(?:\.\d{1,3})*)[.,]?$/.exec(palavras[j] || '');
     if (d) return [d[1].split('.').map(Number), j + 1];
     const n = lerNumero(palavras, j);
     return n ? [[n[0]], n[1]] : null;
@@ -174,21 +184,38 @@ export function lerTopico(frase) {
   while (pd) {
     partes.push(...pd[0]);
     i = pd[1];
-    if (semAcento(palavras[i] || '') !== 'ponto') break;
-    pd = pedaco(i + 1);
+    const temPonto = semAcento(palavras[i] || '') === 'ponto';
+    if (partes.length >= 4) break;
+    pd = pedaco(temPonto ? i + 1 : i);
+    // sem a palavra "ponto", só seguimos se houver mesmo outro número logo em seguida
     if (!pd) break;
+    if (temPonto) continue;
+    if (partes.length >= 3) break;
   }
   if (!partes.length && !manual) return null;
   // sem a palavra "tópico", só vale numeração com ponto (7.1), para não pegar frase comum
   if (!chave && !manual && partes.length < 2) return null;
 
-  const resto = palavras.slice(i).join(' ').replace(/^[\s,:;.\-–—]+/, '').trim();
-  if (resto.split(/\s+/).length > MAX_PALAVRAS_TITULO) return null;
+  let resto = palavras.slice(i).join(' ').replace(/^[\s,:;.\-–—]+/, '').trim();
+  let sobra = '';
+  // Título comprido quer dizer que a pessoa leu o título e seguiu lendo o texto na mesma
+  // frase. Antes isso fazia o tópico ser ignorado; agora cortamos o título e devolvemos o
+  // resto, que vira o começo do parágrafo.
+  if (resto.split(/\s+/).filter(Boolean).length > MAX_PALAVRAS_TITULO) {
+    if (!chave && !manual) return null;
+    const palavrasResto = resto.split(/\s+/).filter(Boolean);
+    // corta onde o título parece acabar: numa vírgula, num ponto, ou no limite de palavras
+    let corte = palavrasResto.findIndex((w, k) => k > 0 && /[,;:.]$/.test(w));
+    // sem vírgula nem ponto para indicar o fim do título, ficamos num título curto
+    if (corte < 0 || corte >= MAX_PALAVRAS_TITULO) corte = 7;
+    sobra = palavrasResto.slice(corte + 1).join(' ');
+    resto = palavrasResto.slice(0, corte + 1).join(' ').replace(/[,;:]$/, '');
+  }
   const numero = partes.join('.');
   const rotulo = [chave, numero].filter(Boolean).join(' ');
   const titulo = resto ? resto.charAt(0).toUpperCase() + resto.slice(1) : '';
   if (!rotulo && !titulo) return null;
-  return { rotulo, titulo };
+  return { rotulo, titulo, resto: sobra || null };
 }
 
 export const textoDoTopico = ({ rotulo, titulo }) => [rotulo, titulo].filter(Boolean).join(' – ');

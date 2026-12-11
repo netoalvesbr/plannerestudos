@@ -461,6 +461,9 @@ mark { background: #ffe082; color: #000; border-radius: 2px; }
 }
 .texto-lido .topico-lido:first-child, .topico-lido:first-child { margin-top: 0; }
 
+/* nome de autor ouvido na leitura: em negrito, para a grafia ser conferida depois */
+.autor-lido { font-weight: 700; }
+
 /* tópicos clicáveis no texto guardado */
 .secao-topico { border: 1px solid var(--borda); border-radius: 10px; margin: 0 0 8px; background: var(--card); overflow: hidden; }
 .secao-topico .topico-lido { border-left: 0; padding-left: 0; }

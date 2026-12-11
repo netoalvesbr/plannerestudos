@@ -17,7 +17,8 @@
 import { getModo } from './store.js';
 import { atualizarLeitura, salvarLeitura } from './remoto.js';
 import { criarGravador, suporteGravacao } from './gravadorAudio.js';
-import { arrumarTrecho, contarPalavras, criarLeitor, TEXTO_ERRO } from './vozLeitura.js';
+import { arrumarTrecho, contarPalavras, criarLeitor, deixouAberto, TEXTO_ERRO } from './vozLeitura.js';
+import { arrumarDitado, normalizarEspacos, PADRAO_DITADO } from './ditado.js';
 
 const CHAVE = 'estudaai.leitura.rascunho';
 const EVENTO = 'estudaai:leitura';
@@ -58,6 +59,40 @@ let pausaAberta = null;
 
 const agora = () => Date.now();
 
+/**
+ * Transforma o que o navegador ouviu no texto que a pessoa quis escrever: pontuação
+ * ditada ("dois pontos" → ":"), forma jurídica ("inciso 40" → "inciso XL") e nomes de
+ * autores em negrito. O que o navegador ouviu fica guardado em `bruto`, para conferência.
+ */
+function montarTrecho(t) {
+  const anterior = st.trechos[st.trechos.length - 1];
+  const r = arrumarDitado(t.texto, st.cfg.ditado || PADRAO_DITADO);
+  return {
+    texto: arrumarTrecho(r.texto, { continuacao: deixouAberto(anterior?.texto) }),
+    bruto: t.texto,
+    correcoes: r.correcoes,
+    autores: r.autores,
+    confianca: t.confianca,
+    alternativas: t.alternativas || [],
+    em: agora(),
+  };
+}
+
+/** Todos os nomes de autores ouvidos na sessão, sem repetir. */
+export function autoresDa(trechos = st.trechos) {
+  const mapa = new Map();
+  for (const t of trechos) {
+    for (const a of t.autores || []) {
+      const atual = mapa.get(a.nome);
+      mapa.set(a.nome, atual ? { ...atual, vezes: atual.vezes + (a.vezes || 1) } : { ...a, vezes: a.vezes || 1 });
+    }
+  }
+  return [...mapa.values()];
+}
+
+/** Tudo o que a plataforma arrumou na transcrição, para a pessoa poder conferir. */
+export const correcoesDa = (trechos = st.trechos) => trechos.flatMap((t) => t.correcoes || []);
+
 function avisar() {
   for (const fn of ouvintes) {
     try {
@@ -81,7 +116,7 @@ export function assinar(fn) {
 }
 
 export const estado = () => st;
-export const textoCorrido = (trechos = st.trechos) => trechos.map((t) => t.texto).join(' ');
+export const textoCorrido = (trechos = st.trechos) => normalizarEspacos(trechos.map((t) => t.texto).join(' '));
 export const palavrasDe = (trechos = st.trechos) => contarPalavras(textoCorrido(trechos));
 
 // ---------- rascunho no aparelho ----------
@@ -234,15 +269,7 @@ export async function iniciar(cfg) {
     aoTrecho: (t) => {
       if (!t?.texto) return;
       marcarFala();
-      st = {
-        ...st,
-        trechos: [...st.trechos, {
-          texto: arrumarTrecho(t.texto),
-          confianca: t.confianca,
-          alternativas: t.alternativas || [],
-          em: agora(),
-        }],
-      };
+      st = { ...st, trechos: [...st.trechos, montarTrecho(t)] };
       avisar();
     },
     aoParcial: (t) => {
@@ -295,7 +322,7 @@ export function retomarManual() {
       aoTrecho: (t) => {
         if (!t?.texto) return;
         marcarFala();
-        st = { ...st, trechos: [...st.trechos, { texto: arrumarTrecho(t.texto), confianca: t.confianca, alternativas: t.alternativas || [], em: agora() }] };
+        st = { ...st, trechos: [...st.trechos, montarTrecho(t)] };
         avisar();
       },
       aoParcial: (t) => { if (t) marcarFala(); mudar({ parcial: t }); },

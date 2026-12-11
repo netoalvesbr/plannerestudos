@@ -2,6 +2,17 @@
 // parágrafos. Usado na revisão antes de guardar e nas leituras já guardadas.
 import { useState } from 'react';
 import { corrigirRepeticoes, lerTopico, organizarParagrafos, paragrafosDe, textoDoTopico } from '../lib/textoLeitura.js';
+import { arrumarDitado, pedacosDoTexto, semMarcas } from '../lib/ditado.js';
+
+/**
+ * Uma linha do texto lido. Os nomes de autores vêm marcados com ** no texto guardado e
+ * aparecem aqui em negrito — a marcação não é mostrada para a pessoa.
+ */
+export function Linha({ texto }) {
+  return pedacosDoTexto(texto).map((p, i) => (
+    p.negrito ? <strong key={i} className="autor-lido">{p.texto}</strong> : <span key={i}>{p.texto}</span>
+  ));
+}
 
 /** O texto lido, em parágrafos e justificado. Com tópicos, cada um abre e fecha num clique. */
 export function TextoLido({ texto, vazio = 'Sem texto.', topicosAbertos = false }) {
@@ -11,7 +22,8 @@ export function TextoLido({ texto, vazio = 'Sem texto.', topicosAbertos = false 
   const secoes = [];
   for (const p of pars) {
     const t = lerTopico(p);
-    if (t) secoes.push({ titulo: textoDoTopico(t), pars: [] });
+    // `resto` é o texto que a pessoa leu na mesma frase do título, depois dele
+    if (t) secoes.push({ titulo: textoDoTopico(t), pars: t.resto ? [t.resto] : [] });
     else if (secoes.length) secoes[secoes.length - 1].pars.push(p);
     else inicio.push(p);
   }
@@ -25,11 +37,11 @@ export function TextoLido({ texto, vazio = 'Sem texto.', topicosAbertos = false 
     return n;
   });
   const todosAbertos = secoes.length > 0 && secoes.every((_, i) => abertos.has(i));
-  const palavras = (lista) => lista.join(' ').split(/\s+/).filter(Boolean).length;
+  const palavras = (lista) => semMarcas(lista.join(' ')).split(/\s+/).filter(Boolean).length;
 
   return (
     <div className="texto-lido" lang="pt-BR">
-      {inicio.map((p, i) => <p key={`i${i}`}>{p}</p>)}
+      {inicio.map((p, i) => <p key={`i${i}`}><Linha texto={p} /></p>)}
       {secoes.length > 1 && (
         <div className="linha entre" style={{ margin: '0 0 6px' }}>
           <span className="sub peq">{secoes.length} tópicos · clique num tópico para ver o que foi lido nele</span>
@@ -46,13 +58,13 @@ export function TextoLido({ texto, vazio = 'Sem texto.', topicosAbertos = false 
             <h4 className="topico-lido" style={{ margin: 0 }}>
               <button type="button" className="topico-botao" onClick={() => alternar(i)} aria-expanded={aberto} aria-controls={id}>
                 <span aria-hidden="true" className="topico-seta">{aberto ? '▾' : '▸'}</span>
-                <span style={{ flex: 1 }}>{sec.titulo}</span>
+                <span style={{ flex: 1 }}><Linha texto={sec.titulo} /></span>
                 <span className="topico-info">{sec.pars.length ? `${palavras(sec.pars)} palavras` : 'sem texto'} · {aberto ? 'fechar' : 'abrir'}</span>
               </button>
             </h4>
             {aberto && (
               <div id={id} className="topico-conteudo">
-                {sec.pars.length ? sec.pars.map((p, j) => <p key={j}>{p}</p>) : <p className="sub peq">Nada foi lido depois deste tópico.</p>}
+                {sec.pars.length ? sec.pars.map((p, j) => <p key={j}><Linha texto={p} /></p>) : <p className="sub peq">Nada foi lido depois deste tópico.</p>}
               </div>
             )}
           </section>
@@ -91,6 +103,18 @@ export default function EditorTexto({ valor, aoMudar, aoSalvar, aoCancelar, salv
     });
   };
 
+  const arrumar = () => {
+    const r = arrumarDitado(valor);
+    const quantos = r.correcoes.length;
+    trocar(r.texto, {
+      feito: `✓ ${quantos} ajuste${quantos === 1 ? '' : 's'} na transcrição`
+        + (r.autores.length ? ` · ${r.autores.length} nome${r.autores.length === 1 ? '' : 's'} de autor em negrito` : '')
+        + '.',
+      lista: r.correcoes,
+      semMudanca: 'Não achei pontuação ditada, inciso em número nem nome de autor para arrumar.',
+    });
+  };
+
   const desfazer = () => {
     if (!anteriores.length) return;
     aoMudar(anteriores[anteriores.length - 1]);
@@ -103,6 +127,7 @@ export default function EditorTexto({ valor, aoMudar, aoSalvar, aoCancelar, salv
       <div className="linha" style={{ gap: 6, marginBottom: 6 }}>
         <button type="button" className="btn peq" onClick={organizar}>¶ Organizar em parágrafos</button>
         <button type="button" className="btn peq" onClick={tirarRepeticoes}>🔁 Tirar palavras repetidas</button>
+        <button type="button" className="btn peq" onClick={arrumar} title="Vírgula, dois pontos, parêntese, inciso em romano, artigo com º e nome de autor em negrito">🎙️ Arrumar o ditado</button>
         <button type="button" className="btn peq" onClick={desfazer} disabled={!anteriores.length}>↩ Desfazer</button>
         <button type="button" className="btn peq" onClick={() => setVerComo(!verComo)} aria-pressed={verComo}>
           {verComo ? '✏️ Voltar a editar' : '👁 Ver como vai ficar'}
@@ -115,7 +140,9 @@ export default function EditorTexto({ valor, aoMudar, aoSalvar, aoCancelar, salv
             <textarea rows={14} value={valor} onChange={(e) => aoMudar(e.target.value)} className="texto-editavel"
               aria-label="Texto lido (pode editar)" />
             <p className="sub peq" style={{ margin: '4px 0 0' }}>
-              Clique no texto e corrija o que quiser. Para separar parágrafos, deixe uma linha em branco entre eles. Quando você lê "tópico 7.1, poder constituinte", ele vira título em negrito; para marcar outro título, comece a linha com #.
+              Clique no texto e corrija o que quiser. Para separar parágrafos, deixe uma linha em branco entre eles.
+              Quando você lê "tópico 7.1, poder constituinte", ele vira título em negrito; para marcar outro título, comece a linha com #.
+              O que está entre ** aparece em negrito (é assim que ficam os nomes de autores).
             </p>
           </>
         )}

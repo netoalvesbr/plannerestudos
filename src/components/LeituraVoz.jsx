@@ -13,7 +13,9 @@ import {
 import { getModo } from '../lib/store.js';
 import * as sessao from '../lib/sessaoLeitura.js';
 import SumarioLivro from './SumarioLivro.jsx';
-import EditorTexto, { TextoLido } from './EditorTexto.jsx';
+import ConferirAutores from './ConferirAutores.jsx';
+import EditorTexto, { Linha, TextoLido } from './EditorTexto.jsx';
+import { PADRAO_DITADO, semMarcas, trocarAutor } from '../lib/ditado.js';
 import { lerTopico, organizarParagrafos, textoDoTopico } from '../lib/textoLeitura.js';
 import { juntarFaixas } from '../lib/sumario.js';
 import { TEXTO_GRAVACAO, emMB, suporteGravacao } from '../lib/gravadorAudio.js';
@@ -59,6 +61,7 @@ export default function LeituraVoz({ ctx }) {
   const [paginaIni, setPaginaIni] = useState('');
   const [paginaFim, setPaginaFim] = useState('');
   const [limiar, setLimiar] = useState(salvo.limiar || 6);
+  const [ditado, setDitado] = useState({ ...PADRAO_DITADO, ...(salvo.ditado || {}) });
   const [gravar, setGravar] = useState(salvo.gravar !== false);
 
   const [st, setSt] = useState(sessao.estado());
@@ -127,11 +130,12 @@ export default function LeituraVoz({ ctx }) {
     setTextoLivre(null);
     if (urlPreview) URL.revokeObjectURL(urlPreview);
     setUrlPreview(null);
-    setPrefs({ leituraVoz: { materia, obra, limiar, gravar } });
+    setPrefs({ leituraVoz: { materia, obra, limiar, gravar, ditado } });
     await sessao.iniciar({
       concursoId: concurso?.id, materia, assunto, obra, paginaIni, paginaFim,
       limiar: Math.min(LIMIAR_MAX, Math.max(LIMIAR_MIN, Number(limiar) || 6)),
       gravar: gravar && supGrav.ok,
+      ditado,
     });
   };
 
@@ -142,6 +146,14 @@ export default function LeituraVoz({ ctx }) {
   const ritmo = porMinuto(palavras, st.segLidos);
   const segPausado = (st.pausas || []).reduce((a, p) => a + p.segundos, 0);
   const duvidas = trechos.filter(duvidoso).length;
+  const correcoesDitado = trechos.flatMap((t) => t.correcoes || []);
+  const autores = sessao.autoresDa(trechos);
+
+  // A pessoa aceitou a sugestão de nome: troca no texto corrido e em cada trecho.
+  const trocarNomeAutor = (de, para) => {
+    setTrechosRev((v) => (v || st.trechos).map((t) => ({ ...t, texto: trocarAutor(t.texto, de, para) })));
+    setTextoLivre((v) => (v == null ? v : trocarAutor(v, de, para)));
+  };
 
   const trocarTrecho = (i, novo) => {
     setTrechosRev((v) => v.map((t, j) => (j === i ? { ...t, texto: novo, confianca: 1 } : t)));
@@ -287,6 +299,7 @@ export default function LeituraVoz({ ctx }) {
         Leia o livro em voz alta. A plataforma escreve o que você lê, grava o áudio para você
         ouvir depois e conta o tempo. Depois de {st.cfg?.limiar || limiar} segundos em silêncio
         ela entende que você parou e pausa sozinha; quando você volta a ler, retoma.
+        Diga a pontuação em voz alta ("vírgula", "dois pontos", "abre parêntese") e ela escreve o sinal.
       </p>
 
       {recuperavel && !ativo && !revisando && (
@@ -367,6 +380,27 @@ export default function LeituraVoz({ ctx }) {
               Entre {LIMIAR_MIN} e {LIMIAR_MAX} segundos. Valor baixo pausa nas respiradas entre
               frases; valor alto demora a perceber que você parou.
             </p>
+          </div>
+
+          <div style={{ borderTop: '1px solid var(--borda)', marginTop: 12, paddingTop: 12 }}>
+            <b>✍️ Como escrever o que você dita</b>
+            <p className="sub peq" style={{ margin: '2px 0 6px' }}>
+              Você fala o sinal, a plataforma escreve o sinal — não a palavra.
+            </p>
+            {[
+              { k: 'pontuacao', t: 'Pontuação ditada', d: 'Diga "vírgula", "dois pontos", "abre parêntese", "aspas", "travessão", "ponto final" ou "novo parágrafo" e sai o sinal. "A vírgula separa orações" continua escrito por extenso.' },
+              { k: 'juridico', t: 'Forma jurídica (inciso em romano)', d: '"artigo 5 inciso 40" vira "artigo 5º, inciso XL"; "parágrafo segundo" vira "§ 2º"; "letra a" vira "a)"; "alínea A" vira "alínea a".' },
+              { k: 'autores', t: 'Nomes de autores em negrito', d: 'Conserta a grafia pela lista interna (Pinto Ferreira, Uadi Lammêgo Bulos, Herbert Hart…), deixa o nome em negrito e, no fim, confere na internet os nomes que não conhece.' },
+            ].map(({ k, t, d }) => (
+              <div key={k} style={{ marginBottom: 6 }}>
+                <label className="linha" style={{ gap: 8, cursor: 'pointer' }}>
+                  <input type="checkbox" checked={ditado[k] !== false} style={{ width: 'auto', minHeight: 0 }}
+                    onChange={(e) => setDitado((v) => ({ ...v, [k]: e.target.checked }))} />
+                  <b>{t}</b>
+                </label>
+                <p className="sub peq" style={{ margin: '2px 0 0 26px' }}>{d}</p>
+              </div>
+            ))}
           </div>
 
           <div style={{ borderTop: '1px solid var(--borda)', marginTop: 12, paddingTop: 12 }}>
@@ -451,13 +485,22 @@ export default function LeituraVoz({ ctx }) {
           <h3 style={{ marginTop: 0 }}>O que você está lendo</h3>
           <div style={{ maxHeight: 260, overflowY: 'auto', whiteSpace: 'pre-wrap', lineHeight: 1.8, textAlign: 'justify', hyphens: 'auto' }} lang="pt-BR">
             {st.trechos.length
-              ? st.trechos.map((t, i) => (lerTopico(t.texto) ? (
-                <span key={`${t.em}-${i}`} className="topico-lido">{textoDoTopico(lerTopico(t.texto))}</span>
-              ) : (
-                <span key={`${t.em}-${i}`} style={duvidoso(t) ? estiloDuvida : undefined} title={duvidoso(t) ? 'O navegador não teve certeza deste trecho' : undefined}>
-                  {duvidoso(t) ? '⚠ ' : ''}{t.texto}{' '}
-                </span>
-              )))
+              ? st.trechos.map((t, i) => {
+                const top = lerTopico(t.texto);
+                if (top) {
+                  return (
+                    <span key={`${t.em}-${i}`}>
+                      <span className="topico-lido">{textoDoTopico(top)}</span>
+                      {top.resto ? <span><Linha texto={top.resto} />{' '}</span> : null}
+                    </span>
+                  );
+                }
+                return (
+                  <span key={`${t.em}-${i}`} style={duvidoso(t) ? estiloDuvida : undefined} title={duvidoso(t) ? 'O navegador não teve certeza deste trecho' : undefined}>
+                    {duvidoso(t) ? '⚠ ' : ''}<Linha texto={t.texto} />{' '}
+                  </span>
+                );
+              })
               : <span className="sub">Comece a ler — o texto aparece aqui.</span>}
             {st.parcial && <span className="sub" style={{ fontStyle: 'italic' }}>{st.parcial}…</span>}
             <div ref={fimRef} />
@@ -483,6 +526,24 @@ export default function LeituraVoz({ ctx }) {
             </p>
           )}
 
+          <ConferirAutores autores={autores} aoTrocar={trocarNomeAutor} />
+
+          {correcoesDitado.length > 0 && (
+            <details style={{ marginBottom: 10 }}>
+              <summary className="sub peq">
+                ✍️ {correcoesDitado.length} ajuste{correcoesDitado.length === 1 ? '' : 's'} que a plataforma fez na
+                transcrição (pontuação ditada, incisos, nomes)
+              </summary>
+              <ul className="sub peq" style={{ margin: '4px 0 0', paddingLeft: 18 }}>
+                {correcoesDitado.map((c, i) => <li key={i}>{c}</li>)}
+              </ul>
+              <p className="sub peq" style={{ margin: '4px 0 0' }}>
+                Algo foi trocado sem precisar? Clique em “Editar o texto” e corrija — ou desligue a
+                opção correspondente antes da próxima leitura.
+              </p>
+            </details>
+          )}
+
           {textoLivre == null ? (
             <>
               <div style={{ lineHeight: 2, marginBottom: 10, textAlign: "justify" }}>
@@ -498,8 +559,13 @@ export default function LeituraVoz({ ctx }) {
                       ⚠ {t.texto}
                     </button>
                   ) : lerTopico(t.texto)
-                    ? <span key={`${t.em}-${i}`} className="topico-lido">{textoDoTopico(lerTopico(t.texto))}</span>
-                    : <span key={`${t.em}-${i}`}>{t.texto} </span>
+                    ? (
+                      <span key={`${t.em}-${i}`}>
+                        <span className="topico-lido">{textoDoTopico(lerTopico(t.texto))}</span>
+                        {lerTopico(t.texto).resto ? <span><Linha texto={lerTopico(t.texto).resto} />{' '}</span> : null}
+                      </span>
+                    )
+                    : <span key={`${t.em}-${i}`}><Linha texto={t.texto} /> </span>
                 ))}
               </div>
               {abertoAlt != null && trechos[abertoAlt] && (
@@ -585,7 +651,7 @@ export default function LeituraVoz({ ctx }) {
             </button>
             <button className="btn peq" onClick={() => { setEditando({ id: l.id, texto: organizarParagrafos(l.texto || '') }); setAberta(null); }}
               disabled={editando?.id === l.id}>✏️ Editar o texto</button>
-            <button className="btn peq" onClick={() => navigator.clipboard?.writeText(l.texto || '')}>📋 Copiar</button>
+            <button className="btn peq" onClick={() => navigator.clipboard?.writeText(semMarcas(l.texto || ''))}>📋 Copiar</button>
             <button className="btn peq perigo" onClick={() => apagar(l)}>Apagar</button>
           </div>
           {aberta === l.id && editando?.id !== l.id && (
