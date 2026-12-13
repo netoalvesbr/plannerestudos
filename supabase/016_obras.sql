@@ -1,4 +1,4 @@
--- 📚 Catálogo de livros e materiais para a leitura em voz alta.
+-- 📚 Catálogo de livros e materiais para a leitura em voz alta. APLICADO NO BANCO EM 12/12/2026.
 -- Quem cadastra é o administrador (painel 👑 Admin → 📚 Livros e materiais);
 -- todos os usuários leem a lista.
 create table if not exists public.obras (

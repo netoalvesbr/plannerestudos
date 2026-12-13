@@ -1,5 +1,13 @@
--- EstudaAí – banco compartilhado (concursos, editais e questões visíveis para todos os usuários logados).
+-- EstudaAí – banco compartilhado (editais e questões visíveis para todos os usuários logados).
 -- Qualquer usuário logado pode cadastrar; só quem cadastrou (ou o administrador) pode alterar ou apagar.
+--
+-- ATENÇÃO (decisão de 12/12/2026): a ficha de concurso NÃO é compartilhada. Cada pessoa vê
+-- apenas os concursos que ela mesma cadastrou, e a política em produção é
+--   create policy "concursos leitura" on public.concursos for select to authenticated
+--     using (criado_por = auth.uid());
+-- A linha "concursos leitura ... using (true)" mais abaixo é a versão antiga. Rodar este arquivo
+-- inteiro de novo volta a compartilhar o catálogo com todos — se fizer isso, reponha a política
+-- restrita depois. Compartilhados são o banco de questões e os editais verticalizados.
 
 create or replace function public.eh_admin() returns boolean
 language sql stable as $$

@@ -1,4 +1,6 @@
 -- 008 – Ajustes de segurança (auditoria de 10/11/2026). Pode rodar mais de uma vez sem problema.
+-- APLICADO NO BANCO EM 12/12/2026. As políticas de verticalizados substituíram as antigas
+-- "vert leitura"/"vert inclusao"/"vert exclusao", que foram removidas na mesma hora.
 
 -- 1) Quem altera um concurso, uma questão ou um arquivo não pode "passar" o registro para o nome de outra pessoa.
 drop policy if exists "concursos alteracao" on public.concursos;

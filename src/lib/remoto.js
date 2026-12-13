@@ -1,4 +1,6 @@
-// Banco compartilhado: concursos, editais (PDF) e questões visíveis para todos os usuários.
+// Banco compartilhado: editais (PDF) e questões visíveis para todos os usuários.
+// A ficha de concurso NÃO é compartilhada: a política do banco mostra a cada pessoa só os
+// concursos que ela mesma cadastrou (decisão de 12/12/2026).
 // Com Supabase: tabelas "concursos" e "questoes" + pasta "editais". Sem Supabase (modo local): localStorage.
 import { supabase } from './store.js';
 
