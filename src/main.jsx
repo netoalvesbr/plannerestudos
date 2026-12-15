@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './index.css';
 import App from './App.jsx';
+import PossoAjudar from './components/PossoAjudar.jsx';
 import { preCarregarLeitor } from './lib/leitorPdf.js';
 import { lerEdital } from './lib/leitura.js';
 import { registrarVisita } from './lib/visitas.js';
@@ -19,5 +20,6 @@ registrarVisita();
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />
+    <PossoAjudar />
   </StrictMode>,
 );

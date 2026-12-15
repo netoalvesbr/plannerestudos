@@ -15,7 +15,7 @@ export const PROVEDORES_LOGIN = ['google'];
 // ----- troque pelos seus dados antes de divulgar -----
 export const CONTATO = {
   email: 'suporteestudaaiconcursos@gmail.com',
-  whatsapp: '', // ex.: '5568999999999' (só números, com 55 na frente). Vazio = esconde o botão.
+  whatsapp: '5568992082039', // (68) 99208-2039 — ex.: '5568999999999' (só números, com 55 na frente). Vazio = esconde o botão.
   prazoResposta: 'até 2 dias úteis',
   responsavel: 'Francisco Alves de Souza Neto',
   cidade: 'Rio Branco/AC',
