@@ -4,13 +4,13 @@
 (function () {
   var WHATS = '5568992082039';
   var EMAIL = 'suporteestudaaiconcursos@gmail.com';
-  var css = '.aj-fab{position:fixed;right:16px;bottom:16px;z-index:55;min-height:48px;padding:10px 18px;border-radius:999px;border:0;background:var(--pri,#2457d6);color:#fff;font:700 .95rem system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}'
+  var css = '.aj-fab{position:fixed;right:16px;bottom:16px;z-index:55;min-height:48px;padding:10px 18px;border-radius:999px;border:0;background:var(--pri,#0b1f3b);color:var(--pri-txt,#fff);font:700 .95rem system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}'
     + '.aj-fundo{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.3)}'
     + '.aj-caixa{position:fixed;z-index:71;right:16px;bottom:16px;width:min(400px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;background:var(--card,#fff);color:var(--txt,#1b1f2a);border:1px solid var(--borda,#dde1ea);border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.3);padding:16px;font:1rem/1.5 system-ui,sans-serif}'
     + '.aj-caixa h2{margin:0;font-size:1.1rem;flex:1}.aj-caixa label{display:grid;gap:4px;margin-bottom:10px;font-weight:600;font-size:.9rem}'
     + '.aj-caixa input,.aj-caixa textarea{width:100%;box-sizing:border-box;font:inherit;font-weight:400;color:inherit;background:var(--card,#fff);min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--borda,#dde1ea);resize:vertical}'
     + '.aj-b{display:block;width:100%;min-height:44px;margin-top:8px;border-radius:10px;border:1px solid var(--borda,#dde1ea);background:var(--card,#fff);color:inherit;font:600 1rem system-ui,sans-serif;cursor:pointer}'
-    + '.aj-b.pri{background:var(--pri,#2457d6);border-color:var(--pri,#2457d6);color:#fff}.aj-x{min-height:36px;padding:4px 12px}'
+    + '.aj-b.pri{background:var(--pri,#0b1f3b);border-color:var(--pri,#0b1f3b);color:var(--pri-txt,#fff)}.aj-x{min-height:36px;padding:4px 12px}'
     + '.aj-sub{color:var(--sub,#5a6272);font-size:.85rem;margin:0 0 12px}.aj-erro{color:#b42323;margin:0 0 8px;font-size:.9rem}'
     + 'body{padding-bottom:80px}@media print{.aj-fab,.aj-caixa,.aj-fundo{display:none!important}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
