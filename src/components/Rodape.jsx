@@ -88,13 +88,6 @@ export default function Rodape({ ir = null, aoCriarConta = null, compacto = fals
           © {ANO} {NOME_PLATAFORMA} · Mantido por {CONTATO.responsavel}, {CONTATO.cidade}.
         </p>
         <p style={{ margin: 0 }}>
-          O {NOME_PLATAFORMA} pertence ao grupo{' '}
-          <a href="/netraxis.html" style={{ fontFamily: "'Exo 2', system-ui, sans-serif", letterSpacing: '0.03em', fontWeight: 800, color: 'var(--txt)' }}>
-            NETRAXIS <span style={{ color: 'var(--m0)' }}>TECH</span>
-          </a>
-          {' '}— Engenharia e tecnologia que transformam.
-        </p>
-        <p style={{ margin: 0 }}>
           O {NOME_PLATAFORMA} é uma ferramenta de organização de estudos. Não tem vínculo com bancas
           organizadoras nem com órgãos públicos, não vende vagas, não garante aprovação e não substitui
           a leitura do edital, que é sempre a fonte oficial.

@@ -1,149 +1,317 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Netraxis Tech – grupo ao qual pertence o EstudaAí</title>
-<meta name="description" content="Netraxis Tech: empresa de soluções tecnológicas que integra engenharia de software, impressão 3D, drones e conectividade via satélite.">
-<meta name="theme-color" content="#0b1f3b">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netraxis Tech</title>
+<meta name="description" content="Netraxis Tech: software, internet via satélite, impressão 3D e drones. Engenharia e tecnologia que transformam."><meta name="claude:search" content="Site institucional da Netraxis Tech, empresa de tecnologia de Rio Branco: logo animado com satélite no anel orbital, produtos de software (EstudaAí, goPDF, Netraxis Jus, Painel do Pregoeiro, Celebre) com links, serviços de Starlink, impressão 3D e drones, e contato pelo WhatsApp. Landing page azul-marinho e ciano.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,600;0,800;1,600;1,800&display=swap">
 <style>
-:root{--marinho:#0b1f3b;--fundo:#071428;--ciano:#00c6d7;--prata:#a7b0ba;--branco:#f5f7fa}
-*{box-sizing:border-box}
-body{margin:0;font-family:'Exo 2',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--fundo);color:var(--branco);line-height:1.6}
-a{color:var(--ciano)}
-.topo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1200px;margin:0 auto;padding:14px 20px;font-size:.9rem}
-.topo a{color:var(--branco);text-decoration:none;font-weight:600}
-.topo a:hover,.topo a:focus-visible{color:var(--ciano)}
-.topo .dir{margin-left:auto;color:var(--prata)}
-:focus-visible{outline:3px solid var(--ciano);outline-offset:2px}
-
-.painel{max-width:1200px;margin:0 auto 40px;border:1px solid #1f3a5f;border-radius:18px;overflow:hidden;background:var(--fundo)}
-.cima{display:grid;grid-template-columns:1fr 1fr}
-.marca{background:radial-gradient(circle at 35% 35%,#11305a 0%,#0b1f3b 55%,#081830 100%);display:flex;align-items:center;justify-content:center;border-right:3px solid var(--ciano)}
-.marca img{display:block;width:100%;height:100%;object-fit:cover}
-.sobre{padding:44px 40px;background:#071428}
-h1{font-weight:800;color:var(--ciano);font-size:2.4rem;line-height:1.1;margin:0 0 18px;letter-spacing:.01em}
-.sobre p{font-size:1.1rem;margin:0 0 28px;color:#e6ebf2}
-.rotulo{font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:.95rem;margin:0 0 18px;color:var(--branco)}
-.areas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.areas li{border:2px solid var(--ciano);border-radius:14px;padding:18px 10px;text-align:center;background:#0b1f3b}
-.areas svg{width:46px;height:46px;stroke:var(--ciano);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
-.areas .n{display:block;font-weight:800;font-size:1rem;line-height:1.15}
-.areas .s{display:block;font-weight:800;font-size:1.05rem;color:var(--ciano);margin-bottom:6px;line-height:1.2}
-.areas .d{display:block;font-size:.85rem;color:#cfd6df;line-height:1.35}
-
-.produtos{background:#0b1f3b;padding:36px 40px;border-top:1px solid #1f3a5f}
-.produtos ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px 30px;font-size:1.1rem}
-.produtos li::before{content:"▸ ";color:var(--branco)}
-.produtos a{color:var(--branco);text-decoration:underline;text-decoration-color:var(--ciano);text-underline-offset:4px}
-.produtos a:hover,.produtos a:focus-visible{color:var(--ciano)}
-.produtos small{color:var(--ciano)}
-.produtos .breve{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--prata);border:1px solid #2b4a72;border-radius:999px;padding:1px 8px;margin-left:4px;white-space:nowrap}
-.produtos .sub-rotulo{margin:30px 0 14px;font-size:.85rem;color:var(--prata)}
-.produtos ul.proximos{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.proximos li{border:1px dashed #2b4a72;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
-.proximos li::before{content:none}
-.proximos .nome{font-weight:700}
-.proximos .desc{font-size:.92rem;color:#cfd6df}
-.proximos .breve{margin:6px 0 0}
-.produtos li.atual{color:var(--ciano);font-weight:700}
-.produtos li.atual small{font-weight:400;color:var(--prata)}
-
-.valores{list-style:none;margin:0;padding:22px 30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px 20px;border-top:3px solid var(--ciano);background:#061226}
-.valores li{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.82rem}
-.valores svg{width:30px;height:30px;stroke:var(--ciano);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
-
-.rodape{max-width:1200px;margin:0 auto;padding:0 20px 40px;color:var(--prata);font-size:.88rem}
-
-@media (max-width:980px){
-  .cima{grid-template-columns:1fr}
-  .marca{border-right:0;border-bottom:3px solid var(--ciano)}
-  .areas{grid-template-columns:repeat(2,1fr)}
-}
-@media (max-width:560px){
-  .sobre,.produtos{padding:28px 20px}
-  h1{font-size:1.9rem}
-  .areas{grid-template-columns:1fr 1fr;gap:10px}
-}
+:root{color-scheme:dark;--navy:#0B1F3B;--night:#061226;--cyan:#00C6D7;--silver:#A7B0BA;--white:#F5F7FA;--muted:#C9D1DA}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--night);color:var(--white);font:16px/1.55 'Exo 2',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--cyan)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header class="topo">
-  <a href="/">← Voltar ao EstudaAí</a>
-  <span class="dir">O EstudaAí pertence ao grupo Netraxis Tech</span>
+
+<style>
+#top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(16px,4vw,40px);background:#061226e6;backdrop-filter:blur(8px);border-bottom:1px solid #00C6D733;transform:translateY(-100%);transition:transform .35s}
+#top.on{transform:none}
+#top .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--white);font-weight:800;font-style:italic;font-size:20px}
+#top .brand svg{width:38px;height:32px;transition:transform .6s}
+#top.on .brand svg{transform:rotate(360deg)}
+#top nav{display:flex;gap:6px;flex-wrap:wrap}
+#top nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:10px}
+#top nav a:hover{color:var(--cyan);background:#00C6D714}
+@media(max-width:640px){#top nav{display:none}}
+</style>
+<header id="top">
+  <a class="brand" href="#inicio" aria-label="Netraxis Tech, voltar ao início">
+    <svg viewBox="0 0 240 200" aria-hidden="true"><use href="#nx-symbol"/></svg>NETRAXIS
+  </a>
+  <nav><a href="#produtos">Produtos</a><a href="#servicos">Serviços</a><a href="#contato">Contato</a></nav>
 </header>
 
-<main class="painel">
-  <div class="cima">
-    <div class="marca">
-      <img src="/img/netraxis-tech.webp" width="1000" height="701" alt="Logotipo Netraxis Tech — Engenharia e tecnologia que transformam.">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#C9D1DA"/><stop offset="1" stop-color="#7E8894"/></linearGradient>
+    <linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FF3FF"/><stop offset=".5" stop-color="#00C6D7"/><stop offset="1" stop-color="#0077B6"/></linearGradient>
+    <symbol id="nx-symbol" viewBox="0 0 240 200">
+      <polygon points="40,186 84,186 84,78 40,30" fill="url(#gS)"/>
+      <polygon points="40,30 92,30 200,170 148,170" fill="url(#gC)"/>
+      <polygon points="156,14 200,14 200,170 156,122" fill="url(#gS)"/>
+      <path d="M14 160 C 50 70, 170 18, 232 30" fill="none" stroke="#00C6D7" stroke-width="7" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<style>
+#inicio{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 35% 40%,#12305A 0%,#0B1F3B 45%,#061226 100%)}
+#net{position:absolute;inset:0;width:100%;height:100%}
+.stage{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:clamp(14px,3vh,26px);padding:90px 16px 70px;text-align:center;will-change:transform}
+.logo-wrap{position:relative;perspective:900px;width:min(360px,72vw);aspect-ratio:240/200}
+.logo-btn{all:unset;display:block;width:100%;height:100%;cursor:pointer;border-radius:24px;transform-style:preserve-3d;transition:transform .25s ease-out}
+.logo-btn svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 18px 30px #0008)}
+.logo-btn:focus-visible{outline:3px solid var(--cyan);outline-offset:10px}
+/* entrada */
+.p1,.p3{transform-box:fill-box;transform-origin:50% 100%}
+.p3{transform-origin:50% 0}
+.go .p1{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.go .p3{animation:drop .6s .15s cubic-bezier(.2,.8,.2,1) both}
+.go .p2{animation:slide .6s .45s cubic-bezier(.2,.8,.2,1) both}
+.go .orb{stroke-dasharray:260;animation:draw .9s .8s ease-out both}
+.go .sat{animation:fade .4s 1.6s both}
+@keyframes rise{from{transform:scaleY(0);opacity:0}}
+@keyframes drop{from{transform:scaleY(0);opacity:0}}
+@keyframes slide{from{transform:translate(-40px,-50px);opacity:0}}
+@keyframes draw{from{stroke-dashoffset:260}}
+@keyframes fade{from{opacity:0}}
+.word{display:flex;flex-direction:column;align-items:center;gap:10px}
+.word .n{font-weight:800;font-style:italic;font-size:clamp(44px,11vw,108px);letter-spacing:.05em;line-height:1;display:flex}
+.word .n span{display:inline-block}
+.go .word .n span{animation:letter .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(1s + var(--i)*.06s)}
+@keyframes letter{from{opacity:0;transform:translateY(.4em) skewX(-12deg);filter:blur(6px)}}
+.tech{display:flex;align-items:center;gap:18px;color:var(--cyan);font-weight:600;font-size:clamp(22px,5vw,52px);letter-spacing:.6em;line-height:1;padding-left:.6em}
+.tech i{display:block;width:clamp(40px,9vw,104px);height:3px;background:var(--cyan)}
+.go .tech i{animation:line .6s 1.55s ease-out both}
+.go .tech i:first-child{transform-origin:right}.go .tech i:last-child{transform-origin:left}
+.go .tech b{animation:fade .6s 1.55s both}
+@keyframes line{from{transform:scaleX(0)}}
+.tech b{font-weight:600}
+.slogan{margin:0;font-weight:600;font-style:italic;font-size:clamp(17px,2.6vw,30px)}
+.go .slogan{animation:up .7s 1.9s ease-out both}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.ceo{margin:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;font-size:clamp(15px,1.8vw,18px);color:var(--muted)}
+.ceo b{color:var(--white);font-weight:800;letter-spacing:.02em}
+.ceo i{width:28px;height:2px;background:var(--cyan)}
+.go .ceo{animation:up .7s 2.25s ease-out both}
+.stage:has(.open) .ceo{opacity:.18;transition:opacity .3s}
+.cbtn{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 18px;border-radius:999px;background:var(--cyan);color:var(--night);font-weight:800;font-size:15px;transition:filter .2s,transform .2s}
+.cbtn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.cbtn svg{width:18px;height:18px}
+.hint{margin:0;font-size:14px;color:var(--muted)}
+.go .hint{animation:fade .6s 2.6s both}
+/* menu das frentes */
+.front{position:absolute;left:50%;top:44%;width:140px;margin:-27px 0 0 -70px;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;border:2px solid var(--cyan);background:#0B1F3Bf2;color:var(--white);text-decoration:none;font-weight:800;font-size:14px;letter-spacing:.04em;opacity:0;pointer-events:none;transform:translate(0,0) scale(.4);transition:transform .45s cubic-bezier(.2,1.3,.4,1),opacity .3s,background .2s;z-index:2}
+.front svg{flex:none;width:26px;height:26px}
+.front:hover{background:var(--cyan);color:var(--night)}
+.front:hover svg{stroke:var(--night)}
+.open .front{opacity:1;pointer-events:auto;transform:translate(var(--x),var(--y)) scale(1)}
+.open .front:nth-of-type(2){transition-delay:.05s}.open .front:nth-of-type(3){transition-delay:.1s}.open .front:nth-of-type(4){transition-delay:.15s}
+.stage:has(.open) .word,.stage:has(.open) .slogan,.stage:has(.open) .hint{opacity:.18;transition:opacity .3s}
+.scrolldown{position:absolute;bottom:22px;left:50%;translate:-50% 0;z-index:1;color:var(--muted);text-decoration:none;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.scrolldown span{width:2px;height:28px;background:linear-gradient(var(--cyan),transparent);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.3}}
+</style>
+<section id="inicio">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="stage go" id="stage">
+    <div class="logo-wrap" id="wrap">
+      <button class="logo-btn" id="logo" aria-expanded="false" aria-controls="fronts" aria-label="Netraxis Tech — abrir as frentes da empresa">
+        <svg viewBox="0 0 240 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#C9D1DA"/><stop offset="1" stop-color="#7E8894"/></linearGradient>
+            <radialGradient id="glow"><stop offset="0" stop-color="#E9FEFF"/><stop offset=".35" stop-color="#7FF3FF"/><stop offset="1" stop-color="#00C6D7" stop-opacity="0"/></radialGradient>
+          </defs>
+          <polygon class="p1" points="40,186 84,186 84,78 40,30" fill="url(#shine)"/>
+          <polygon class="p2" points="40,30 92,30 200,170 148,170" fill="url(#gC)"/>
+          <polygon class="p3" points="156,14 200,14 200,170 156,122" fill="url(#shine)"/>
+          <path class="orb" id="orb" d="M14 160 C 50 70, 170 18, 232 30" fill="none" stroke="#00C6D7" stroke-width="7" stroke-linecap="round"/>
+          <g class="sat"><circle id="trail" r="9" fill="url(#glow)" opacity=".55"/><circle id="sat" r="10" fill="url(#glow)"/><circle id="core" r="3.4" fill="#fff"/></g>
+        </svg>
+      </button>
+      <div id="fronts">
+        <a class="front" href="#produtos" style="--x:-200px;--y:-70px"><svg viewBox="0 0 24 24" fill="none" stroke="#00C6D7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M9 9l-2 2 2 2M15 9l2 2-2 2M8 21h8M12 17v4"/></svg>SOFTWARE</a>
+        <a class="front" href="#d3" style="--x:-215px;--y:40px"><svg viewBox="0 0 24 24" fill="none" stroke="#00C6D7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16M12 3v4M10 7h4l-2 2z"/><path d="M12 11l7 4-7 4-7-4z"/><path d="M5 15v3l7 4 7-4v-3"/></svg>3D</a>
+        <a class="front" href="#connect" style="--x:200px;--y:-70px"><svg viewBox="0 0 24 24" fill="none" stroke="#00C6D7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13a7 7 0 0 0 7 7"/><path d="M4 10l10 10"/><path d="M4 10a10 10 0 0 1 10 10"/><circle cx="16" cy="8" r="1.5"/><path d="M14 4a6 6 0 0 1 6 6M14 1a9 9 0 0 1 9 9"/><path d="M9 15l-5 7h8"/></svg>CONNECT</a>
+        <a class="front" href="#aero" style="--x:215px;--y:40px"><svg viewBox="0 0 24 24" fill="none" stroke="#00C6D7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h6M16 5h6M5 5v3M19 5v3"/><path d="M5 8l4 3h6l4-3"/><rect x="9" y="10" width="6" height="5" rx="1.5"/><circle cx="12" cy="17.5" r="1.8"/><path d="M9 15l-2 4M15 15l2 4"/></svg>AERO</a>
+      </div>
     </div>
-
-    <section class="sobre" aria-labelledby="titulo">
-      <h1 id="titulo">A NETRAXIS TECH</h1>
-      <p>Empresa de soluções tecnológicas que integra engenharia de software, impressão 3D, drones e conectividade via satélite para transformar ideias em produtos e serviços inteligentes.</p>
-
-      <h2 class="rotulo">Nossas áreas de atuação</h2>
-      <ul class="areas">
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M10 8l-2 2 2 2M14 8l2 2-2 2"/></svg>
-          <span class="n">NETRAXIS</span><span class="s">SOFTWARE</span>
-          <span class="d">Sistemas, apps e plataformas</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M12 3v5M10 6l2 2 2-2"/><path d="M12 11l7 3.5-7 3.5-7-3.5z"/><path d="M5 17.5l7 3.5 7-3.5"/></svg>
-          <span class="n">NETRAXIS</span><span class="s">3D</span>
-          <span class="d">Impressão 3D e fabricação digital</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a7 7 0 0 0 10 10z"/><path d="M9 15l3-3M6 21h6"/><path d="M14 3a7 7 0 0 1 7 7M14 6.5a3.5 3.5 0 0 1 3.5 3.5"/><circle cx="14.5" cy="9.5" r=".6"/></svg>
-          <span class="n">NETRAXIS</span><span class="s">CONNECT</span>
-          <span class="d">Internet via satélite (Starlink)</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h6M15 5h6M6 5v3M18 5v3"/><path d="M6 8l4 3M18 8l-4 3"/><rect x="9.5" y="10" width="5" height="5" rx="1.5"/><path d="M10 15l-2 4M14 15l2 4"/><circle cx="12" cy="17.5" r="1.3"/></svg>
-          <span class="n">NETRAXIS</span><span class="s">AERO</span>
-          <span class="d">Drones: aluguel e filmagens aéreas</span>
-        </li>
-      </ul>
-    </section>
+    <div class="word" aria-label="Netraxis Tech">
+      <div class="n" aria-hidden="true"><span style="--i:0">N</span><span style="--i:1">E</span><span style="--i:2">T</span><span style="--i:3">R</span><span style="--i:4">A</span><span style="--i:5">X</span><span style="--i:6">I</span><span style="--i:7">S</span></div>
+      <div class="tech" aria-hidden="true"><i></i><b>TECH</b><i></i></div>
+    </div>
+    <p class="slogan">Engenharia e tecnologia que transformam.</p>
+    <div class="ceo"><i></i><span><b>Francisco Neto</b> · CEO e fundador</span><a class="cbtn" href="https://wa.me/5568992082039?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Netraxis%20Tech" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>Fale no WhatsApp</a></div>
+    
   </div>
+  <a class="scrolldown" href="#produtos">conheça os produtos<span></span></a>
+</section>
 
-  <section class="produtos" aria-labelledby="tit-produtos">
-    <h2 class="rotulo" id="tit-produtos">Produtos Netraxis Software</h2>
-    <ul>
-      <li class="atual"><a href="/" style="color:inherit">EstudaAí</a> — estudos <small>(você está aqui)</small></li>
-      <li><a href="https://gopdf.com.br" target="_blank" rel="noopener">goPDF — ferramentas PDF</a> <small>↗</small></li>
-      <li><a href="https://netraxisjus.com.br" target="_blank" rel="noopener">Jurídico — escritórios</a> <small>↗</small></li>
-    </ul>
+<style>
+.band{padding:clamp(56px,9vw,100px) clamp(16px,4vw,40px)}
+#produtos{background:var(--navy)}
+.in{max-width:1160px;margin:0 auto}
+h2{margin:0 0 10px;font-size:clamp(30px,4.5vw,46px);line-height:1.05;font-weight:800}
+.lead{margin:0 0 36px;color:var(--muted);max-width:62ch;font-size:17px}
+.prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.prod{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:18px;background:var(--night);border:2px solid #00C6D740;transition:border-color .2s,transform .2s}
+.prod:hover{border-color:var(--cyan);transform:translateY(-4px)}
+.prod .tag{align-self:flex-start;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:#00C6D722;color:var(--cyan)}
+.prod .tag.soon{background:#A7B0BA22;color:var(--silver)}
+.prod h3{margin:0;font-size:24px;font-weight:800;line-height:1.1}
+.prod p{margin:0;color:var(--muted);font-size:15px;flex:1}
+.prod ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.prod li{font-size:13px;padding:3px 9px;border-radius:8px;border:1px solid #A7B0BA44;color:var(--muted)}
+.go-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;align-self:flex-start;padding:0 16px;border-radius:10px;background:var(--cyan);color:var(--night);font-weight:800;text-decoration:none}
+.go-link:hover{filter:brightness(1.12)}
+.go-link.off{background:transparent;border:1px solid #A7B0BA55;color:var(--silver);pointer-events:none}
+</style>
+<section class="band" id="produtos">
+  <div class="in">
+    <h2>Produtos Netraxis Software</h2>
+    <p class="lead">Sistemas criados a partir da prática no Direito, nas licitações públicas e nos estudos para concursos.</p>
+    <div class="prods" id="prodlist"></div>
+  </div>
+</section>
 
-    <h3 class="rotulo sub-rotulo">Em desenvolvimento · em breve</h3>
-    <ul class="proximos">
-      <li>
-        <span class="nome">Painel do Pregoeiro — licitações</span>
-        <span class="desc">Extensão para os navegadores Google Chrome e Microsoft Edge</span>
-        <span class="breve">Em desenvolvimento</span>
-      </li>
-      <li>
-        <span class="nome">Eventos — buffet e cerimonial</span>
-        <span class="desc">Site e aplicativo para gestão de buffet e cerimonial</span>
-        <span class="breve">Em desenvolvimento</span>
-      </li>
-    </ul>
-  </section>
+<style>
+#servicos{background:var(--night)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.cards article{display:flex;flex-direction:column;gap:8px;border:2px solid #00C6D766;border-radius:18px;padding:24px;background:linear-gradient(160deg,#0B1F3B,#061226);transition:border-color .2s,transform .2s}
+.cards article:target,.cards article:hover{border-color:var(--cyan);transform:translateY(-4px)}
+.cards svg{width:40px;height:40px}
+.cards h3{margin:0;font-size:22px;font-weight:800}
+.cards h3 span{color:var(--cyan)}
+.cards p{margin:0;color:var(--muted);font-size:15px;flex:1}
+.cards small{color:var(--cyan);font-weight:700;font-size:13px}
+.cards small.soon{color:var(--silver)}
+</style>
+<section class="band" id="servicos">
+  <div class="in">
+    <h2>Serviços</h2>
+    <p class="lead">Além do software, a Netraxis leva conectividade, fabricação digital e imagens aéreas para eventos, obras e o campo.</p>
+    <div class="cards">
+      <article id="connect"><svg viewBox="0 0 24 24" fill="none" stroke="#00C6D7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13a7 7 0 0 0 7 7"/><path d="M4 10l10 10"/><path d="M4 10a10 10 0 0 1 10 10"/><circle cx="16" cy="8" r="1.5"/><path d="M14 4a6 6 0 0 1 6 6M14 1a9 9 0 0 1 9 9"/><path d="M9 15l-5 7h8"/></svg><h3>NETRAXIS <span>CONNECT</span></h3><p>Aluguel de antenas Starlink: internet via satélite para eventos, obras, fazendas e zona rural.</p><small>Disponível</small></article>
+      <article id="d3"><svg viewBox="0 0 24 24" fill="none" stroke="#00C6D7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16M12 3v4M10 7h4l-2 2z"/><path d="M12 11l7 4-7 4-7-4z"/><path d="M5 15v3l7 4 7-4v-3"/></svg><h3>NETRAXIS <span>3D</span></h3><p>Impressão 3D e fabricação digital: peças, protótipos, brindes e maquetes.</p><small class="soon">Em breve</small></article>
+      <article id="aero"><svg viewBox="0 0 24 24" fill="none" stroke="#00C6D7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h6M16 5h6M5 5v3M19 5v3"/><path d="M5 8l4 3h6l4-3"/><rect x="9" y="10" width="6" height="5" rx="1.5"/><circle cx="12" cy="17.5" r="1.8"/><path d="M9 15l-2 4M15 15l2 4"/></svg><h3>NETRAXIS <span>AERO</span></h3><p>Drones: aluguel, filmagens e fotos aéreas e inspeções.</p><small class="soon">Em breve</small></article>
+    </div>
+  </div>
+</section>
 
-  <ul class="valores" aria-label="Nossos valores">
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Precisão e qualidade</li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Inovação aplicada</li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Soluções sob medida</li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-6M9 20v-9M14 20v-6M19 20V9"/><path d="M4 10l5-4 5 3 6-6M16 3h4v4"/></svg>Eficiência e resultado</li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Confiabilidade</li>
-  </ul>
-</main>
+<style>
+#contato{background:linear-gradient(120deg,#0B1F3B,#061226);border-top:2px solid var(--cyan)}
+#contato .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
+#contato h2{margin-bottom:6px}
+#contato p{margin:0;color:var(--muted);font-size:17px}
+.wa{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 26px;border-radius:999px;background:var(--cyan);color:var(--night);font-weight:800;font-size:18px;text-decoration:none}
+.wa:hover{filter:brightness(1.12)}
+.wa svg{width:24px;height:24px}
+footer{padding:28px 16px;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid #00C6D733;background:var(--night)}
+</style>
+<section class="band" id="contato">
+  <div class="in">
+    <div>
+      <h2>Vamos conversar?</h2>
+      <p>Orçamentos, dúvidas sobre os sistemas e aluguel de Starlink.<br>WhatsApp (68) 99208-2039 · Rio Branco/AC</p>
+    </div>
+    <a class="wa" href="https://wa.me/5568992082039?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Netraxis%20Tech" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>Falar no WhatsApp</a>
+  </div>
+</section>
+<footer>Netraxis Tech · Francisco Neto, CEO e fundador · Engenharia e tecnologia que transformam.</footer>
 
-<footer class="rodape">
-  <p>© 2026 Netraxis Tech · <a href="/">EstudaAí</a> · <a href="/sobre.html">Sobre</a> · <a href="/contato.html">Contato</a> · <a href="mailto:suporteestudaaiconcursos@gmail.com">suporteestudaaiconcursos@gmail.com</a></p>
-</footer>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+
+/* produtos */
+const prods = [
+  ['EstudaAí','Plataforma de estudos para concursos e OAB, com conteúdo programático verticalizado por cargo e marcação do que já foi estudado.',['OAB 48','PC/AC','CMRB','Câmara dos Deputados'],'No ar','https://estudaaiconcursos.com.br','Acessar o EstudaAí'],
+  ['goPDF','Gestão de PDFs online: juntar, dividir, compactar, reorganizar e converter de e para Word, Excel, PowerPoint e imagens, com OCR, tradução, assinatura digital e leitura de editais. Tem plano gratuito.',['Juntar e dividir','Compactar','Converter','OCR','Traduzir','Assinatura A1 ICP-Brasil','Edital PDF','Juntar pastas'],'No ar','https://gopdf.com.br','Acessar o goPDF'],
+  ['Netraxis Jus','Gestão jurídica para escritórios: processos, clientes, movimentações do DataJud/CNJ, prazos, agenda, petições com IA e financeiro.',['Processos','Prazos','IA','Financeiro'],'No ar','https://netraxisjus.com.br','Acessar o Netraxis Jus'],
+  ['Painel do Pregoeiro','Extensão para Chrome e Edge que avisa quando um processo de compras é atribuído ao pregoeiro e filtra os seus processos.',['Chrome','Edge','Licitações'],'Em teste','',''],
+  ['Celebre','Gestão de eventos para buffets e cerimoniais: orçamentos, eventos, convidados e financeiro de cada empresa.',['Buffet','Cerimonial','Web e celular'],'Em desenvolvimento','','']
+];
+$('#prodlist').innerHTML = prods.map(([n,d,t,st,u,l]) => `<article class="prod"><span class="tag${u?'':' soon'}">${st}</span><h3>${n}</h3><p>${d}</p><ul>${t.map(x=>`<li>${x}</li>`).join('')}</ul>${u?`<a class="go-link" href="${u}" target="_blank" rel="noopener">${l} →</a>`:`<span class="go-link off">Em breve</span>`}</article>`).join('');
+
+/* satélite */
+const orb = $('#orb'), sat = $('#sat'), core = $('#core'), trail = $('#trail');
+const L = orb.getTotalLength();
+let t0 = performance.now();
+function place(el, d){ const p = orb.getPointAtLength(((d % L)+L)%L); el.setAttribute('cx',p.x); el.setAttribute('cy',p.y); }
+function satLoop(now){
+  const d = ((now - t0) / 2600) * L;
+  const k = d % L;
+  place(sat,k); place(core,k); place(trail, k - 16);
+  const edge = Math.min(k, L-k) / 30;
+  sat.parentNode.style.opacity = Math.min(1, edge);
+  requestAnimationFrame(satLoop);
+}
+if (!reduce) requestAnimationFrame(satLoop); else { place(sat,L*.7); place(core,L*.7); trail.remove(); }
+
+/* inclinação 3D + brilho */
+const logo = $('#logo'), shine = $('#shine');
+function tilt(e){
+  const r = logo.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  logo.style.transform = `rotateY(${x*22}deg) rotateX(${-y*22}deg) scale(1.03)`;
+  shine.setAttribute('x1', -x*.8); shine.setAttribute('y1', -y*.8);
+  shine.setAttribute('x2', 1 - x*.8); shine.setAttribute('y2', 1 - y*.8);
+}
+function untilt(){ logo.style.transform=''; shine.setAttribute('x1',0);shine.setAttribute('y1',0);shine.setAttribute('x2',1);shine.setAttribute('y2',1); }
+if (!reduce) { $('#inicio').addEventListener('pointermove', e => { if (e.pointerType==='mouse') tilt(e); }); $('#inicio').addEventListener('pointerleave', untilt); }
+
+/* menu das frentes */
+const wrap = $('#wrap');
+function setOpen(v){ wrap.classList.toggle('open', v); logo.setAttribute('aria-expanded', v); }
+logo.addEventListener('click', e => { e.stopPropagation(); setOpen(!wrap.classList.contains('open')); });
+document.addEventListener('click', e => { if (!wrap.contains(e.target)) setOpen(false); });
+document.addEventListener('keydown', e => { if (e.key==='Escape') setOpen(false); });
+function spread(){
+  const w = innerWidth < 560;
+  const pos = w ? [[-78,-150],[-78,150],[78,-150],[78,150]] : [[-200,-70],[-215,40],[200,-70],[215,40]];
+  document.querySelectorAll('.front').forEach((a,i)=>{ a.style.setProperty('--x', pos[i][0]+'px'); a.style.setProperty('--y', pos[i][1]+'px'); });
+}
+spread(); addEventListener('resize', spread);
+
+/* rolagem: encolhe o logo e mostra o cabeçalho */
+const stage = $('#stage'), top = $('#top');
+function onScroll(){
+  const h = innerHeight, y = scrollY, p = Math.min(1, y / (h*.7));
+  if (!reduce) { stage.style.transform = `translateY(${y*.35}px) scale(${1 - p*.45})`; stage.style.opacity = 1 - p*.9; }
+  top.classList.toggle('on', y > h*.55);
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* rede de partículas */
+const cv = $('#net'), cx = cv.getContext('2d');
+let pts = [], W = 0, H = 0, mx = -999, my = -999, netOn = !reduce;
+function size(){
+  const dpr = Math.min(2, devicePixelRatio||1);
+  W = cv.clientWidth; H = cv.clientHeight; cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+  const n = Math.round(Math.min(90, W*H/16000));
+  pts = Array.from({length:n}, () => ({x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.3, vy:(Math.random()-.5)*.3}));
+}
+const ro = new ResizeObserver(size); ro.observe(cv);
+$('#inicio').addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+$('#inicio').addEventListener('pointerleave', () => { mx = my = -999; });
+function net(){
+  cx.clearRect(0,0,W,H);
+  if (netOn) {
+    for (const p of pts) {
+      const dx = p.x - mx, dy = p.y - my, d2 = dx*dx + dy*dy;
+      if (d2 < 14000) { const f = (14000 - d2) / 14000 * .9; p.x += dx/Math.sqrt(d2+1)*f; p.y += dy/Math.sqrt(d2+1)*f; }
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+    }
+    for (let i = 0; i < pts.length; i++) for (let j = i+1; j < pts.length; j++) {
+      const a = pts[i], b = pts[j], d = Math.hypot(a.x-b.x, a.y-b.y);
+      if (d < 130) { cx.strokeStyle = `rgba(0,198,215,${(1-d/130)*.28})`; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(a.x,a.y); cx.lineTo(b.x,b.y); cx.stroke(); }
+    }
+    cx.fillStyle = 'rgba(127,243,255,.75)';
+    for (const p of pts) { cx.beginPath(); cx.arc(p.x,p.y,1.6,0,7); cx.fill(); }
+  }
+  if (!reduce) requestAnimationFrame(net);
+}
+net();
+}
+</script>
 </body>
 </html>
