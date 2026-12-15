@@ -61,6 +61,7 @@ export default function Rodape({ ir = null, aoCriarConta = null, compacto = fals
             <h2 style={colTitulo}>Institucional</h2>
             <ul style={listaEstilo}>
               <Item href="/sobre.html">Quem mantém o {NOME_PLATAFORMA}</Item>
+              <Item href="/netraxis.html">Grupo Netraxis Tech</Item>
               <Item href="/privacidade.html">Política de Privacidade</Item>
               <Item href="/termos.html">Termos de Uso</Item>
               <Item href="/privacidade.html#cookies">Política de Cookies</Item>
@@ -85,6 +86,13 @@ export default function Rodape({ ir = null, aoCriarConta = null, compacto = fals
       <div className="sub peq" style={{ display: 'grid', gap: 6, paddingBottom: 16 }}>
         <p style={{ margin: 0 }}>
           © {ANO} {NOME_PLATAFORMA} · Mantido por {CONTATO.responsavel}, {CONTATO.cidade}.
+        </p>
+        <p style={{ margin: 0 }}>
+          O {NOME_PLATAFORMA} pertence ao grupo{' '}
+          <a href="/netraxis.html" style={{ fontFamily: "'Exo 2', system-ui, sans-serif", letterSpacing: '0.03em', fontWeight: 800, color: 'var(--txt)' }}>
+            NETRAXIS <span style={{ color: 'var(--m0)' }}>TECH</span>
+          </a>
+          {' '}— Engenharia e tecnologia que transformam.
         </p>
         <p style={{ margin: 0 }}>
           O {NOME_PLATAFORMA} é uma ferramenta de organização de estudos. Não tem vínculo com bancas

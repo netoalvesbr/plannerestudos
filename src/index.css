@@ -1,12 +1,18 @@
 :root {
-  --bg: #f6f7fb;
+  /* Paleta Netraxis Tech: azul-marinho #0B1F3B, ciano #00C6D7, prata #A7B0BA, branco #F5F7FA */
+  --marinho: #0b1f3b;
+  --ciano: #00c6d7;
+  --prata: #a7b0ba;
+  --branco: #f5f7fa;
+  --bg: #f5f7fa;
   --card: #ffffff;
-  --txt: #1b1f2a;
-  --sub: #5a6272;
-  --borda: #dde1ea;
-  --pri: #2457d6;
+  --txt: #0b1f3b;
+  --sub: #4f5b6b;
+  --borda: #d6dce4;
+  --pri: #0b1f3b;
   --pri-txt: #ffffff;
-  --pri-claro: #e7eeff;
+  --pri-claro: #dff7fa;
+  --destaque: #00c6d7;
   --ok: #157a3d;
   --ok-bg: #e3f5ea;
   --erro: #b42323;
@@ -15,21 +21,22 @@
   --alerta-bg: #fff4d6;
   --sombra: 0 1px 3px rgba(20, 30, 60, 0.08), 0 4px 14px rgba(20, 30, 60, 0.06);
   --raio: 14px;
-  --m0: #2457d6; --m1: #157a3d; --m2: #a4481f; --m3: #7a3db8; --m4: #0b6f78; --m5: #a8326e;
+  --m0: #007c89; --m1: #157a3d; --m2: #a4481f; --m3: #7a3db8; --m4: #0b6f78; --m5: #a8326e;
   color-scheme: light;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Exo 2', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   font-size: 16px;
   line-height: 1.5;
 }
 [data-tema='escuro'] {
-  --bg: #11141b;
-  --card: #1a1f2a;
-  --txt: #e9ecf3;
-  --sub: #a3abbb;
-  --borda: #2e3544;
-  --pri: #6f9bff;
-  --pri-txt: #0c1222;
-  --pri-claro: #1f2b48;
+  --bg: #071428;
+  --card: #0b1f3b;
+  --txt: #f5f7fa;
+  --sub: #a7b0ba;
+  --borda: #1f3a5f;
+  --pri: #00c6d7;
+  --pri-txt: #0b1f3b;
+  --pri-claro: #0d3350;
+  --destaque: #00c6d7;
   --ok: #5fd28a;
   --ok-bg: #143223;
   --erro: #ff8a8a;
@@ -37,16 +44,17 @@
   --alerta: #ffcf66;
   --alerta-bg: #3a2f12;
   --sombra: 0 1px 3px rgba(0, 0, 0, 0.4);
-  --m0: #8fb2ff; --m1: #6fdc98; --m2: #ffab80; --m3: #c9a4ff; --m4: #6fd8e2; --m5: #ff9cc9;
+  --m0: #00c6d7; --m1: #6fdc98; --m2: #ffab80; --m3: #c9a4ff; --m4: #6fd8e2; --m5: #ff9cc9;
   color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
+a { color: var(--pri); }
 body { margin: 0; background: var(--bg); color: var(--txt); }
 button, select, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--pri); outline-offset: 2px; }
-h1, h2, h3 { line-height: 1.25; margin: 0 0 0.5rem; }
+h1, h2, h3 { font-family: 'Exo 2', system-ui, sans-serif; line-height: 1.25; margin: 0 0 0.5rem; }
 h1 { font-size: 1.4rem; }
 h2 { font-size: 1.15rem; }
 h3 { font-size: 1rem; }
@@ -59,10 +67,10 @@ p { margin: 0 0 0.6rem; }
 /* topo */
 .topo {
   position: sticky; top: 0; z-index: 20; background: var(--bg);
-  border-bottom: 1px solid var(--borda); margin: 0 -14px 14px; padding: 8px 14px;
+  border-bottom: 2px solid var(--destaque); margin: 0 -14px 14px; padding: 8px 14px;
 }
 .topo-linha { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.logo { font-weight: 800; font-size: 1.15rem; color: var(--pri); margin-right: auto; background: none; border: 0; padding: 4px 0; }
+.logo { font-family: 'Exo 2', system-ui, sans-serif; font-style: italic; letter-spacing: 0.01em; font-weight: 800; font-size: 1.15rem; color: var(--pri); margin-right: auto; background: none; border: 0; padding: 4px 0; }
 .nav { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
 .nav button {
   border: 1px solid var(--borda); background: var(--card); border-radius: 999px;
@@ -111,7 +119,7 @@ td.erro { color: var(--erro); }
 .dias button[aria-pressed='true'] { background: var(--pri); color: var(--pri-txt); border-color: var(--pri); }
 .bloco-card { text-align: left; width: 100%; cursor: pointer; }
 .barra { height: 8px; background: var(--borda); border-radius: 99px; overflow: hidden; margin: 8px 0; }
-.barra > i { display: block; height: 100%; background: var(--pri); }
+.barra > i { display: block; height: 100%; background: var(--destaque); }
 
 /* questão */
 .q-topo {
@@ -419,7 +427,7 @@ mark { background: #ffe082; color: #000; border-radius: 2px; }
   position: absolute; min-height: 0; padding: 0; margin: 0; background: transparent;
   border: 2px solid transparent; border-radius: 4px; cursor: pointer;
 }
-.sum-alvo:hover, .sum-alvo:focus-visible { border-color: #2457d6; background: rgba(36, 87, 214, 0.12); outline: none; }
+.sum-alvo:hover, .sum-alvo:focus-visible { border-color: #00c6d7; background: rgba(0, 198, 215, 0.14); outline: none; }
 .sum-alvo.escolhido { border: 3px solid #157a3d; background: rgba(21, 122, 61, 0.14); }
 .sum-ok {
   position: absolute; left: calc(100% + 2px); top: 50%; transform: translateY(-50%); white-space: nowrap;

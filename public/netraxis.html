@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Netraxis Tech – grupo ao qual pertence o EstudaAí</title>
+<meta name="description" content="Netraxis Tech: empresa de soluções tecnológicas que integra engenharia de software, impressão 3D, drones e conectividade via satélite.">
+<meta name="theme-color" content="#0b1f3b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<style>
+:root{--marinho:#0b1f3b;--fundo:#071428;--ciano:#00c6d7;--prata:#a7b0ba;--branco:#f5f7fa}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Exo 2',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--fundo);color:var(--branco);line-height:1.6}
+a{color:var(--ciano)}
+.topo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1200px;margin:0 auto;padding:14px 20px;font-size:.9rem}
+.topo a{color:var(--branco);text-decoration:none;font-weight:600}
+.topo a:hover,.topo a:focus-visible{color:var(--ciano)}
+.topo .dir{margin-left:auto;color:var(--prata)}
+:focus-visible{outline:3px solid var(--ciano);outline-offset:2px}
+
+.painel{max-width:1200px;margin:0 auto 40px;border:1px solid #1f3a5f;border-radius:18px;overflow:hidden;background:var(--fundo)}
+.cima{display:grid;grid-template-columns:1fr 1fr}
+.marca{background:radial-gradient(circle at 35% 35%,#11305a 0%,#0b1f3b 55%,#081830 100%);display:flex;align-items:center;justify-content:center;border-right:3px solid var(--ciano)}
+.marca img{display:block;width:100%;height:100%;object-fit:cover}
+.sobre{padding:44px 40px;background:#071428}
+h1{font-weight:800;color:var(--ciano);font-size:2.4rem;line-height:1.1;margin:0 0 18px;letter-spacing:.01em}
+.sobre p{font-size:1.1rem;margin:0 0 28px;color:#e6ebf2}
+.rotulo{font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:.95rem;margin:0 0 18px;color:var(--branco)}
+.areas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.areas li{border:2px solid var(--ciano);border-radius:14px;padding:18px 10px;text-align:center;background:#0b1f3b}
+.areas svg{width:46px;height:46px;stroke:var(--ciano);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
+.areas .n{display:block;font-weight:800;font-size:1rem;line-height:1.15}
+.areas .s{display:block;font-weight:800;font-size:1.05rem;color:var(--ciano);margin-bottom:6px;line-height:1.2}
+.areas .d{display:block;font-size:.85rem;color:#cfd6df;line-height:1.35}
+
+.produtos{background:#0b1f3b;padding:36px 40px;border-top:1px solid #1f3a5f}
+.produtos ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px 30px;font-size:1.1rem}
+.produtos li::before{content:"▸ ";color:var(--branco)}
+.produtos li.atual{color:var(--ciano);font-weight:700}
+.produtos li.atual small{font-weight:400;color:var(--prata)}
+
+.valores{list-style:none;margin:0;padding:22px 30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px 20px;border-top:3px solid var(--ciano);background:#061226}
+.valores li{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.82rem}
+.valores svg{width:30px;height:30px;stroke:var(--ciano);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+
+.rodape{max-width:1200px;margin:0 auto;padding:0 20px 40px;color:var(--prata);font-size:.88rem}
+
+@media (max-width:980px){
+  .cima{grid-template-columns:1fr}
+  .marca{border-right:0;border-bottom:3px solid var(--ciano)}
+  .areas{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .sobre,.produtos{padding:28px 20px}
+  h1{font-size:1.9rem}
+  .areas{grid-template-columns:1fr 1fr;gap:10px}
+}
+</style>
+</head>
+<body>
+<header class="topo">
+  <a href="/">← Voltar ao EstudaAí</a>
+  <span class="dir">O EstudaAí pertence ao grupo Netraxis Tech</span>
+</header>
+
+<main class="painel">
+  <div class="cima">
+    <div class="marca">
+      <img src="/img/netraxis-tech.webp" width="1000" height="701" alt="Logotipo Netraxis Tech — Engenharia e tecnologia que transformam.">
+    </div>
+
+    <section class="sobre" aria-labelledby="titulo">
+      <h1 id="titulo">A NETRAXIS TECH</h1>
+      <p>Empresa de soluções tecnológicas que integra engenharia de software, impressão 3D, drones e conectividade via satélite para transformar ideias em produtos e serviços inteligentes.</p>
+
+      <h2 class="rotulo">Nossas áreas de atuação</h2>
+      <ul class="areas">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M10 8l-2 2 2 2M14 8l2 2-2 2"/></svg>
+          <span class="n">NETRAXIS</span><span class="s">SOFTWARE</span>
+          <span class="d">Sistemas, apps e plataformas</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M12 3v5M10 6l2 2 2-2"/><path d="M12 11l7 3.5-7 3.5-7-3.5z"/><path d="M5 17.5l7 3.5 7-3.5"/></svg>
+          <span class="n">NETRAXIS</span><span class="s">3D</span>
+          <span class="d">Impressão 3D e fabricação digital</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a7 7 0 0 0 10 10z"/><path d="M9 15l3-3M6 21h6"/><path d="M14 3a7 7 0 0 1 7 7M14 6.5a3.5 3.5 0 0 1 3.5 3.5"/><circle cx="14.5" cy="9.5" r=".6"/></svg>
+          <span class="n">NETRAXIS</span><span class="s">CONNECT</span>
+          <span class="d">Internet via satélite (Starlink)</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h6M15 5h6M6 5v3M18 5v3"/><path d="M6 8l4 3M18 8l-4 3"/><rect x="9.5" y="10" width="5" height="5" rx="1.5"/><path d="M10 15l-2 4M14 15l2 4"/><circle cx="12" cy="17.5" r="1.3"/></svg>
+          <span class="n">NETRAXIS</span><span class="s">AERO</span>
+          <span class="d">Drones: aluguel e filmagens aéreas</span>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="produtos" aria-labelledby="tit-produtos">
+    <h2 class="rotulo" id="tit-produtos">Produtos Netraxis Software</h2>
+    <ul>
+      <li class="atual"><a href="/" style="color:inherit">EstudaAí</a> — estudos <small>(você está aqui)</small></li>
+      <li>goPDF — ferramentas PDF</li>
+      <li>Painel do Pregoeiro — licitações</li>
+      <li>Jurídico — escritórios</li>
+      <li>Eventos — buffet e cerimonial</li>
+    </ul>
+  </section>
+
+  <ul class="valores" aria-label="Nossos valores">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Precisão e qualidade</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Inovação aplicada</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Soluções sob medida</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-6M9 20v-9M14 20v-6M19 20V9"/><path d="M4 10l5-4 5 3 6-6M16 3h4v4"/></svg>Eficiência e resultado</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Confiabilidade</li>
+  </ul>
+</main>
+
+<footer class="rodape">
+  <p>© 2026 Netraxis Tech · <a href="/">EstudaAí</a> · <a href="/sobre.html">Sobre</a> · <a href="/contato.html">Contato</a> · <a href="mailto:suporteestudaaiconcursos@gmail.com">suporteestudaaiconcursos@gmail.com</a></p>
+</footer>
+</body>
+</html>
