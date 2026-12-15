@@ -6,7 +6,8 @@
 //  2. Ela pode levar os próprios dados embora (botão de baixar o histórico), mesmo
 //     sem pagar. Dado de estudo é da pessoa, não da plataforma.
 import { useState } from 'react';
-import { CONTATO, DIAS_TESTE, LINK_ASSINATURA, PLANO_PERIODO, PLANO_PRECO } from '../data/config.js';
+import { ASSINATURA_ONLINE, CONTATO, DIAS_TESTE, PLANO_PERIODO, PLANO_PRECO } from '../data/config.js';
+import { supabase } from '../lib/store.js';
 
 const INCLUI = [
   'Cronograma que se replaneja quando você perde um dia',
@@ -18,6 +19,8 @@ const INCLUI = [
 
 export default function TesteEncerrado({ ctx, plano, aoSair }) {
   const [baixando, setBaixando] = useState(false);
+  const [indo, setIndo] = useState(false);
+  const [erroPagar, setErroPagar] = useState('');
   const eraTeste = !plano?.plano || plano.plano === 'teste';
 
   const baixarHistorico = async () => {
@@ -36,12 +39,28 @@ export default function TesteEncerrado({ ctx, plano, aoSair }) {
     setBaixando(false);
   };
 
-  // O link do Mercado Pago leva o id da pessoa em external_reference: é assim que o
-  // aviso de pagamento, lá no servidor, sabe qual conta liberar sem depender do e-mail
-  // que ela digitou no checkout.
-  const linkAssinar = LINK_ASSINATURA && ctx?.usuario?.id
-    ? `${LINK_ASSINATURA}${LINK_ASSINATURA.includes('?') ? '&' : '?'}external_reference=${encodeURIComponent(ctx.usuario.id)}`
-    : LINK_ASSINATURA;
+  // Assinar: o servidor cria o checkout no Asaas e devolve o endereço da tela de
+  // pagamento. Mandamos o token da sessão para ele saber qual conta liberar depois —
+  // o id nunca vai pelo navegador, para ninguém assinar no nome de outra pessoa.
+  const assinar = async () => {
+    setErroPagar('');
+    setIndo(true);
+    try {
+      const { data } = await supabase.auth.getSession();
+      const token = data?.session?.access_token;
+      if (!token) throw new Error('Sua sessão expirou. Entre de novo e tente outra vez.');
+      const r = await fetch('/api/assinar', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const resposta = await r.json().catch(() => ({}));
+      if (!r.ok || !resposta.link) throw new Error(resposta.erro || 'Não consegui abrir a tela de pagamento.');
+      window.location.href = resposta.link;
+    } catch (e) {
+      setErroPagar(e.message);
+      setIndo(false);
+    }
+  };
 
   const assunto = encodeURIComponent('Quero assinar o EstudaAí');
   const corpo = encodeURIComponent(
@@ -79,10 +98,23 @@ export default function TesteEncerrado({ ctx, plano, aoSair }) {
           </ul>
         </div>
 
-        {LINK_ASSINATURA ? (
-          <a className="btn pri" href={linkAssinar} style={{ display: 'block', textAlign: 'center' }}>
-            Assinar agora
-          </a>
+        {ASSINATURA_ONLINE ? (
+          <>
+            <button
+              className="btn pri"
+              onClick={assinar}
+              disabled={indo}
+              style={{ display: 'block', width: '100%', textAlign: 'center' }}
+            >
+              {indo ? 'Abrindo o pagamento…' : 'Assinar agora'}
+            </button>
+            {erroPagar && (
+              <p className="aviso" role="alert" style={{ marginBottom: 0 }}>
+                ✗ {erroPagar} Se continuar, escreva para{' '}
+                <a href={`mailto:${CONTATO.email}?subject=${assunto}&body=${corpo}`}>{CONTATO.email}</a>.
+              </p>
+            )}
+          </>
         ) : (
           <>
             <p>

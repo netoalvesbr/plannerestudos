@@ -3,7 +3,7 @@
 // pedido (x-vercel-ip-country, x-vercel-ip-country-region, x-vercel-ip-city). O IP em si não é
 // guardado em lugar nenhum.
 //
-// Usa as mesmas variáveis de ambiente do Mercado Pago (já configuradas na Vercel):
+// Usa as mesmas variáveis de ambiente das outras rotas (configuradas na Vercel):
 //   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 
 // tira espaços e quebras de linha que às vezes entram ao colar a chave no painel da Vercel
