@@ -237,7 +237,7 @@ function Criar({ materias, filtro, dados, salvar, voltar, questoes, respostas, c
     salvar({ cartoes: [...(dados.cartoes || []), ...novos] });
     setMsg(`✓ ${novos.length} flashcards criados a partir das questões que você errou.`);
   };
-  const pedido = `Você é professor de ${c.materia || '[matéria]'} para concursos${concurso ? ` (foco: ${concurso.nome}${concurso.banca ? `, banca ${concurso.banca}` : ''})` : ''}.
+  const pedido = `Você é professor de ${c.materia || '[matéria]'} para concursos${concurso && !concurso.todos ? ` (foco: ${concurso.nome}${concurso.banca ? `, banca ${concurso.banca}` : ''})` : ''}.
 Crie ${qtd} flashcards sobre o tema "${c.tema || '[tema]'}", com os pontos mais cobrados em prova: conceitos, exceções, prazos, artigos de lei, súmulas e pegadinhas. Use a legislação vigente.
 - Frente: pergunta curta e direta.
 - Verso: resposta objetiva (até 3 linhas), citando o artigo/súmula quando houver.

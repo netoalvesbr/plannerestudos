@@ -12,6 +12,7 @@ import { aplicarRepescagem, ehOAB, eventosRepescagem } from '../data/modelos.js'
 import { enviarEdital } from '../lib/remoto.js';
 import { vespera } from '../lib/cronograma.js';
 import { disciplinasDo, questoesDo } from '../lib/dados.js';
+import { concursosArquivados, proximasDatas, ultimaProva } from '../lib/meusConcursos.js';
 import { diasAte, fmtData, fmtPct, resumo } from '../lib/stats.js';
 import { PROVEDORES_LOGIN } from '../data/config.js';
 import { getModo, criarConta, entrarComProvedor, definirNovaSenha, entrarComSenha, entrarLocal, recuperarSenha } from '../lib/store.js';
@@ -210,13 +211,14 @@ export function NovaSenha({ aoConcluir }) {
 }
 
 export function MeusConcursos({ ctx }) {
-  const { prefs, setPrefs, respostas, abrirFicha, abrirNovoConcurso, abrirImportarProva, abrirEditarConcurso, excluir, ocultar, restaurar, usuario } = ctx;
+  const { prefs, setPrefs, respostas, abrirFicha, abrirNovoConcurso, abrirImportarProva, abrirEditarConcurso, excluir, ocultar, restaurar, arquivar, desarquivar, abrirCalendario, usuario } = ctx;
   const seguindo = prefs.seguindo || [];
   const [busca, setBusca] = useState('');
   const [confirmar, setConfirmar] = useState(null);
   const [verOcultos, setVerOcultos] = useState(false);
   const ocultos = (prefs.ocultos || []).filter((id) => todosConcursos().some((c) => c.id === id));
-  const todos = todosConcursos().filter((c) => !ocultos.includes(c.id));
+  const arquivados = concursosArquivados(prefs);
+  const todos = todosConcursos().filter((c) => !ocultos.includes(c.id) && !arquivados.includes(c));
   const termo = busca.trim().toLowerCase();
   const lista = todos
     .filter((c) => !termo || `${c.sigla} ${c.nome} ${c.banca} ${c.orgao || ''}`.toLowerCase().includes(termo))
@@ -298,6 +300,7 @@ export function MeusConcursos({ ctx }) {
                     <button className="btn peq" onClick={() => setPrefs({ seguindo: seguindo.filter((x) => x !== c.id), ativo: prefs.ativo === c.id ? seguindo.find((x) => x !== c.id) || null : prefs.ativo })}>
                       Deixar de acompanhar
                     </button>
+                    <button className="btn peq" onClick={() => arquivar(c.id)} title="Sai do estudo, mas as datas continuam no calendário">🗄️ Arquivar</button>
                   </>
                 ) : (
                   <button className="btn pri" onClick={() => { setPrefs({ seguindo: [...seguindo, c.id], ativo: c.id }); ctx.irInicio(); }}>+ Acompanhar</button>
@@ -333,6 +336,34 @@ export function MeusConcursos({ ctx }) {
         })}
       </div>
       {!lista.length && <p className="card sub">Nenhum concurso encontrado. Use <b>+ Adicionar concurso</b> para cadastrar.</p>}
+      {arquivados.length > 0 && (
+        <section className="card" aria-label="Concursos arquivados">
+          <h2 style={{ marginTop: 0 }}>🗄️ Concursos arquivados ({arquivados.length})</h2>
+          <p className="sub" style={{ marginTop: 0 }}>Não entram no estudo nem nos cronogramas, mas as datas das publicações continuam no 📅 Calendário.</p>
+          <ul className="lista-limpa">
+            {arquivados.map((c) => {
+              const prova = ultimaProva(c, prefs);
+              const prox = proximasDatas(c, prefs);
+              return (
+                <li key={c.id} style={{ padding: '10px 0', borderTop: '1px solid var(--borda)' }}>
+                  <b>{c.sigla} – {c.nome}</b>
+                  <div className="peq sub">{[prova && `prova em ${fmtData(prova)}`, `arquivado em ${fmtData(prefs.arquivados[c.id])}`].filter(Boolean).join(' · ')}</div>
+                  {prox.length ? (
+                    <ul className="peq" style={{ margin: '6px 0' }}>
+                      {prox.map((e, i) => <li key={i}><b>{fmtData(e.data)}{e.fim && e.fim !== e.data ? ` a ${fmtData(e.fim)}` : ''}</b> – {e.titulo}</li>)}
+                    </ul>
+                  ) : <p className="peq sub" style={{ margin: '6px 0' }}>Nenhuma data futura no edital.</p>}
+                  <div className="linha">
+                    <button className="btn peq" onClick={() => abrirCalendario(c.id)}>📅 Ver no calendário</button>
+                    <button className="btn peq" onClick={() => abrirFicha(c.id)}>Ficha e edital</button>
+                    <button className="btn peq" onClick={() => desarquivar(c.id)}>↩ Desarquivar</button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
       {ocultos.length > 0 && (
         <section className="card">
           <button className="btn peq" onClick={() => setVerOcultos(!verOcultos)} aria-expanded={verOcultos}>{verOcultos ? '▾' : '▸'} Concursos removidos ({ocultos.length})</button>

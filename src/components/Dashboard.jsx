@@ -7,6 +7,7 @@ import { sessoesDoCronograma } from '../lib/cronogramaSalvo.js';
 import { descreverRegistro, diasAte, fmtData, fmtPct, porCampo, porDia, resumo } from '../lib/stats.js';
 import { anteriorDe, eventosDoAluno, proximaDoAnterior } from '../lib/exameAnterior.js';
 import { tipoEvento } from './CalendarioGeral.jsx';
+import { concursosDoCalendario, cronogramaArquivado, estaArquivado } from '../lib/meusConcursos.js';
 import { situacao } from './Flashcards.jsx';
 import { BarrasAcerto, ColunasPorDia } from './Graficos.jsx';
 
@@ -61,16 +62,17 @@ export default function Dashboard({ ctx, ir, abrirCrono, estudarConcurso }) {
     return { c, pc, f, prova, prox, r: resumo(qs, respostas), meta: c.meta ?? 0.75 };
   }).sort((a, b) => (a.prova || '9999').localeCompare(b.prova || '9999'));
 
-  const proximas = meus
-    .flatMap((c) => eventosDoAluno(c, prefs).map((e) => ({ ...e, sigla: c.sigla, ...tipoEvento(e) })))
+  // as datas dos arquivados continuam aqui: é por elas que se acompanham as publicações
+  const proximas = concursosDoCalendario(prefs)
+    .flatMap((c) => eventosDoAluno(c, prefs).map((e) => ({ ...e, sigla: c.sigla, arquivado: estaArquivado(prefs, c.id), ...tipoEvento(e) })))
     .filter((e) => (e.fim || e.data) >= hoje && !/não vai fazer/.test(e.titulo || ''))
     .sort((a, b) => a.data.localeCompare(b.data))
     .slice(0, 8);
 
   // cronogramas: o que há para hoje, atrasos e revisões
   const cronos = useMemo(
-    () => Object.entries(prefs.cronogramas || {}).map(([k, v]) => { try { return sessoesDoCronograma(k, v, prefs); } catch { return null; } }).filter(Boolean),
-    [prefs.cronogramas, ctx.bancoVersao], // eslint-disable-line react-hooks/exhaustive-deps
+    () => Object.entries(prefs.cronogramas || {}).filter(([k, v]) => !cronogramaArquivado(prefs, k, v)).map(([k, v]) => { try { return sessoesDoCronograma(k, v, prefs); } catch { return null; } }).filter(Boolean),
+    [prefs.cronogramas, prefs.arquivados, ctx.bancoVersao], // eslint-disable-line react-hooks/exhaustive-deps
   );
   const marcar = (k, chave) => {
     const reg = prefs.cronogramas[k];
@@ -259,7 +261,7 @@ export default function Dashboard({ ctx, ir, abrirCrono, estudarConcurso }) {
             {proximas.map((e, i) => (
               <li key={i} style={{ padding: '7px 0', borderBottom: '1px solid var(--borda)' }}>
                 <b>{e.ico} {fmtData(e.data)}{e.fim && e.fim !== e.data ? ` a ${fmtData(e.fim)}` : ''}</b> <span className="peq sub">· {e.data <= hoje ? 'em andamento' : faltam(e.data)}</span>
-                <div className="peq">{e.anterior ? e.titulo : `${e.sigla}: ${e.titulo}`}{e.prova ? ' (dia de prova)' : ''}</div>
+                <div className="peq">{e.anterior ? e.titulo : `${e.sigla}: ${e.titulo}`}{e.prova ? ' (dia de prova)' : ''}{e.arquivado ? ' · 🗄️ arquivado' : ''}</div>
               </li>
             ))}
           </ul>

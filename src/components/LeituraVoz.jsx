@@ -154,7 +154,7 @@ export default function LeituraVoz({ ctx }) {
     setUrlPreview(null);
     setPrefs({ leituraVoz: { materia, obra: obraEscolhida, limiar, gravar, ditado } });
     await sessao.iniciar({
-      concursoId: concurso?.id, materia, assunto, obra: obraEscolhida, paginaIni, paginaFim,
+      concursoId: concurso?.todos ? null : concurso?.id, materia, assunto, obra: obraEscolhida, paginaIni, paginaFim,
       limiar: Math.min(LIMIAR_MAX, Math.max(LIMIAR_MIN, Number(limiar) || 6)),
       gravar: gravar && supGrav.ok,
       ditado,

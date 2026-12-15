@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { getConcurso, registrarConcursos } from './data/concursos.js';
+import { getConcurso, registrarConcursos, TODOS } from './data/concursos.js';
 import { POR_UID, questoesDo, registrarQuestoesRemotas } from './lib/dados.js';
 import * as remoto from './lib/remoto.js';
 import NovoConcurso from './components/NovoConcurso.jsx';
@@ -29,11 +29,15 @@ import Cronometro, { alternarCronometro } from './components/Cronometro.jsx';
 import { disciplinasDo } from './lib/dados.js';
 import { chaveSessao } from './lib/cronograma.js';
 import { sessoesDoCronograma } from './lib/cronogramaSalvo.js';
+import AvisoArquivar from './components/AvisoArquivar.jsx';
+import { comArquivado, concursosArquivados, cronogramaArquivado, montarTodos, normalizarPrefs, questoesDeTodos, semArquivado } from './lib/meusConcursos.js';
 
 // tira o concurso da lista do aluno e apaga os dados pessoais dele (cronograma, edital marcado, verticalizado)
 function semDadosDo(prefs, id, apagarTudo = true) {
   const seguindo = (prefs.seguindo || []).filter((x) => x !== id);
-  const n = { seguindo, ativo: prefs.ativo === id ? seguindo[0] || null : prefs.ativo };
+  const arquivados = { ...(prefs.arquivados || {}) };
+  delete arquivados[id];
+  const n = { seguindo, arquivados, ativo: prefs.ativo === id ? seguindo[0] || null : prefs.ativo };
   if (!apagarTudo) return n;
   const semChave = (obj) => Object.fromEntries(Object.entries(obj || {}).filter(([k]) => k !== id && !k.startsWith(id + '|')));
   return { ...n, concursos: semChave(prefs.concursos), cronogramas: semChave(prefs.cronogramas), verticalizados: semChave(prefs.verticalizados), edital: semChave(prefs.edital) };
@@ -43,12 +47,16 @@ export default function App() {
   const [carregando, setCarregando] = useState(true);
   const [usuario, setUsuario] = useState(null);
   const [respostas, setRespostas] = useState({});
-  const [prefs, setPrefsState] = useState({});
+  const [prefsSalvas, setPrefsState] = useState({});
   const [somenteLocal, setSomenteLocal] = useState(false);
   const [plano, setPlano] = useState(null);
   const [tela, setTela] = useState({ nome: 'dashboard' });
   const [recuperando, setRecuperando] = useState(false);
   const [bancoVersao, setBancoVersao] = useState(0);
+  const [bancoOk, setBancoOk] = useState(false);
+  // sem os concursos que não existem mais (só dá para saber com o banco carregado: numa falha de rede, não mexe em nada)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const prefs = useMemo(() => (bancoOk ? normalizarPrefs(prefsSalvas) : prefsSalvas), [prefsSalvas, bancoOk, bancoVersao]);
   const [ultimaAba, setUltimaAba] = useState(null);
   const [avisoBanco, setAvisoBanco] = useState(null);
 
@@ -57,6 +65,7 @@ export default function App() {
       const b = await remoto.carregarBanco();
       registrarConcursos(b.concursos);
       registrarQuestoesRemotas(b.questoes);
+      setBancoOk(true);
       setAvisoBanco(null);
     } catch (e) {
       console.warn('Banco compartilhado indisponível', e);
@@ -183,7 +192,12 @@ export default function App() {
   const setPrefConc = (cid, parcial) =>
     setPrefs({ concursos: { ...(prefs.concursos || {}), [cid]: { ...(prefs.concursos?.[cid] || {}), ...parcial } } });
 
-  const concurso = getConcurso(prefs.ativo);
+  // "Todos os concursos" junta as matérias e as questões de todos os que a pessoa acompanha
+  const verTodos = prefs.ativo === TODOS;
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const virtual = useMemo(() => (verTodos && bancoOk ? montarTodos(prefs) : null), [verTodos, bancoOk, bancoVersao, (prefs.seguindo || []).join('|'), prefs.concursos]);
+  const concurso = verTodos ? virtual : getConcurso(prefs.ativo);
+  const arquivados = concursosArquivados(prefs);
   const pc = (concurso && prefs.concursos?.[concurso.id]) || {};
   const nCargos = concurso?.cargos?.length || 0;
   const precisaCargo = nCargos > 1 && !pc.cargo;
@@ -195,13 +209,14 @@ export default function App() {
   const area = faseObj?.areas?.length && !precisaArea ? pc.area : null;
   const unificado = !!prefs.unificado;
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const questoes = useMemo(() => (concurso ? questoesDo(concurso.id, cargo, fase, { area }) : []), [concurso, cargo, fase, area, bancoVersao]);
+  const questoes = useMemo(() => (concurso ? (concurso.todos ? questoesDeTodos(prefs) : questoesDo(concurso.id, cargo, fase, { area })) : []), [concurso, cargo, fase, area, bancoVersao]);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const questoesUnificado = useMemo(() => (concurso ? questoesDo(concurso.id, cargo, fase, { unificado: true, area }) : []), [concurso, cargo, fase, area, bancoVersao]);
+  const questoesUnificado = useMemo(() => (concurso ? (concurso.todos ? questoesDeTodos(prefs, { unificado: true }) : questoesDo(concurso.id, cargo, fase, { unificado: true, area })) : []), [concurso, cargo, fase, area, bancoVersao]);
   // cronogramas salvos, com as matérias previstas para hoje em cada um — pro seletor do cronômetro
   const cronogramasParaCrono = useMemo(() => {
     const hoje = new Date().toLocaleDateString('sv-SE');
     return Object.entries(prefs.cronogramas || {})
+      .filter(([k, v]) => !cronogramaArquivado(prefs, k, v))
       .map(([k, v]) => {
         try {
           const r = sessoesDoCronograma(k, v, prefs);
@@ -219,7 +234,7 @@ export default function App() {
       })
       .filter(Boolean);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [prefs.cronogramas, bancoVersao]);
+  }, [prefs.cronogramas, prefs.arquivados, bancoVersao]);
 
   function responder(uid, letra, segundos) {
     const q = POR_UID[uid];
@@ -288,7 +303,7 @@ export default function App() {
     irInicio: () => setTela({ nome: 'dashboard' }),
     abrirNovoConcurso: () => setTela({ nome: 'novo-concurso' }),
     abrirEditarConcurso: (id) => setTela({ nome: 'editar-concurso', id }),
-    abrirImportarProva: (cid, f, a, material = null) => setTela({ nome: 'questoes', aba: 'importar', importar: { cid: cid || concurso?.id, fase: f || fase, area: a || area, material } }),
+    abrirImportarProva: (cid, f, a, material = null) => setTela({ nome: 'questoes', aba: 'importar', importar: { cid: cid || (concurso?.todos ? null : concurso?.id), fase: f || fase, area: a || area, material } }),
     excluir: async (id) => {
       try {
         await remoto.excluirConcurso(id);
@@ -302,6 +317,13 @@ export default function App() {
     // concurso pronto da plataforma: não dá para apagar, só tirar da sua lista (e restaurar depois)
     ocultar: (id) => setPrefs({ ...semDadosDo(prefs, id, false), ocultos: [...new Set([...(prefs.ocultos || []), id])] }),
     restaurar: (id) => setPrefs({ ocultos: (prefs.ocultos || []).filter((x) => x !== id) }),
+    // a prova passou: sai do estudo, mas as datas continuam no calendário
+    arquivar: (id) => setPrefs(comArquivado(prefs, id)),
+    desarquivar: (id) => setPrefs(semArquivado(prefs, id)),
+    abrirCalendario: (id) => {
+      setPrefs({ calendario: { ...(prefs.calendario || {}), filtro: id } });
+      setTela({ nome: 'calendario' });
+    },
     // grava alterações de um concurso pessoal e recarrega
     atualizarConcurso: async (id, dados) => {
       await remoto.salvarConcurso(dados, null, id);
@@ -376,6 +398,7 @@ export default function App() {
             setPrefs({
               seguindo: [...new Set([...(prefs.seguindo || []), id])],
               ativo: id,
+              arquivados: Object.fromEntries(Object.entries(prefs.arquivados || {}).filter(([k]) => k !== id)),
               concursos: { ...(prefs.concursos || {}), [id]: { ...comCargo(prefs.concursos?.[id]), fase: escolha.fase, area: escolha.area } },
             });
             setTela({ nome: 'cronograma', abrir: { cid: id, fase: escolha.fase || '', area: escolha.area || '' } });
@@ -412,6 +435,8 @@ export default function App() {
         voltar={() => setTela({ nome: 'cronograma' })}
       />
     );
+  } else if (tela.nome === 'calendario' && (concurso || arquivados.length)) {
+    conteudo = <CalendarioGeral ctx={ctx} />;
   } else if (tela.nome === 'concursos' || !concurso) {
     conteudo = (
       <>
@@ -420,8 +445,6 @@ export default function App() {
         <MeusConcursos ctx={ctx} />
       </>
     );
-  } else if (tela.nome === 'calendario') {
-    conteudo = <CalendarioGeral ctx={ctx} />;
   } else if (tela.nome === 'questoes' && tela.aba === 'importar') {
     conteudo = hub();
   } else if (precisaCargo) {
@@ -457,7 +480,7 @@ export default function App() {
         estudarConcurso={(id) => { setPrefs({ ativo: id }); setTela({ nome: 'questoes' }); }}
       />
     );
-  } else if (tela.nome === 'cronograma') {
+  } else if (tela.nome === 'cronograma' && !concurso.todos) {
     conteudo = <Cronograma key={[concurso.id, fase, area].join('|')} ctx={ctx} voltar={() => setTela({ nome: 'cronograma' })} />;
   } else if (tela.nome === 'conteudo') {
     conteudo = <Conteudo ctx={ctx} />;
@@ -489,7 +512,7 @@ export default function App() {
   }
   const naInicio = tela.nome === 'dashboard' || tela.nome === 'questoes';
   const naQuestoes = tela.nome === 'questoes';
-  const seguindo = prefs.seguindo || [];
+  const seguindo = (prefs.seguindo || []).filter(getConcurso);
 
   return (
     <div className="app">
@@ -502,7 +525,8 @@ export default function App() {
             <MenuDivulgar compacto nome={usuario.nome} aoAbrirOpinioes={() => setTela({ nome: 'opinioes', de: tela.nome })} />
             {seguindo.length > 1 && (
               <select aria-label="Concurso ativo" value={prefs.ativo || ''} onChange={(e) => { setPrefs({ ativo: e.target.value }); ir('dashboard'); }} style={{ width: 'auto' }}>
-                {seguindo.map((id) => <option key={id} value={id}>{getConcurso(id)?.sigla}</option>)}
+                <option value={TODOS}>Todos os concursos</option>
+                {seguindo.map((id) => <option key={id} value={id}>{getConcurso(id).sigla}</option>)}
               </select>
             )}
             <button className="btn peq" onClick={alternarCronometro} title="Abrir ou fechar o cronômetro flutuante" aria-label="Cronômetro">⏱<span className="so-largo"> Cronômetro</span></button>
@@ -524,6 +548,13 @@ export default function App() {
               <button aria-current={tela.nome === 'concursos' || tela.nome === 'ficha'} onClick={() => ir('concursos')}>🏆 Concursos</button>
             </nav>
           )}
+          {!concurso && arquivados.length > 0 && (
+            <nav className="nav" aria-label="Principal">
+              <button aria-current={tela.nome === 'calendario'} onClick={() => ir('calendario')}>📅 Calendário</button>
+              <button aria-current={tela.nome === 'biblioteca'} onClick={() => ir('biblioteca')}>📚 Biblioteca</button>
+              <button aria-current={!['calendario', 'biblioteca'].includes(tela.nome)} onClick={() => ir('concursos')}>🏆 Concursos</button>
+            </nav>
+          )}
         </header>
       )}
       <NovaVersao />
@@ -531,6 +562,7 @@ export default function App() {
       {somenteLocal && !semTopo && naInicio && <p className="aviso">Respostas salvas apenas neste aparelho.</p>}
       {avisoBanco && !semTopo && <p className="aviso">{avisoBanco}</p>}
       {tela.nome === 'questoes' && tela.msg && <p className="aviso" role="status" style={{ background: 'var(--ok-bg)', color: 'var(--ok)' }}>{tela.msg}</p>}
+      {!semTopo && bancoOk && (['dashboard', 'concursos'].includes(tela.nome) || (tela.nome === 'cronograma' && !tela.abrir)) && <AvisoArquivar ctx={ctx} />}
       <main><ErroTela chave={tela.nome} aoSair={() => setTela({ nome: 'concursos' })}>{conteudo}</ErroTela></main>
       {!semTopo && <Cronometro materias={materiasCrono} cronogramas={cronogramasParaCrono} hojeSeg={hojeSeg} registrosHoje={prefs.tempos?.[new Date().toLocaleDateString('sv-SE')] || {}} sessoesHoje={prefs.sessoesEstudo?.[new Date().toLocaleDateString('sv-SE')] || []} aoRegistrar={registrarTempo} aoSalvarSessao={registrarSessao} />}
       {!semTopo && <Rodape ir={(n) => setTela({ nome: n })} compacto={tela.nome !== 'dashboard'} />}

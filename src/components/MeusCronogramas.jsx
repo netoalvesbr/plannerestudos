@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { getConcurso } from '../data/concursos.js';
 import { fmtData } from '../lib/stats.js';
+import { cronogramaArquivado } from '../lib/meusConcursos.js';
 
 // 📆 Lista de cronogramas: um por concurso (e por fase/área). Criar novo, abrir ou excluir.
 export const chaveCrono = (cid, fase, area) => [cid, fase || '', area || ''].join('|');
@@ -12,6 +13,7 @@ export default function MeusCronogramas({ ctx, abrir }) {
   const [conf, setConf] = useState(null);
   const seguindo = (prefs.seguindo || []).map(getConcurso).filter(Boolean);
   const itens = Object.entries(prefs.cronogramas || {})
+    .filter(([k, v]) => !cronogramaArquivado(prefs, k, v))
     .map(([k, v]) => {
       if (k.startsWith('mix|')) {
         const nomes = (v?.mix || []).map((it) => getConcurso(it.cid)?.sigla).filter(Boolean);

@@ -242,7 +242,7 @@ function Categoria({ ctx, cat, voltar }) {
 function FormEnvio({ cat, materias, materiaInicial, concurso, aoEnviar }) {
   const [arq, setArq] = useState(null);
   const [categoria, setCategoria] = useState(cat.id === 'todas' ? 'doutrina' : cat.id);
-  const [f, setF] = useState({ titulo: '', descricao: '', materia: materiaInicial || '', concurso: concurso?.sigla || '' });
+  const [f, setF] = useState({ titulo: '', descricao: '', materia: materiaInicial || '', concurso: (!concurso?.todos && concurso?.sigla) || '' });
   const [ok, setOk] = useState(false);
   const [privado, setPrivado] = useState(false);
   const [status, setStatus] = useState(null);

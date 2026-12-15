@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { getConcurso } from '../data/concursos.js';
 import { fmtData } from '../lib/stats.js';
 import { eventosDoAluno } from '../lib/exameAnterior.js';
+import { concursosDoCalendario, estaArquivado } from '../lib/meusConcursos.js';
 import { horarioDaProva, textoHorario } from '../lib/horarioProva.js';
 
 const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
@@ -49,8 +49,10 @@ export function tipoEvento(e) {
 
 export default function CalendarioGeral({ ctx }) {
   const { prefs, setPrefs } = ctx;
-  const meus = (prefs.seguindo || []).map(getConcurso).filter(Boolean);
-  const [filtro, setFiltro] = useState(prefs.calendario?.filtro || 'todos');
+  // os arquivados continuam no calendário: é por aqui que se acompanham as publicações deles
+  const meus = concursosDoCalendario(prefs);
+  const [filtroEsc, setFiltro] = useState(prefs.calendario?.filtro || 'todos');
+  const filtro = meus.some((c) => c.id === filtroEsc) ? filtroEsc : 'todos';
   const [visao, setVisao] = useState(prefs.calendario?.visao || 'mes');
   const [ref, setRef] = useState(hojeIso());
   const [aberto, setAberto] = useState(null);
@@ -89,7 +91,7 @@ export default function CalendarioGeral({ ctx }) {
         const h = horarioDaProva(c, { fase: pc.fase, cargo: pc.cargo });
         return eventosDoAluno(c, prefs).map((e) => ({
           ...e,
-          concurso: rotuloDoConcurso(c, meus, prefs),
+          concurso: `${rotuloDoConcurso(c, meus, prefs)}${estaArquivado(prefs, c.id) ? ' · 🗄️ arquivado' : ''}`,
           concursoNome: c.nome,
           // horário do edital só interessa no dia da prova
           horario: e.prova ? textoHorario(h, e.data) : null,
@@ -98,7 +100,7 @@ export default function CalendarioGeral({ ctx }) {
       })
       .sort((a, b) => a.data.localeCompare(b.data));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filtro, prefs.seguindo, prefs.exameAnterior, prefs.concursos, ctx.bancoVersao]);
+  }, [filtro, prefs.seguindo, prefs.arquivados, prefs.exameAnterior, prefs.concursos, ctx.bancoVersao]);
 
   // eventos por dia (períodos marcam todos os dias; o início e o fim ficam indicados)
   const porDia = useMemo(() => {
@@ -313,7 +315,7 @@ export default function CalendarioGeral({ ctx }) {
       ) : (
         <>
           <div className="linha" role="group" aria-label="Qual calendário" style={{ marginBottom: 8 }}>
-            {[{ id: 'todos', rotulo: '🗂️ Todos os meus concursos' }, ...meus.map((c) => ({ id: c.id, rotulo: rotuloDoConcurso(c, meus, prefs) }))].map((c) => (
+            {[{ id: 'todos', rotulo: '🗂️ Todos os meus concursos' }, ...meus.map((c) => ({ id: c.id, rotulo: `${estaArquivado(prefs, c.id) ? '🗄️ ' : ''}${rotuloDoConcurso(c, meus, prefs)}${estaArquivado(prefs, c.id) ? ' (arquivado)' : ''}` }))].map((c) => (
               <button key={c.id} className="btn peq" aria-pressed={filtro === c.id} onClick={() => escolherFiltro(c.id)} style={filtro === c.id ? { background: 'var(--pri)', color: 'var(--pri-txt)', borderColor: 'var(--pri)' } : {}}>
                 {c.rotulo}
               </button>

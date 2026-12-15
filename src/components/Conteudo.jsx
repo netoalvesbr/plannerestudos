@@ -14,7 +14,7 @@ const fmtDia = (iso) => (iso && /^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso.split('-')
 export default function Conteudo({ ctx }) {
   const { prefs, setPrefs, concurso: ativo } = ctx;
   const seguindo = prefs.seguindo || [];
-  const [cid, setCid] = useState(ativo?.id || seguindo[0] || null);
+  const [cid, setCid] = useState((!ativo?.todos && ativo?.id) || seguindo[0] || null);
   const [busca, setBusca] = useState('');
   const [so, setSo] = useState('todos'); // todos | falta | feito
   const [abertas, setAbertas] = useState({});

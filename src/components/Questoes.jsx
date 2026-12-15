@@ -32,7 +32,7 @@ export default function Questoes({ ctx, aba: abaPedida, filtro, aoTrocarAba, aoI
       </div>
       <div className="contador-q" role="status" aria-label="Contador de questões">
         <span>📚 Banco de questões: <b>{QUESTOES.length.toLocaleString('pt-BR')}</b></span>
-        <span>🎯 Do meu concurso ({concurso.sigla}): <b>{ctx.questoes.length.toLocaleString('pt-BR')}</b></span>
+        <span>🎯 {concurso.todos ? 'Dos meus concursos' : `Do meu concurso (${concurso.sigla})`}: <b>{ctx.questoes.length.toLocaleString('pt-BR')}</b></span>
         <span>✓ Resolvidas por mim: <b>{Object.keys(ctx.respostas).filter((u) => POR_UID[u]).length.toLocaleString('pt-BR')}</b></span>
         <span>⬜ Ainda não resolvidas: <b>{QUESTOES.filter((q) => !q.anulada && !ctx.respostas[q.uid]).length.toLocaleString('pt-BR')}</b></span>
       </div>
@@ -48,7 +48,7 @@ export default function Questoes({ ctx, aba: abaPedida, filtro, aoTrocarAba, aoI
           <ProvasDiarias ctx={ctx} />
         ) : (
           <div className="card">
-            <p className="sub">Este concurso ainda não tem provas do dia montadas. Use <b>🎯 Praticar</b>: ele traz as questões do seu concurso e do banco completo, inclusive as provas anteriores importadas.</p>
+            <p className="sub">{concurso.todos ? 'Para ver a prova do dia, escolha um concurso na lista do topo.' : 'Este concurso ainda não tem provas do dia montadas.'} Use <b>🎯 Praticar</b>: ele traz as questões do seu concurso e do banco completo, inclusive as provas anteriores importadas.</p>
             <button className="btn pri" onClick={() => aoTrocarAba('praticar')}>🎯 Ir para Praticar</button>
           </div>
         ))}
@@ -58,7 +58,7 @@ export default function Questoes({ ctx, aba: abaPedida, filtro, aoTrocarAba, aoI
       {aba === 'importar' && (
         <ImportarProva
           concursos={todosConcursos()}
-          concursoInicial={importar?.cid || concurso.id}
+          concursoInicial={importar?.cid || (concurso.todos ? '' : concurso.id)}
           faseInicial={importar?.fase ?? ctx.fase}
           areaInicial={importar?.area ?? ctx.area}
           aoCancelar={() => aoTrocarAba('praticar')}
@@ -470,7 +470,7 @@ function Praticar({ ctx, filtroInicial, aoImportar }) {
         <div className="linha entre" style={{ marginBottom: 10 }}>
           <div className="linha">
             <button className="btn peq" aria-pressed={f.escopo === 'meu'} onClick={() => aplicar({ ...f, escopo: 'meu', materia: '', assunto: '', banca: '', orgao: '', ano: '' })} style={f.escopo === 'meu' ? { background: 'var(--pri)', color: 'var(--pri-txt)', borderColor: 'var(--pri)' } : {}}>
-              Meu concurso: {concurso.sigla}
+              {concurso.todos ? 'Todos os meus concursos' : `Meu concurso: ${concurso.sigla}`}
             </button>
             <button className="btn peq" aria-pressed={f.escopo === 'banco'} onClick={() => aplicar({ ...f, escopo: 'banco', materia: '', assunto: '', banca: '', orgao: '', ano: '' })} style={f.escopo === 'banco' ? { background: 'var(--pri)', color: 'var(--pri-txt)', borderColor: 'var(--pri)' } : {}}>
               🌐 Banco completo ({banco.filter((q) => !q.anulada).length})

@@ -29,7 +29,7 @@ export const CAIXAS = {
 export default function PdfInterativo({ ctx }) {
   const { prefs, setPrefs, concurso, cargo, fase, area } = ctx;
   const seguindo = (prefs.seguindo || []).map((id) => todosConcursos().find((c) => c.id === id)).filter(Boolean);
-  const [cid, setCid] = useState(concurso?.id || seguindo[0]?.id || '');
+  const [cid, setCid] = useState((!concurso?.todos && concurso?.id) || seguindo[0]?.id || '');
   const conc = seguindo.find((c) => c.id === cid) || concurso;
   const pc = prefs.concursos?.[conc?.id] || {};
   const discs = conc ? disciplinasDo(conc.id, conc.id === concurso?.id ? cargo : pc.cargo, conc.id === concurso?.id ? fase : pc.fase, conc.id === concurso?.id ? area : pc.area) : [];

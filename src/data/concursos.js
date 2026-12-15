@@ -84,5 +84,12 @@ export function registrarConcursos(lista) {
   REMOTOS = lista;
 }
 export const todosConcursos = () => [...CONCURSOS, ...REMOTOS];
-export const getConcurso = (id) => todosConcursos().find((c) => c.id === id);
+
+// "Todos os concursos": concurso virtual que junta os que a pessoa acompanha (montado em lib/meusConcursos.js)
+export const TODOS = 'todos';
+let VIRTUAL = null;
+export function registrarTodos(c) {
+  VIRTUAL = c;
+}
+export const getConcurso = (id) => (id === TODOS ? VIRTUAL || undefined : todosConcursos().find((c) => c.id === id));
 
