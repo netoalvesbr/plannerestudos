@@ -40,6 +40,13 @@ h1{font-weight:800;color:var(--ciano);font-size:2.4rem;line-height:1.1;margin:0 
 .produtos a:hover,.produtos a:focus-visible{color:var(--ciano)}
 .produtos small{color:var(--ciano)}
 .produtos .breve{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--prata);border:1px solid #2b4a72;border-radius:999px;padding:1px 8px;margin-left:4px;white-space:nowrap}
+.produtos .sub-rotulo{margin:30px 0 14px;font-size:.85rem;color:var(--prata)}
+.produtos ul.proximos{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.proximos li{border:1px dashed #2b4a72;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.proximos li::before{content:none}
+.proximos .nome{font-weight:700}
+.proximos .desc{font-size:.92rem;color:#cfd6df}
+.proximos .breve{margin:6px 0 0}
 .produtos li.atual{color:var(--ciano);font-weight:700}
 .produtos li.atual small{font-weight:400;color:var(--prata)}
 
@@ -108,9 +115,21 @@ h1{font-weight:800;color:var(--ciano);font-size:2.4rem;line-height:1.1;margin:0 
     <ul>
       <li class="atual"><a href="/" style="color:inherit">EstudaAí</a> — estudos <small>(você está aqui)</small></li>
       <li><a href="https://gopdf.com.br" target="_blank" rel="noopener">goPDF — ferramentas PDF</a> <small>↗</small></li>
-      <li>Painel do Pregoeiro — licitações <small class="breve">Em breve</small></li>
-      <li><a href="https://netraxis-jus.vercel.app" target="_blank" rel="noopener">Jurídico — escritórios</a> <small>↗</small></li>
-      <li>Eventos — buffet e cerimonial <small class="breve">Em breve</small></li>
+      <li><a href="https://netraxisjus.com.br" target="_blank" rel="noopener">Jurídico — escritórios</a> <small>↗</small></li>
+    </ul>
+
+    <h3 class="rotulo sub-rotulo">Em desenvolvimento · em breve</h3>
+    <ul class="proximos">
+      <li>
+        <span class="nome">Painel do Pregoeiro — licitações</span>
+        <span class="desc">Extensão para os navegadores Google Chrome e Microsoft Edge</span>
+        <span class="breve">Em desenvolvimento</span>
+      </li>
+      <li>
+        <span class="nome">Eventos — buffet e cerimonial</span>
+        <span class="desc">Site e aplicativo para gestão de buffet e cerimonial</span>
+        <span class="breve">Em desenvolvimento</span>
+      </li>
     </ul>
   </section>
 
