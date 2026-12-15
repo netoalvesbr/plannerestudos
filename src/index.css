@@ -609,7 +609,9 @@ mark { background: #ffe082; color: #000; border-radius: 2px; }
 }
 .vt-rodape a { color: #e6ebf2; text-decoration-color: var(--vt-ciano); text-underline-offset: 3px; }
 .vt-rodape a:hover { color: var(--vt-ciano); }
-.vt-rodape { padding-bottom: 76px; margin-bottom: -76px; }
+/* na vitrine o rodapé azul encosta no rodapé 'grupo Netraxis Tech' do index.html, sem faixa clara entre eles */
+#root:has(.vt), .app:has(.vt) { padding-bottom: 0; }
+.vt-rodape footer > div:last-child { padding-bottom: 28px !important; }
 .vt-rodape footer { margin-top: 0 !important; padding-top: 28px !important; }
 
 [data-tema='escuro'] .vt-ico { background: #071428; border: 1px solid var(--vt-linha); }
@@ -629,5 +631,5 @@ mark { background: #ffe082; color: #000; border-radius: 2px; }
 /* a vitrine fica dentro de .app (960px): a faixa do topo e o rodapé vão de ponta a ponta da tela */
 .vt-hero, .vt-rodape { width: 100vw; margin-left: calc(50% - 50vw); }
 body:has(.vt) { overflow-x: clip; }
-.vt-rodape a, .vt-rodape li { overflow-wrap: anywhere; }
+@media (max-width: 1180px) { .vt-rodape a, .vt-rodape li { overflow-wrap: anywhere; } }
 @media (max-width: 560px) { .vt-selo { font-size: 0.7rem; letter-spacing: 0.08em; padding: 4px 12px; } }
