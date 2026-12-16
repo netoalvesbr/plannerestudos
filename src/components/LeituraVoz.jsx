@@ -220,7 +220,10 @@ export default function LeituraVoz({ ctx }) {
         `✓ Leitura guardada: ${fmtTempo(st.segLidos)}, ${palavras} palavras`
         + (st.audio && comConta ? `, áudio de ${emMB(st.audio.bytes)} MB` : '') + '.'
         + (baixa?.achou ? ' O bloco do cronograma recebeu baixa.' : '')
-        + (st.audio && !comConta ? ' Sem conta o áudio não fica guardado: baixe antes de sair.' : ''),
+        + (st.audio && !comConta ? ' Sem conta o áudio não fica guardado: baixe antes de sair.' : '')
+        // A leitura com gravação ligada que termina sem áudio precisa dizer isso em voz alta:
+        // ficar sabendo depois, quando se vai ouvir, é tarde.
+        + (!st.audio && st.cfg?.gravar ? ' ⚠️ A gravação estava ligada e nenhum áudio foi gerado — o texto está salvo, o áudio não. Confira a permissão do microfone antes da próxima leitura.' : ''),
       );
       sessao.concluir();
       setTrechosRev(null);
@@ -561,7 +564,12 @@ export default function LeituraVoz({ ctx }) {
             <div><b>{fmtTempo(st.segTotais)}</b><div className="sub peq">na sessão</div></div>
             <div><b>{fmtTempo(segPausado)}</b><div className="sub peq">parado</div></div>
             <div><b>{sessao.palavrasDe()}</b><div className="sub peq">palavras</div></div>
-            {st.bytesAudio > 0 && <div><b>{emMB(st.bytesAudio)} MB</b><div className="sub peq">áudio</div></div>}
+            {st.cfg?.gravar && (
+              <div>
+                <b>{st.bytesAudio > 0 ? `${emMB(st.bytesAudio)} MB` : '— —'}</b>
+                <div className="sub peq">{st.bytesAudio > 0 ? '🔴 gravando' : 'sem áudio ainda'}</div>
+              </div>
+            )}
           </div>
           <p className="sub peq" role="status" style={{ marginTop: 8, marginBottom: 0 }}>
             {st.salvando ? 'Guardando…'

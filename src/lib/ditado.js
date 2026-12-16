@@ -394,7 +394,10 @@ function acharNaLista(falado) {
 }
 
 // "segundo Fulano", "na lição de Fulano", "a classificação de Fulano"
-const PISTAS = /\b(segundo|conforme|para|na\s+vis[ãa]o\s+de|na\s+li[çc][ãa]o\s+de|na\s+obra\s+de|na\s+doutrina\s+de|no\s+entender\s+de|classifica[çc][ãa]o\s+de|teoria\s+de|doutrina\s+de|obra\s+de|citad[oa]\s+por|segundo\s+o\s+autor|para\s+o\s+autor|ensina|leciona|explica|sustenta|defende|afirma|escreve|escreveu|lembra|adverte|anota)\s+$/i;
+// "para" saiu desta lista em 15/12/2026: é uma das palavras mais comuns do português e
+// quase nunca anuncia um autor. Ela sozinha respondia pela maioria dos nomes inventados
+// ("para AIDS", "para Qual"). As formas específicas, como "para o autor", continuam aqui.
+const PISTAS = /\b(segundo|conforme|na\s+vis[ãa]o\s+de|na\s+li[çc][ãa]o\s+de|na\s+obra\s+de|na\s+doutrina\s+de|no\s+entender\s+de|classifica[çc][ãa]o\s+de|teoria\s+de|doutrina\s+de|obra\s+de|citad[oa]\s+por|segundo\s+o\s+autor|para\s+o\s+autor|ensina|leciona|explica|sustenta|defende|afirma|escreve|escreveu|lembra|adverte|anota)\s+$/i;
 
 /**
  * Deixa os nomes de autores em negrito e conserta a grafia conhecida.
@@ -461,7 +464,18 @@ export function destacarAutores(texto) {
         const limpos = nomes.map((x) => x.replace(/[^\p{L}\p{N}'’-]+$/u, ''));
         const primeiro = soPalavra(limpos[0] || '');
         const temNome = limpos.filter((x) => !LIGACAO.has(soPalavra(x))).length;
-        if (temNome >= 1 && !NAO_AUTOR.has(primeiro) && !limpos.some((x) => NAO_AUTOR.has(soPalavra(x)))) {
+        // Uma palavra com letra maiúscula não basta: o ditado põe maiúscula em qualquer
+        // lugar, e assim viravam autores palavras como "Qual" e "Lemos". Agora exigimos
+        // duas palavras de nome, ou um nome de uma palavra só que esteja na lista interna
+        // (Rousseau, Montesquieu, Kelsen…). Siglas em caixa alta ("AIDS") nunca passam.
+        const sigla = limpos.some((x) => {
+          const so = x.replace(/[^\p{L}]/gu, '');
+          return so.length >= 2 && so === so.toUpperCase();
+        });
+        const curtoConhecido = CURTOS.has(chave(limpos[0] || ''));
+        const bastante = temNome >= 2 || curtoConhecido;
+        if (temNome >= 1 && bastante && !sigla
+            && !NAO_AUTOR.has(primeiro) && !limpos.some((x) => NAO_AUTOR.has(soPalavra(x)))) {
           const nome = limpos.join(' ');
           const fimTrecho = pontuacaoFinal(nomes[nomes.length - 1]);
           fora.push(`${MARCA}${nome}${MARCA}${fimTrecho}`);
