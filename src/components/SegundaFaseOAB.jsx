@@ -56,6 +56,17 @@ function Trocas({ ops }) {
   const L = ops.map((o, j) => (o.ok ? null : o.w ? `Opção ${LT[j]}: trocou “${o.w.map((x) => x[0]).join('” e “')}” por “${o.w.map((x) => x[1]).join('” e “')}”.` : `Opção ${LT[j]}: texto de outro caso.`)).filter(Boolean);
   return L.length ? <ul className="oab-trocas">{L.map((t) => <li key={t}>{t}</li>)}</ul> : null;
 }
+// origem: deixa claro se o caso veio de prova da FGV ou foi elaborado pelo Claude
+function Origem({ texto }) {
+  const inedita = /elaborada para este caderno/i.test(texto || '');
+  return (
+    <p className="etiqueta">
+      {inedita
+        ? <><b>✍️ Origem: elaborada pelo Claude</b> (caso inédito no padrão FGV, não é questão de prova anterior). Em caso de dúvida, confira na legislação.</>
+        : <><b>📄 Origem: prova da FGV.</b> {texto}</>}
+    </p>
+  );
+}
 const Paras = ({ p }) => p.map((t, k) => <p key={k}>{t}</p>);
 
 function Opcoes({ ops, tentadas, aoEscolher, rotulo }) {
@@ -145,7 +156,7 @@ export default function SegundaFaseOAB({ ctx }) {
     }
     return (
       <>
-        <p className="etiqueta">{T.origem}</p>
+        <Origem texto={T.origem} />
         <div className="card oab-txt"><Paras p={T.enun} /></div>
         <div className="card">
           <h3>1. Qual é a peça cabível?</h3>
@@ -170,6 +181,7 @@ export default function SegundaFaseOAB({ ctx }) {
         {blocos}
         {pecaOk && !parou && (
           <div className="card">
+            {/^PROVAS ANTERIORES/.test(T.esp[0]) && <p className="etiqueta"><b>Relação com provas da FGV:</b> {T.esp[0].replace(/^PROVAS ANTERIORES:\s*/, '')}</p>}
             <h3>Fechamento</h3>
             <div className="oab-txt"><p>Termos em que,</p><p>Pede deferimento.</p><p>Local ..., Data ...</p><p>Advogado ...</p><p>OAB ...</p></div>
             <p className="sub">Não assine nem crie dados: qualquer coisa além de “Advogado ...” e “OAB ...” zera a prova.</p>
@@ -237,10 +249,10 @@ export default function SegundaFaseOAB({ ctx }) {
     }
     return (
       <>
-        <p className="etiqueta">{Q.origem}</p>
+        <Origem texto={Q.origem} />
         <div className="card oab-txt"><Paras p={cab} /></div>
         {out}
-        {!parou && Q.resp._ && <p className="sub">{Q.resp._.join(' ')}</p>}
+        {!parou && Q.resp._ && <p className="etiqueta"><b>Relação com provas da FGV:</b> {Q.resp._.join(' ').replace(/^PROVAS ANTERIORES:\s*/, '')}</p>}
         {!parou && (
           <div className="linha">
             {qi < 3
