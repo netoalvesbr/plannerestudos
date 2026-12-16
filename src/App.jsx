@@ -30,6 +30,7 @@ import { disciplinasDo } from './lib/dados.js';
 import { chaveSessao } from './lib/cronograma.js';
 import { sessoesDoCronograma } from './lib/cronogramaSalvo.js';
 import AvisoArquivar from './components/AvisoArquivar.jsx';
+import SegundaFaseOAB from './components/SegundaFaseOAB.jsx';
 import { comArquivado, concursosArquivados, cronogramaArquivado, montarTodos, normalizarPrefs, questoesDeTodos, semArquivado } from './lib/meusConcursos.js';
 
 // tira o concurso da lista do aluno e apaga os dados pessoais dele (cronograma, edital marcado, verticalizado)
@@ -437,6 +438,10 @@ export default function App() {
     );
   } else if (tela.nome === 'calendario' && (concurso || arquivados.length)) {
     conteudo = <CalendarioGeral ctx={ctx} />;
+  } else if (tela.nome === 'oab2') {
+    conteudo = <SegundaFaseOAB ctx={ctx} />;
+  } else if (tela.nome === 'oab1') {
+    conteudo = <div className="card"><h2 style={{ marginTop: 0 }}>📘 1ª fase OAB</h2><p><b>Em breve.</b> Aqui vão ficar os treinos da prova objetiva da OAB.</p><button className="btn pri" onClick={() => setTela({ nome: 'oab2' })}>Ir para a 2ª fase OAB</button></div>;
   } else if (tela.nome === 'concursos' || !concurso) {
     conteudo = (
       <>
@@ -546,13 +551,17 @@ export default function App() {
               <button aria-current={tela.nome.startsWith('mapa')} onClick={() => ir('mapas')}>📖 Estudar</button>
               <button aria-current={tela.nome === 'biblioteca'} onClick={() => ir('biblioteca')}>📚 Biblioteca</button>
               <button aria-current={tela.nome === 'concursos' || tela.nome === 'ficha'} onClick={() => ir('concursos')}>🏆 Concursos</button>
+              <button aria-current={tela.nome === 'oab2'} onClick={() => ir('oab2')}>⚖️ 2ª fase OAB</button>
+              <button aria-current={tela.nome === 'oab1'} onClick={() => ir('oab1')}>📘 1ª fase OAB <small>(em breve)</small></button>
             </nav>
           )}
-          {!concurso && arquivados.length > 0 && (
+          {!concurso && (
             <nav className="nav" aria-label="Principal">
-              <button aria-current={tela.nome === 'calendario'} onClick={() => ir('calendario')}>📅 Calendário</button>
-              <button aria-current={tela.nome === 'biblioteca'} onClick={() => ir('biblioteca')}>📚 Biblioteca</button>
-              <button aria-current={!['calendario', 'biblioteca'].includes(tela.nome)} onClick={() => ir('concursos')}>🏆 Concursos</button>
+              {arquivados.length > 0 && <button aria-current={tela.nome === 'calendario'} onClick={() => ir('calendario')}>📅 Calendário</button>}
+              {arquivados.length > 0 && <button aria-current={tela.nome === 'biblioteca'} onClick={() => ir('biblioteca')}>📚 Biblioteca</button>}
+              <button aria-current={!['calendario', 'biblioteca', 'oab2', 'oab1'].includes(tela.nome)} onClick={() => ir('concursos')}>🏆 Concursos</button>
+              <button aria-current={tela.nome === 'oab2'} onClick={() => ir('oab2')}>⚖️ 2ª fase OAB</button>
+              <button aria-current={tela.nome === 'oab1'} onClick={() => ir('oab1')}>📘 1ª fase OAB <small>(em breve)</small></button>
             </nav>
           )}
         </header>

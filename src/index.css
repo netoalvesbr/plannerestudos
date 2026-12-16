@@ -633,3 +633,27 @@ mark { background: #ffe082; color: #000; border-radius: 2px; }
 body:has(.vt) { overflow-x: clip; }
 @media (max-width: 1180px) { .vt-rodape a, .vt-rodape li { overflow-wrap: anywhere; } }
 @media (max-width: 560px) { .vt-selo { font-size: 0.7rem; letter-spacing: 0.08em; padding: 4px 12px; } }
+
+/* 2ª fase OAB */
+.oab-txt { font-family: Georgia, 'Times New Roman', serif; line-height: 1.6; }
+.oab-txt p { margin: 0 0 0.6em; text-align: justify; }
+.oab-txt p:last-child { margin-bottom: 0; }
+.alt .oab-txt { flex: 1; min-width: 0; }
+.oab2 .alt:disabled { cursor: default; opacity: 1; }
+.oab2 .alt:not(.certa):not(.errada):disabled { opacity: 0.55; }
+.oab-fb { font-weight: 700; margin: 10px 0 0; }
+.oab-fb.ok { color: var(--ok); }
+.oab-fb.erro { color: var(--erro); }
+.oab-trocas { font-size: 0.88rem; color: var(--sub); margin: 6px 0 0; padding-left: 20px; }
+.oab-sim-ok { border-color: var(--ok) !important; background: var(--ok-bg) !important; color: var(--ok) !important; opacity: 1 !important; }
+.oab-sim-erro { border-color: var(--erro) !important; background: var(--erro-bg) !important; color: var(--erro) !important; opacity: 1 !important; }
+.oab-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 6px; }
+.oab-grade button { min-height: 42px; border: 1px solid var(--borda); background: var(--bg); border-radius: 8px; font-weight: 600; }
+.oab-grade button.meio { background: var(--pri-claro); }
+.oab-grade button.feito { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+.oab-grade button.atual { outline: 3px solid var(--pri); outline-offset: 1px; }
+.oab-abas { overflow-x: auto; }
+.oab-abas button { flex: 0 0 auto; padding: 0 12px; }
+.oab-esp { margin-top: 14px; border-top: 1px solid var(--borda); padding-top: 10px; }
+.oab-num { font-size: 1.8rem; }
+@media (max-width: 600px) { .oab-txt p { text-align: left; } }
