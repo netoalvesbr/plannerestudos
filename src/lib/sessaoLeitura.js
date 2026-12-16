@@ -19,6 +19,7 @@ import { atualizarLeitura, salvarLeitura } from './remoto.js';
 import { criarGravador, suporteGravacao } from './gravadorAudio.js';
 import { arrumarTrecho, contarPalavras, criarLeitor, deixouAberto, TEXTO_ERRO } from './vozLeitura.js';
 import { arrumarDitado, normalizarEspacos, PADRAO_DITADO } from './ditado.js';
+import { acharComando, aplicarComando } from './comandosVoz.js';
 
 const CHAVE = 'estudaai.leitura.rascunho';
 const EVENTO = 'estudaai:leitura';
@@ -39,6 +40,7 @@ const vazio = () => ({
   inicio: 0,
   bytesAudio: 0,
   audio: null,
+  ultimoComando: null,   // { descricao, apagado, antes } do último "errei, reescreva…"
   idRemoto: null,
   salvoEm: 0,
   salvando: false,
@@ -187,6 +189,19 @@ async function gravarNaConta({ finalizando = false } = {}) {
   }
 }
 
+/** Devolve o texto que o último comando de voz apagou. */
+export function desfazerComando() {
+  if (!st.ultimoComando) return;
+  st = { ...st, trechos: st.ultimoComando.antes, ultimoComando: null };
+  avisar();
+}
+
+/** Esconde o aviso do último comando, sem desfazer nada. */
+export function fecharAvisoComando() {
+  if (!st.ultimoComando) return;
+  mudar({ ultimoComando: null });
+}
+
 export const salvarAgora = () => gravarNaConta();
 
 // ---------- relógio de 1 segundo ----------
@@ -269,7 +284,22 @@ export async function iniciar(cfg) {
     aoTrecho: (t) => {
       if (!t?.texto) return;
       marcarFala();
-      st = { ...st, trechos: [...st.trechos, montarTrecho(t)] };
+      // "errei, reescreva o inciso onze": a fala não vira texto, vira correção.
+      const cmd = acharComando(t.texto);
+      if (cmd) {
+        const base = cmd.antes
+          ? [...st.trechos, montarTrecho({ ...t, texto: cmd.antes })]
+          : st.trechos;
+        const r = aplicarComando(base, cmd);
+        st = {
+          ...st,
+          trechos: r.trechos,
+          ultimoComando: { descricao: r.descricao, apagado: r.apagado, antes: base, em: agora() },
+        };
+        avisar();
+        return;
+      }
+      st = { ...st, trechos: [...st.trechos, montarTrecho(t)], ultimoComando: null };
       avisar();
     },
     aoParcial: (t) => {

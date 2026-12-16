@@ -560,6 +560,10 @@ export default function LeituraVoz({ ctx }) {
           </div>
           <p style={{ fontSize: '2.6rem', fontWeight: 800, margin: '10px 0 2px', fontVariantNumeric: 'tabular-nums' }}>{fmtTempo(st.segLidos)}</p>
           <p className="sub peq" style={{ marginTop: 0 }}>tempo de leitura (sem as pausas)</p>
+          <p className="sub peq" style={{ marginTop: 6, marginBottom: 0 }}>
+            Errou e quer refazer? Diga <b>“errei”</b> para apagar o último trecho, ou
+            <b> “errei, reescreva o inciso onze”</b> para apagar daquele ponto em diante — e leia de novo.
+          </p>
           <div className="filtros" style={{ marginTop: 10 }}>
             <div><b>{fmtTempo(st.segTotais)}</b><div className="sub peq">na sessão</div></div>
             <div><b>{fmtTempo(segPausado)}</b><div className="sub peq">parado</div></div>
@@ -571,6 +575,21 @@ export default function LeituraVoz({ ctx }) {
               </div>
             )}
           </div>
+          {st.ultimoComando && (
+            <div className="aviso" role="status" style={{ marginTop: 8 }}>
+              ✓ Apaguei {st.ultimoComando.descricao}. Pode ler de novo a partir dali.
+              {st.ultimoComando.apagado && (
+                <div className="sub peq" style={{ marginTop: 2 }}>
+                  Saiu do texto: “{st.ultimoComando.apagado.slice(0, 120)}
+                  {st.ultimoComando.apagado.length > 120 ? '…' : ''}”
+                </div>
+              )}
+              <div className="linha" style={{ gap: 8, marginTop: 6 }}>
+                <button className="btn peq" onClick={() => sessao.desfazerComando()}>↩️ Desfazer</button>
+                <button className="btn peq" onClick={() => sessao.fecharAvisoComando()}>Entendi</button>
+              </div>
+            </div>
+          )}
           <p className="sub peq" role="status" style={{ marginTop: 8, marginBottom: 0 }}>
             {st.salvando ? 'Guardando…'
               : st.erroSalvar ? `✗ ${st.erroSalvar} — o texto continua guardado neste aparelho.`
