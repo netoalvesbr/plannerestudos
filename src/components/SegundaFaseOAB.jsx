@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { registrarTentativaOAB } from '../lib/oab2.js';
+import { fontesDe } from '../lib/fontesOAB.js';
 
 // ⚖️ 2ª fase OAB (Direito Constitucional): 70 treinos do caderno, montados etapa por etapa.
 // Peça: escolher a peça, depois endereçamento, qualificação e cada tópico entre 3 opções.
@@ -64,6 +65,16 @@ function Origem({ texto }) {
       {inedita
         ? <><b>✍️ Origem: elaborada pelo Claude</b> (caso inédito no padrão FGV, não é questão de prova anterior). Em caso de dúvida, confira na legislação.</>
         : <><b>📄 Origem: prova da FGV.</b> {texto}</>}
+    </p>
+  );
+}
+// depois de responder: links para conferir cada dispositivo citado na fonte oficial
+function Fontes({ p }) {
+  const f = fontesDe(p);
+  if (!f.length) return null;
+  return (
+    <p className="oab-fontes"><b>Conferir na fonte oficial:</b>{' '}
+      {f.map(([rot, url], k) => <span key={url}>{k ? ' · ' : ''}<a href={url} target="_blank" rel="noopener noreferrer">{rot}</a></span>)}
     </p>
   );
 }
@@ -149,6 +160,7 @@ export default function SegundaFaseOAB({ ctx }) {
             {tent.length > 0 && !ok && <p className="oab-fb erro" role="status">✗ Não é essa. Leia de novo e escolha outra.</p>}
             {ok && <p className="oab-fb ok" role="status">✓ Correto{tent.length > 1 ? ` na ${tent.length}ª tentativa` : ''}. Transcreva este trecho.</p>}
             {ok && <Trocas ops={ops} />}
+            {ok && <Fontes p={P.ok} />}
           </div>,
         );
         if (!ok) parou = true;
@@ -241,6 +253,7 @@ export default function SegundaFaseOAB({ ctx }) {
               {r.f?.length > 0 && !fFeito && <p className="oab-fb erro" role="status">✗ Não é essa. Compare os detalhes e escolha outra.</p>}
               {fFeito && <p className="oab-fb ok" role="status">✓ Item {it.l} concluído.</p>}
               {fFeito && <Trocas ops={ops} />}
+              {fFeito && <Fontes p={Q.resp[it.l] || []} />}
             </>
           )}
         </div>,

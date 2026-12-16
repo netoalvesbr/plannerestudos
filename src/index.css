@@ -657,3 +657,4 @@ body:has(.vt) { overflow-x: clip; }
 .oab-esp { margin-top: 14px; border-top: 1px solid var(--borda); padding-top: 10px; }
 .oab-num { font-size: 1.8rem; }
 @media (max-width: 600px) { .oab-txt p { text-align: left; } }
+.oab-fontes { font-size: 0.88rem; margin: 8px 0 0; }
