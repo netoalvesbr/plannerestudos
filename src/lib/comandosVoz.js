@@ -21,7 +21,6 @@
 
 import { emRomano, lerNumeroFalado } from './ditado.js';
 
-const semAcento = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
 /** Gatilhos: só com um deles a fala vira comando. */
 const GATILHO = /\b(errei|me\s+enganei|enganei[- ]me|apag(?:a|ue)\s+isso|risc(?:a|ue)\s+isso|desconsider(?:a|e)\s+isso|corrig(?:e|ir|ja)\s+isso)\b/i;
