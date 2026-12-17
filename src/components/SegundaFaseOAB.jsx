@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { registrarTentativaOAB } from '../lib/oab2.js';
 import { fontesDe } from '../lib/fontesOAB.js';
+import { baixarWord, documentoABNT, imprimirPDF } from '../lib/abnt.js';
 
 // ⚖️ 2ª fase OAB (Direito Constitucional): 70 treinos do caderno, montados etapa por etapa.
 // Peça: escolher a peça, depois endereçamento, qualificação e cada tópico entre 3 opções.
@@ -133,6 +134,24 @@ export default function SegundaFaseOAB({ ctx }) {
   if (erro) return <p className="aviso">{erro}</p>;
   if (!D) return <p className="centro">Carregando os 70 treinos…</p>;
 
+  const proximo = () => D.find((x) => x.n > cur && !feito(x.n)) || D.find((x) => !feito(x.n) && x.n !== cur) || null;
+  function FimTreino() {
+    const r = notaDe(T, s);
+    const prox = proximo();
+    return (
+      <div className="card" role="status">
+        <h3 style={{ marginTop: 0 }}>✓ Treino nº {num(cur)} concluído</h3>
+        <p>Nota estimada: <b>{virg(r.total)}</b> (peça {virg(r.peca)} + questões {virg(r.q)}).</p>
+        <p className="sub">O que você quer fazer agora?</p>
+        <div className="linha">
+          {prox && <button className="btn pri" onClick={() => ir(prox.n)}>Ir para o próximo treino (nº {num(prox.n)})</button>}
+          <button className="btn" onClick={() => { salvar({ aba: 'nota' }); topo(); }}>Ver a nota e exportar</button>
+          <button className="btn" onClick={() => { salvar({ aba: 'peca' }); topo(); }}>Revisar este treino</button>
+        </div>
+      </div>
+    );
+  }
+
   // ---------- peça ----------
   function telaPeca() {
     const pk = s.pk || [];
@@ -201,6 +220,8 @@ export default function SegundaFaseOAB({ ctx }) {
               <button className="btn pri" onClick={() => { salvarT({ pfim: true }, { aba: 'q0' }); topo(); }}>{s.pfim ? '✓ Peça concluída — ir para as questões' : 'Concluir a peça e ir para as questões'}</button>
               <button className="btn" onClick={() => salvarT({ esp: !s.esp })}>{s.esp ? 'Esconder espelho completo' : 'Ver espelho completo'}</button>
             </div>
+            <p className="sub" style={{ marginTop: 12 }}>Exportar a peça no padrão ABNT:</p>
+            <BotoesExportar T={T} completo={false} />
             {s.esp && <div className="oab-txt oab-esp"><h3>Espelho — {T.peca}</h3><Paras p={T.esp} /></div>}
           </div>
         )}
@@ -266,15 +287,12 @@ export default function SegundaFaseOAB({ ctx }) {
         <div className="card oab-txt"><Paras p={cab} /></div>
         {out}
         {!parou && Q.resp._ && <p className="etiqueta"><b>Relação com provas da FGV:</b> {Q.resp._.join(' ').replace(/^PROVAS ANTERIORES:\s*/, '')}</p>}
+        {!parou && qi === 3 && s.fim && <FimTreino />}
         {!parou && (
           <div className="linha">
             {qi < 3
               ? <button className="btn pri" onClick={() => { salvar({ aba: 'q' + (qi + 1) }); topo(); }}>Questão {qi + 1} concluída — ir para a Questão {qi + 2}</button>
-              : <button className="btn pri" onClick={() => {
-                  const prox = D.find((x) => x.n > cur && !feito(x.n)) || D.find((x) => !feito(x.n) && x.n !== cur) || T;
-                  ctx.setPrefs({ oab2: { ...E, t: { ...(E.t || {}), [cur]: { ...s, fim: Date.now() } }, cur: prox.n, aba: 'peca' } });
-                  topo();
-                }}>Concluir o treino e ir para o próximo</button>}
+              : !s.fim && <button className="btn pri" onClick={() => salvarT({ fim: Date.now() })}>Concluir o treino</button>}
           </div>
         )}
       </>
@@ -291,7 +309,12 @@ export default function SegundaFaseOAB({ ctx }) {
           <div><b className="oab-num">{virg(r.total)}</b><p className="sub">total — aprova com 6,00</p></div>
         </div>
         <p className="sub">Conta só a 1ª tentativa. Peça errada na 1ª tentativa zera a peça. Nas questões, Sim/Não e fundamentação certos valem o item inteiro; só um dos dois vale metade.</p>
-        <button className="btn perigo peq" onClick={() => { const t = { ...(E.t || {}) }; delete t[cur]; salvar({ t, aba: 'peca' }); }}>Recomeçar este treino</button>
+        <p className="sub" style={{ marginTop: 12 }}>Exportar o treino completo (enunciado, peça, questões com padrão de resposta e artigos) no padrão ABNT:</p>
+        {s.pfim ? <BotoesExportar T={T} completo /> : <p className="aviso">Conclua a peça primeiro: o arquivo traz o espelho e revelaria qual é a peça.</p>}
+        <div className="linha" style={{ marginTop: 12 }}>
+          {s.fim && proximo() && <button className="btn pri" onClick={() => ir(proximo().n)}>Ir para o próximo treino (nº {num(proximo().n)})</button>}
+          <button className="btn perigo peq" onClick={() => { const t = { ...(E.t || {}) }; delete t[cur]; salvar({ t, aba: 'peca' }); }}>Recomeçar este treino</button>
+        </div>
       </div>
     );
   }
@@ -330,6 +353,48 @@ export default function SegundaFaseOAB({ ctx }) {
         </div>
       )}
       {aba === 'desempenho' && <Desempenho D={D} E={E} />}
+    </div>
+  );
+}
+
+// ---------- exportação ABNT ----------
+const ROMANO = /^(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII)\. /;
+function blocosPeca(T) {
+  const b = [];
+  for (const t of T.esp) {
+    if (/^PROVAS ANTERIORES/.test(t)) continue;
+    if (/^\(pular (\d+) linhas\)/.test(t)) { b.push({ tipo: 'espaco', linhas: +t.match(/\d+/)[0] }); continue; }
+    if (ROMANO.test(t)) b.push({ tipo: 'secao', texto: t });
+    else if (t === t.toUpperCase() && /[A-ZÁÉÍÓÚÇ]{4}/.test(t) && t.length < 160) b.push({ tipo: 'centro', texto: t });
+    else if (/^(Termos em que|Pede deferimento|Local \.\.\.|Advogado \.\.\.|OAB \.\.\.|Processo nº|Mandado de Segurança nº|Recorrente:)/.test(t)) b.push({ tipo: 'esq', texto: t });
+    else b.push({ tipo: 'p', texto: t });
+  }
+  return b;
+}
+function exportar(T, completo, comoPDF) {
+  const b = [{ tipo: 'h1', texto: `2ª fase OAB — Direito Constitucional — Treino nº ${num(T.n)}` }];
+  const origem = (o) => ({ tipo: 'nota', texto: /elaborada para este caderno/i.test(o) ? 'Origem: elaborada pelo Claude (caso inédito no padrão FGV).' : o });
+  if (completo) {
+    b.push({ tipo: 'h2', texto: 'Peça prático-profissional — enunciado' }, origem(T.origem), ...T.enun.map((t) => ({ tipo: 'p', texto: t })));
+  }
+  b.push({ tipo: 'h2', texto: `Peça — ${T.peca}` }, ...blocosPeca(T));
+  if (completo) {
+    T.qs.forEach((Q, i) => {
+      b.push({ tipo: 'h2', texto: `Questão ${i + 1}` }, origem(Q.origem), ...Q.enun.filter((t) => !/^Obs\./.test(t)).map((t) => ({ tipo: 'p', texto: t })), { tipo: 'secao', texto: 'Padrão de resposta' });
+      for (const [l, r] of Object.entries(Q.resp)) if (l !== '_') r.forEach((t, k) => b.push({ tipo: 'p', texto: (k ? '' : l + ') ') + t }));
+    });
+    b.push({ tipo: 'h2', texto: 'Artigos para marcar no Vade Mecum' }, ...T.anexo.map((t) => ({ tipo: /^(Peça prático-profissional|Questões)$/.test(t) ? 'secao' : 'esq', texto: t })));
+  }
+  const nome = `OAB-2fase-treino-${num(T.n)}${completo ? '-completo' : '-peca'}`;
+  const html = documentoABNT(nome, b);
+  if (comoPDF) imprimirPDF(html);
+  else baixarWord(nome, html);
+}
+function BotoesExportar({ T, completo }) {
+  return (
+    <div className="linha" style={{ marginTop: 10 }}>
+      <button className="btn peq" onClick={() => exportar(T, completo, false)}>📄 Baixar em Word (ABNT)</button>
+      <button className="btn peq" onClick={() => exportar(T, completo, true)}>🖨️ Imprimir / salvar PDF (ABNT)</button>
     </div>
   );
 }

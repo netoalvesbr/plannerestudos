@@ -635,8 +635,9 @@ body:has(.vt) { overflow-x: clip; }
 @media (max-width: 560px) { .vt-selo { font-size: 0.7rem; letter-spacing: 0.08em; padding: 4px 12px; } }
 
 /* 2ª fase OAB */
-.oab-txt { font-family: Georgia, 'Times New Roman', serif; line-height: 1.6; }
-.oab-txt p { margin: 0 0 0.6em; text-align: justify; }
+.oab-txt { font-family: 'Times New Roman', Times, serif; font-size: 1.07rem; line-height: 1.5; hyphens: auto; }
+.oab-txt p { margin: 0 0 0.5em; text-align: justify; text-indent: 1.25cm; }
+.alt .oab-txt p { text-indent: 0; }
 .oab-txt p:last-child { margin-bottom: 0; }
 .alt .oab-txt { flex: 1; min-width: 0; }
 .oab2 .alt:disabled { cursor: default; opacity: 1; }
@@ -656,5 +657,10 @@ body:has(.vt) { overflow-x: clip; }
 .oab-abas button { flex: 0 0 auto; padding: 0 12px; }
 .oab-esp { margin-top: 14px; border-top: 1px solid var(--borda); padding-top: 10px; }
 .oab-num { font-size: 1.8rem; }
-@media (max-width: 600px) { .oab-txt p { text-align: left; } }
 .oab-fontes { font-size: 0.88rem; margin: 8px 0 0; }
+
+/* Padrão ABNT (NBR 14724) na tela: Times New Roman, entrelinha 1,5, texto justificado e recuo de 1,25 cm no parágrafo */
+.abnt { font-family: 'Times New Roman', Times, serif; font-size: 1.07rem; line-height: 1.5; hyphens: auto; white-space: normal; }
+.abnt p { margin: 0 0 0.5em; text-align: justify; text-indent: 1.25cm; }
+.abnt p:last-child { margin-bottom: 0; }
+.abnt-curto { font-family: 'Times New Roman', Times, serif; font-size: 1.07rem; line-height: 1.5; text-align: justify; hyphens: auto; }
