@@ -114,12 +114,47 @@ function Opcoes({ ops, tentadas, aoEscolher, rotulo }) {
   );
 }
 
+// "Lei nº 9.868/1999, Art. 8º + CRFB/88, Art. 103, § 3º"
+const refs = (r) => r.map(([n, a, d]) => `${n}, Art. ${a}${d ? ', ' + d : ''}`).join(' + ');
+
+// o que a lei de cada peça permite pedir (public/dados/oab2-pedidos.json, gerado por ferramentas/oab2_artigos_grifos.py)
+function PedidosVerde({ T, cat }) {
+  const lista = cat?.[T.peca] || [];
+  const usa = new Set(T.pedUsa || []);
+  return (
+    <>
+      <h3>🟩 Pedidos — grife de verde</h3>
+      <p className="sub">Tudo o que a lei permite pedir em <b>{T.peca}</b>, com o artigo de cada pedido. Grife esses artigos de <b>verde</b> no Vade Mecum: na prova, ao abrir a lei, o verde mostra o que pode entrar nos pedidos. <b>✓ neste caso</b> marca o que este treino pediu.</p>
+      {!cat && <p className="aviso">Não foi possível carregar a lista de pedidos. Recarregue a página.</p>}
+      <ul className="oab-ped">
+        {lista.map((it, k) => (
+          <li key={k}>
+            {it.t === 'atencao' && <b>⚠️ Atenção: </b>}
+            {it.t === 'invalido' && <b>⛔ Não grifar — </b>}
+            {it.r.length > 0 && (it.t === 'invalido' ? <s>{refs(it.r)}</s> : <mark className="oab-verde">{refs(it.r)}</mark>)}{it.r.length > 0 && ' — '}
+            {it.p}
+            {usa.has(k) && <b className="oab-fb ok" style={{ display: 'inline' }}> ✓ neste caso</b>}
+          </li>
+        ))}
+      </ul>
+      {T.pedExtra?.length > 0 && (
+        <>
+          <p className="sub">Também citados nos pedidos deste caso:</p>
+          <ul className="oab-ped">{T.pedExtra.map((t) => <li key={t}><mark className="oab-verde">{t}</mark></li>)}</ul>
+        </>
+      )}
+    </>
+  );
+}
+
 export default function SegundaFaseOAB({ ctx }) {
   const [D, setD] = useState(null);
+  const [cat, setCat] = useState(null);
   const [erro, setErro] = useState(null);
   useEffect(() => {
     let vivo = true;
     fetch('/dados/oab2fase-treinos.json').then((r) => r.json()).then((j) => vivo && setD(j)).catch(() => vivo && setErro('Não foi possível carregar os treinos. Recarregue a página.'));
+    fetch('/dados/oab2-pedidos.json').then((r) => r.json()).then((j) => vivo && setCat(j)).catch(() => {});
     return () => { vivo = false; };
   }, []);
 
@@ -261,7 +296,7 @@ export default function SegundaFaseOAB({ ctx }) {
               <button className="btn" onClick={() => salvarT({ esp: !s.esp })}>{s.esp ? 'Esconder espelho completo' : 'Ver espelho completo'}</button>
             </div>
             <p className="sub" style={{ marginTop: 12 }}>Exportar a peça no padrão ABNT:</p>
-            <BotoesExportar T={T} completo={false} />
+            <BotoesExportar T={T} completo={false} cat={cat} />
             {s.esp && <div className="oab-txt oab-esp"><h3>Espelho — {T.peca}</h3><Paras p={T.esp} /></div>}
           </div>
         )}
@@ -351,7 +386,7 @@ export default function SegundaFaseOAB({ ctx }) {
         <p className="sub">Conta só a 1ª tentativa. Peça errada na 1ª tentativa zera a peça. Nas questões, Sim/Não e fundamentação certos valem o item inteiro; só um dos dois vale metade.</p>
         <div style={{ marginTop: 12 }}><BotaoSalvar /></div>
         <p className="sub" style={{ marginTop: 12 }}>Exportar o treino completo (enunciado, peça, questões com padrão de resposta e artigos) no padrão ABNT:</p>
-        {s.pfim ? <BotoesExportar T={T} completo /> : <p className="aviso">Conclua a peça primeiro: o arquivo traz o espelho e revelaria qual é a peça.</p>}
+        {s.pfim ? <BotoesExportar T={T} completo cat={cat} /> : <p className="aviso">Conclua a peça primeiro: o arquivo traz o espelho e revelaria qual é a peça.</p>}
         <div className="linha" style={{ marginTop: 12 }}>
           {s.fim && proximo() && <button className="btn pri" onClick={() => ir(proximo().n)}>Ir para o próximo treino (nº {num(proximo().n)})</button>}
           <button className="btn perigo peq" onClick={() => { const t = { ...(E.t || {}) }; delete t[cur]; salvar({ t, salvos: salvos.map((x) => (x.id === idAtual ? { ...x, id: 'h' + Date.now() } : x)), aba: 'peca' }); }}>Recomeçar este treino</button>
@@ -397,11 +432,7 @@ export default function SegundaFaseOAB({ ctx }) {
           {T.anexoFund?.length
             ? <ul className="oab-ped">{T.anexoFund.map((t) => <li key={t}><mark className="oab-amarelo">{t}</mark> <span className="sub">(amarelo)</span></li>)}</ul>
             : <p>O tópico dos fundamentos deste treino não cita artigo de lei.</p>}
-          <h3>🟩 Pedidos — grife de verde</h3>
-          <p className="sub">Artigos citados no tópico “Dos pedidos” desta peça ({T.peca}). Sugestão: grife estes de <b>verde</b>. Assim, ao abrir a lei na prova, o que estiver em amarelo sustenta o mérito e o que estiver em verde entra nos pedidos.</p>
-          {T.anexoPed?.length
-            ? <ul className="oab-ped">{T.anexoPed.map((t) => <li key={t}><mark className="oab-verde">{t}</mark> <span className="sub">(verde)</span></li>)}</ul>
-            : <p>Os pedidos deste treino não citam artigo de lei: pede-se o conhecimento e o provimento do recurso. Não há o que grifar de verde aqui.</p>}
+          <PedidosVerde T={T} cat={cat} />
           <p className="sub">Se o mesmo artigo aparecer nas duas listas, ele serve às duas partes da peça: grife de verde e faça um traço amarelo na margem.</p>
         </div>
       )}
@@ -424,7 +455,7 @@ function blocosPeca(T) {
   }
   return b;
 }
-function exportar(T, completo, comoPDF) {
+function exportar(T, completo, comoPDF, cat) {
   const b = [{ tipo: 'h1', texto: `2ª fase OAB — Direito Constitucional — Treino nº ${num(T.n)}` }];
   const origem = (o) => ({ tipo: 'nota', texto: /elaborada para este caderno/i.test(o) ? 'Origem: elaborada pelo Claude (caso inédito no padrão FGV).' : o });
   if (completo) {
@@ -438,18 +469,19 @@ function exportar(T, completo, comoPDF) {
     });
     b.push({ tipo: 'h2', texto: 'Artigos para marcar no Vade Mecum' }, ...T.anexo.map((t) => ({ tipo: /^(Peça prático-profissional|Questões)$/.test(t) ? 'secao' : 'esq', texto: t })));
     if (T.anexoFund?.length) b.push({ tipo: 'secao', texto: 'Fundamentos — grifar de amarelo' }, ...T.anexoFund.map((t) => ({ tipo: 'esq', texto: t })));
-    if (T.anexoPed?.length) b.push({ tipo: 'secao', texto: 'Pedidos — grifar de verde' }, ...T.anexoPed.map((t) => ({ tipo: 'esq', texto: t })));
+    const ped = (cat?.[T.peca] || []).map((it) => ({ tipo: 'esq', texto: (it.t === 'atencao' ? 'Atenção: ' : it.t === 'invalido' ? 'Não grifar — ' : '') + (it.r.length ? refs(it.r) + ' — ' : '') + it.p }));
+    if (ped.length) b.push({ tipo: 'secao', texto: `Pedidos — grifar de verde (o que se pode pedir em ${T.peca})` }, ...ped, ...(T.pedExtra || []).map((t) => ({ tipo: 'esq', texto: 'Também citado neste caso: ' + t })));
   }
   const nome = `OAB-2fase-treino-${num(T.n)}${completo ? '-completo' : '-peca'}`;
   const html = documentoABNT(nome, b);
   if (comoPDF) imprimirPDF(html);
   else baixarWord(nome, html);
 }
-function BotoesExportar({ T, completo }) {
+function BotoesExportar({ T, completo, cat }) {
   return (
     <div className="linha" style={{ marginTop: 10 }}>
-      <button className="btn peq" onClick={() => exportar(T, completo, false)}>📄 Baixar em Word (ABNT)</button>
-      <button className="btn peq" onClick={() => exportar(T, completo, true)}>🖨️ Imprimir / salvar PDF (ABNT)</button>
+      <button className="btn peq" onClick={() => exportar(T, completo, false, cat)}>📄 Baixar em Word (ABNT)</button>
+      <button className="btn peq" onClick={() => exportar(T, completo, true, cat)}>🖨️ Imprimir / salvar PDF (ABNT)</button>
     </div>
   );
 }

@@ -1,0 +1,1570 @@
+{
+ "Ação Direta de Inconstitucionalidade (ADI)": [
+  {
+   "r": [
+    [
+     "Lei nº 9.868/1999",
+     "10",
+     ""
+    ]
+   ],
+   "p": "Medida cautelar para suspender a eficácia da norma impugnada até o julgamento final (maioria absoluta)."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.868/1999",
+     "10",
+     "§ 3º"
+    ]
+   ],
+   "p": "Em caso de excepcional urgência, cautelar sem a audiência prévia dos órgãos que editaram a norma."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.868/1999",
+     "11",
+     "§ 1º"
+    ]
+   ],
+   "p": "Eficácia retroativa (ex tunc) da cautelar, se necessário — a regra é ex nunc."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.868/1999",
+     "11",
+     "§ 2º"
+    ]
+   ],
+   "p": "Afastar a volta da legislação anterior (efeito repristinatório), se ela também for inconstitucional."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.868/1999",
+     "12",
+     ""
+    ]
+   ],
+   "p": "Adoção do rito abreviado, com julgamento definitivo da ação."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.868/1999",
+     "6º",
+     ""
+    ]
+   ],
+   "p": "Pedido de informações ao órgão ou autoridade de que emanou a norma (30 dias)."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.868/1999",
+     "8º",
+     ""
+    ],
+    [
+     "CRFB/88",
+     "103",
+     "§ 3º"
+    ]
+   ],
+   "p": "Citação do Advogado-Geral da União para defender a norma impugnada."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.868/1999",
+     "8º",
+     ""
+    ],
+    [
+     "CRFB/88",
+     "103",
+     "§ 1º"
+    ]
+   ],
+   "p": "Oitiva do Procurador-Geral da República."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.868/1999",
+     "9º",
+     "§ 1º"
+    ]
+   ],
+   "p": "Se houver matéria de fato: requisição de informações, perícia ou audiência pública."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.868/1999",
+     "24",
+     ""
+    ],
+    [
+     "Lei nº 9.868/1999",
+     "28",
+     "parágrafo único"
+    ],
+    [
+     "CRFB/88",
+     "102",
+     "§ 2º"
+    ]
+   ],
+   "p": "Ao final, procedência para declarar a inconstitucionalidade, com eficácia contra todos e efeito vinculante."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.868/1999",
+     "28",
+     "parágrafo único"
+    ]
+   ],
+   "p": "Pedido subsidiário: interpretação conforme a Constituição ou declaração parcial de inconstitucionalidade sem redução de texto."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.868/1999",
+     "27",
+     ""
+    ]
+   ],
+   "p": "Se pertinente, modulação dos efeitos da declaração (dois terços dos membros)."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.868/1999",
+     "3º",
+     "parágrafo único"
+    ]
+   ],
+   "p": "Juntada da procuração com poderes específicos e da cópia da norma impugnada."
+  }
+ ],
+ "Ação Declaratória de Constitucionalidade (ADC)": [
+  {
+   "r": [
+    [
+     "Lei nº 9.868/1999",
+     "21",
+     ""
+    ]
+   ],
+   "p": "Medida cautelar para que juízes e tribunais suspendam o julgamento dos processos que envolvam a aplicação da norma até o julgamento final (maioria absoluta)."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.868/1999",
+     "21",
+     "parágrafo único"
+    ]
+   ],
+   "p": "Publicação da parte dispositiva da cautelar; o Tribunal julga a ação em 180 dias."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.868/1999",
+     "19",
+     ""
+    ],
+    [
+     "CRFB/88",
+     "103",
+     "§ 1º"
+    ]
+   ],
+   "p": "Oitiva do Procurador-Geral da República (15 dias). Na ADC não há citação do AGU nem pedido de informações."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.868/1999",
+     "20",
+     "§ 1º"
+    ]
+   ],
+   "p": "Se houver matéria de fato: requisição de informações, perícia ou audiência pública."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.868/1999",
+     "14",
+     "III"
+    ]
+   ],
+   "p": "Demonstrar a existência de controvérsia judicial relevante sobre a aplicação da norma.",
+   "t": "atencao"
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.868/1999",
+     "24",
+     ""
+    ],
+    [
+     "Lei nº 9.868/1999",
+     "28",
+     "parágrafo único"
+    ],
+    [
+     "CRFB/88",
+     "102",
+     "§ 2º"
+    ]
+   ],
+   "p": "Ao final, procedência para declarar a constitucionalidade, com eficácia contra todos e efeito vinculante."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.868/1999",
+     "14",
+     "parágrafo único"
+    ]
+   ],
+   "p": "Juntada da procuração e das cópias do ato normativo e dos documentos que comprovam a controvérsia."
+  }
+ ],
+ "Ação Direta de Inconstitucionalidade por Omissão (ADO)": [
+  {
+   "r": [
+    [
+     "Lei nº 9.868/1999",
+     "12-F",
+     ""
+    ]
+   ],
+   "p": "Medida cautelar em caso de excepcional urgência e relevância (maioria absoluta)."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.868/1999",
+     "12-F",
+     "§ 1º"
+    ]
+   ],
+   "p": "Conteúdo da cautelar: suspender a aplicação da norma (omissão parcial), suspender processos judiciais ou procedimentos administrativos, ou outra providência."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.868/1999",
+     "12-E",
+     ""
+    ],
+    [
+     "Lei nº 9.868/1999",
+     "6º",
+     ""
+    ]
+   ],
+   "p": "Pedido de informações aos órgãos ou autoridades responsáveis pela omissão."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.868/1999",
+     "12-E",
+     "§ 2º"
+    ]
+   ],
+   "p": "Manifestação do Advogado-Geral da União (o relator pode solicitar, em 15 dias)."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.868/1999",
+     "12-E",
+     "§ 3º"
+    ],
+    [
+     "CRFB/88",
+     "103",
+     "§ 1º"
+    ]
+   ],
+   "p": "Oitiva do Procurador-Geral da República (quando não for o autor)."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.868/1999",
+     "12-H",
+     ""
+    ],
+    [
+     "CRFB/88",
+     "103",
+     "§ 2º"
+    ]
+   ],
+   "p": "Ao final, procedência para declarar a omissão inconstitucional e dar ciência ao Poder competente para a adoção das providências."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.868/1999",
+     "12-H",
+     "§ 1º"
+    ]
+   ],
+   "p": "Se a omissão for de órgão administrativo: providências em 30 dias ou em prazo razoável fixado pelo Tribunal."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.868/1999",
+     "12-B",
+     "parágrafo único"
+    ]
+   ],
+   "p": "Juntada da procuração e dos documentos que comprovam a omissão."
+  }
+ ],
+ "Arguição de Descumprimento de Preceito Fundamental (ADPF)": [
+  {
+   "r": [
+    [
+     "Lei nº 9.882/1999",
+     "5º",
+     ""
+    ]
+   ],
+   "p": "Medida liminar (maioria absoluta)."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.882/1999",
+     "5º",
+     "§ 1º"
+    ]
+   ],
+   "p": "Em extrema urgência, perigo de lesão grave ou recesso: liminar pelo relator, ad referendum do Pleno."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.882/1999",
+     "5º",
+     "§ 3º"
+    ]
+   ],
+   "p": "Conteúdo da liminar: suspender processos ou efeitos de decisões judiciais (salvo coisa julgada) ou outra medida relacionada."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.882/1999",
+     "5º",
+     "§ 2º"
+    ]
+   ],
+   "p": "Oitiva prévia das autoridades responsáveis, do AGU ou do PGR (5 dias), a critério do relator."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.882/1999",
+     "6º",
+     ""
+    ]
+   ],
+   "p": "Pedido de informações às autoridades responsáveis pelo ato (10 dias)."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.882/1999",
+     "6º",
+     "§ 1º"
+    ]
+   ],
+   "p": "Se necessário: oitiva das partes, perícia ou audiência pública."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.882/1999",
+     "7º",
+     "parágrafo único"
+    ],
+    [
+     "CRFB/88",
+     "103",
+     "§ 1º"
+    ]
+   ],
+   "p": "Vista ao Ministério Público (PGR), quando não for o autor (5 dias)."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.882/1999",
+     "10",
+     ""
+    ]
+   ],
+   "p": "Ao final, procedência para reconhecer o descumprimento e fixar as condições e o modo de interpretação e aplicação do preceito fundamental."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.882/1999",
+     "10",
+     "§ 3º"
+    ],
+    [
+     "CRFB/88",
+     "102",
+     "§ 1º"
+    ]
+   ],
+   "p": "Eficácia contra todos e efeito vinculante."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.882/1999",
+     "11",
+     ""
+    ]
+   ],
+   "p": "Se pertinente, modulação dos efeitos (dois terços dos membros)."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.882/1999",
+     "3º",
+     "parágrafo único"
+    ]
+   ],
+   "p": "Juntada da procuração e das cópias do ato questionado e dos documentos que comprovam a violação."
+  }
+ ],
+ "Mandado de Segurança individual": [
+  {
+   "r": [
+    [
+     "Lei nº 12.016/2009",
+     "7º",
+     "III"
+    ]
+   ],
+   "p": "Liminar para suspender o ato impugnado (fundamento relevante e risco de ineficácia da medida)."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 12.016/2009",
+     "7º",
+     "§ 2º"
+    ]
+   ],
+   "p": "Proibição de liminar (compensação tributária, mercadorias do exterior, servidores) declarada inconstitucional pelo STF na ADI 4.296: não impede pedir a liminar.",
+   "t": "invalido"
+  },
+  {
+   "r": [
+    [
+     "Lei nº 12.016/2009",
+     "7º",
+     "I"
+    ]
+   ],
+   "p": "Notificação da autoridade coatora para prestar informações em 10 dias."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 12.016/2009",
+     "7º",
+     "II"
+    ]
+   ],
+   "p": "Ciência ao órgão de representação judicial da pessoa jurídica interessada, para que, querendo, ingresse no feito."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 12.016/2009",
+     "6º",
+     "§ 1º"
+    ]
+   ],
+   "p": "Exibição de documento que esteja em poder de repartição, autoridade ou terceiro que se recuse a fornecê-lo."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 12.016/2009",
+     "12",
+     ""
+    ]
+   ],
+   "p": "Oitiva do Ministério Público (10 dias)."
+  },
+  {
+   "r": [
+    [
+     "CRFB/88",
+     "5º",
+     "LXIX"
+    ],
+    [
+     "Lei nº 12.016/2009",
+     "1º",
+     ""
+    ]
+   ],
+   "p": "Ao final, concessão da segurança, confirmando a liminar, para anular o ato ou determinar a providência."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 12.016/2009",
+     "14",
+     "§ 4º"
+    ]
+   ],
+   "p": "Se o impetrante for servidor: pagamento das parcelas vencidas a partir do ajuizamento da inicial."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 12.016/2009",
+     "25",
+     ""
+    ]
+   ],
+   "p": "Não cabe condenação em honorários advocatícios: não peça honorários.",
+   "t": "atencao"
+  }
+ ],
+ "Mandado de Segurança coletivo": [
+  {
+   "r": [
+    [
+     "Lei nº 12.016/2009",
+     "7º",
+     "III"
+    ]
+   ],
+   "p": "Liminar para suspender o ato impugnado (fundamento relevante e risco de ineficácia da medida)."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 12.016/2009",
+     "22",
+     "§ 2º"
+    ]
+   ],
+   "p": "Exigência de ouvir a pessoa jurídica em 72 horas antes da liminar no coletivo declarada inconstitucional pelo STF na ADI 4.296: pode pedir a liminar direto.",
+   "t": "invalido"
+  },
+  {
+   "r": [
+    [
+     "Lei nº 12.016/2009",
+     "7º",
+     "§ 2º"
+    ]
+   ],
+   "p": "Proibição de liminar (compensação tributária, mercadorias do exterior, servidores) declarada inconstitucional pelo STF na ADI 4.296: não impede pedir a liminar.",
+   "t": "invalido"
+  },
+  {
+   "r": [
+    [
+     "Lei nº 12.016/2009",
+     "7º",
+     "I"
+    ]
+   ],
+   "p": "Notificação da autoridade coatora para prestar informações em 10 dias."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 12.016/2009",
+     "7º",
+     "II"
+    ]
+   ],
+   "p": "Ciência ao órgão de representação judicial da pessoa jurídica interessada, para que, querendo, ingresse no feito."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 12.016/2009",
+     "6º",
+     "§ 1º"
+    ]
+   ],
+   "p": "Exibição de documento que esteja em poder de repartição, autoridade ou terceiro que se recuse a fornecê-lo."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 12.016/2009",
+     "12",
+     ""
+    ]
+   ],
+   "p": "Oitiva do Ministério Público (10 dias)."
+  },
+  {
+   "r": [
+    [
+     "CRFB/88",
+     "5º",
+     "LXIX"
+    ],
+    [
+     "Lei nº 12.016/2009",
+     "1º",
+     ""
+    ]
+   ],
+   "p": "Ao final, concessão da segurança, confirmando a liminar, para anular o ato ou determinar a providência."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 12.016/2009",
+     "22",
+     ""
+    ]
+   ],
+   "p": "A coisa julgada alcança os membros do grupo ou categoria substituídos pelo impetrante."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 12.016/2009",
+     "14",
+     "§ 4º"
+    ]
+   ],
+   "p": "Se o impetrante for servidor: pagamento das parcelas vencidas a partir do ajuizamento da inicial."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 12.016/2009",
+     "25",
+     ""
+    ]
+   ],
+   "p": "Não cabe condenação em honorários advocatícios: não peça honorários.",
+   "t": "atencao"
+  }
+ ],
+ "Mandado de Injunção individual": [
+  {
+   "r": [
+    [
+     "Lei nº 13.300/2016",
+     "5º",
+     "I"
+    ]
+   ],
+   "p": "Notificação do impetrado para prestar informações em 10 dias."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 13.300/2016",
+     "5º",
+     "II"
+    ]
+   ],
+   "p": "Ciência ao órgão de representação judicial da pessoa jurídica interessada, para que, querendo, ingresse no feito."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 13.300/2016",
+     "4º",
+     "§ 2º"
+    ]
+   ],
+   "p": "Exibição de documento que esteja em poder de órgão, autoridade ou terceiro que se recuse a fornecê-lo."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 13.300/2016",
+     "7º",
+     ""
+    ]
+   ],
+   "p": "Oitiva do Ministério Público (10 dias)."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 13.300/2016",
+     "8º",
+     "I"
+    ]
+   ],
+   "p": "Reconhecida a mora, fixação de prazo razoável para o impetrado editar a norma regulamentadora."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 13.300/2016",
+     "8º",
+     "II"
+    ]
+   ],
+   "p": "Estabelecimento das condições para o exercício do direito (ou para promover ação própria), se a mora não for suprida no prazo."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 13.300/2016",
+     "8º",
+     "parágrafo único"
+    ]
+   ],
+   "p": "Dispensa da fixação de prazo, se o impetrado já descumpriu prazo dado em mandado de injunção anterior."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 13.300/2016",
+     "9º",
+     "§ 1º"
+    ]
+   ],
+   "p": "Eficácia ultra partes ou erga omnes, quando for inerente ou indispensável ao exercício do direito."
+  },
+  {
+   "r": [],
+   "p": "Não peça liminar: o STF não admite medida liminar em mandado de injunção.",
+   "t": "atencao"
+  }
+ ],
+ "Mandado de Injunção coletivo": [
+  {
+   "r": [
+    [
+     "Lei nº 13.300/2016",
+     "5º",
+     "I"
+    ]
+   ],
+   "p": "Notificação do impetrado para prestar informações em 10 dias."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 13.300/2016",
+     "5º",
+     "II"
+    ]
+   ],
+   "p": "Ciência ao órgão de representação judicial da pessoa jurídica interessada, para que, querendo, ingresse no feito."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 13.300/2016",
+     "4º",
+     "§ 2º"
+    ]
+   ],
+   "p": "Exibição de documento que esteja em poder de órgão, autoridade ou terceiro que se recuse a fornecê-lo."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 13.300/2016",
+     "7º",
+     ""
+    ]
+   ],
+   "p": "Oitiva do Ministério Público (10 dias)."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 13.300/2016",
+     "8º",
+     "I"
+    ]
+   ],
+   "p": "Reconhecida a mora, fixação de prazo razoável para o impetrado editar a norma regulamentadora."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 13.300/2016",
+     "8º",
+     "II"
+    ]
+   ],
+   "p": "Estabelecimento das condições para o exercício do direito (ou para promover ação própria), se a mora não for suprida no prazo."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 13.300/2016",
+     "8º",
+     "parágrafo único"
+    ]
+   ],
+   "p": "Dispensa da fixação de prazo, se o impetrado já descumpriu prazo dado em mandado de injunção anterior."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 13.300/2016",
+     "9º",
+     "§ 1º"
+    ]
+   ],
+   "p": "Eficácia ultra partes ou erga omnes, quando for inerente ou indispensável ao exercício do direito."
+  },
+  {
+   "r": [],
+   "p": "Não peça liminar: o STF não admite medida liminar em mandado de injunção.",
+   "t": "atencao"
+  },
+  {
+   "r": [
+    [
+     "Lei nº 13.300/2016",
+     "13",
+     ""
+    ]
+   ],
+   "p": "A coisa julgada alcança os integrantes da coletividade, grupo, classe ou categoria substituídos."
+  }
+ ],
+ "Habeas Data": [
+  {
+   "r": [
+    [
+     "Lei nº 9.507/1997",
+     "7º",
+     "I"
+    ]
+   ],
+   "p": "Para conhecer informações sobre o impetrante em registros ou bancos de dados públicos."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.507/1997",
+     "7º",
+     "II"
+    ]
+   ],
+   "p": "Para retificar dados."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.507/1997",
+     "7º",
+     "III"
+    ]
+   ],
+   "p": "Para anotar contestação ou explicação sobre dado verdadeiro, mas justificável."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.507/1997",
+     "9º",
+     ""
+    ]
+   ],
+   "p": "Notificação do coator para prestar informações em 10 dias."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.507/1997",
+     "12",
+     ""
+    ]
+   ],
+   "p": "Oitiva do Ministério Público (5 dias)."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.507/1997",
+     "13",
+     "I"
+    ]
+   ],
+   "p": "Ao final, procedência, marcando data e horário para o coator apresentar as informações ao impetrante."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.507/1997",
+     "13",
+     "II"
+    ]
+   ],
+   "p": "Ao final, procedência, marcando data e horário para o coator apresentar em juízo a prova da retificação ou da anotação."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.507/1997",
+     "14",
+     ""
+    ]
+   ],
+   "p": "Comunicação da decisão ao coator pelo meio que o impetrante requerer."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.507/1997",
+     "19",
+     ""
+    ]
+   ],
+   "p": "Prioridade de tramitação."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.507/1997",
+     "21",
+     ""
+    ],
+    [
+     "CRFB/88",
+     "5º",
+     "LXXVII"
+    ]
+   ],
+   "p": "Gratuidade da ação: não há custas."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 9.507/1997",
+     "8º",
+     "parágrafo único"
+    ]
+   ],
+   "p": "Juntada da prova da recusa (ou do decurso de 10 dias, para acesso, ou de 15 dias, para retificação e anotação, sem decisão).",
+   "t": "atencao"
+  }
+ ],
+ "Ação Civil Pública": [
+  {
+   "r": [
+    [
+     "Lei nº 7.347/1985",
+     "12",
+     ""
+    ]
+   ],
+   "p": "Liminar, com ou sem justificação prévia."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 7.347/1985",
+     "12",
+     "§ 2º"
+    ]
+   ],
+   "p": "Multa liminar (devida desde o descumprimento, exigível após o trânsito em julgado)."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 7.347/1985",
+     "11",
+     ""
+    ]
+   ],
+   "p": "Cumprimento da obrigação de fazer ou cessação da atividade nociva, sob pena de execução específica ou multa diária."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 7.347/1985",
+     "3º",
+     ""
+    ]
+   ],
+   "p": "Condenação em dinheiro ou ao cumprimento de obrigação de fazer ou não fazer."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 7.347/1985",
+     "13",
+     ""
+    ]
+   ],
+   "p": "Indenização revertida ao fundo de reconstituição dos bens lesados (dano moral coletivo)."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 7.347/1985",
+     "5º",
+     "§ 1º"
+    ]
+   ],
+   "p": "Intimação do Ministério Público para atuar como fiscal da ordem jurídica."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 7.347/1985",
+     "21",
+     ""
+    ],
+    [
+     "CDC",
+     "6º",
+     "VIII"
+    ]
+   ],
+   "p": "Inversão do ônus da prova, quando se tratar de relação de consumo."
+  },
+  {
+   "r": [
+    [
+     "CDC",
+     "94",
+     ""
+    ]
+   ],
+   "p": "Direitos individuais homogêneos: publicação de edital para que os interessados possam intervir."
+  },
+  {
+   "r": [
+    [
+     "CDC",
+     "95",
+     ""
+    ]
+   ],
+   "p": "Direitos individuais homogêneos: condenação genérica."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 7.347/1985",
+     "18",
+     ""
+    ]
+   ],
+   "p": "Sem adiantamento de custas e honorários; a associação autora não é condenada, salvo má-fé."
+  },
+  {
+   "r": [
+    [
+     "CPC",
+     "319",
+     "VI"
+    ]
+   ],
+   "p": "Produção de todas as provas admitidas em direito."
+  },
+  {
+   "r": [
+    [
+     "CPC",
+     "319",
+     "VII"
+    ]
+   ],
+   "p": "Opção pela realização (ou não) de audiência de conciliação ou de mediação."
+  }
+ ],
+ "Ação Popular": [
+  {
+   "r": [
+    [
+     "Lei nº 4.717/1965",
+     "5º",
+     "§ 4º"
+    ]
+   ],
+   "p": "Suspensão liminar do ato lesivo."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 4.717/1965",
+     "7º",
+     "I, a"
+    ]
+   ],
+   "p": "Citação dos réus e intimação do Ministério Público."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 4.717/1965",
+     "7º",
+     "I, b"
+    ]
+   ],
+   "p": "Requisição dos documentos às entidades (prazo de 15 a 30 dias)."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 4.717/1965",
+     "7º",
+     "II"
+    ]
+   ],
+   "p": "Citação dos beneficiários por edital, se o autor preferir."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 4.717/1965",
+     "6º",
+     "§ 3º"
+    ]
+   ],
+   "p": "Intimação da pessoa jurídica para, querendo, deixar de contestar ou atuar ao lado do autor."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 4.717/1965",
+     "1º",
+     "§ 7º"
+    ]
+   ],
+   "p": "Requisição judicial de certidões ou informações negadas ao autor."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 4.717/1965",
+     "11",
+     ""
+    ]
+   ],
+   "p": "Ao final, procedência para anular o ato e condenar os responsáveis e beneficiários em perdas e danos."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 4.717/1965",
+     "12",
+     ""
+    ]
+   ],
+   "p": "Condenação dos réus nas custas, despesas e honorários advocatícios."
+  },
+  {
+   "r": [
+    [
+     "CRFB/88",
+     "5º",
+     "LXXIII"
+    ]
+   ],
+   "p": "Isenção de custas e do ônus da sucumbência para o autor, salvo má-fé."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 4.717/1965",
+     "1º",
+     "§ 3º"
+    ]
+   ],
+   "p": "Juntada do título de eleitor (prova da cidadania).",
+   "t": "atencao"
+  },
+  {
+   "r": [
+    [
+     "CPC",
+     "319",
+     "VI"
+    ]
+   ],
+   "p": "Produção de todas as provas admitidas em direito."
+  },
+  {
+   "r": [
+    [
+     "CPC",
+     "319",
+     "VII"
+    ]
+   ],
+   "p": "Opção pela realização (ou não) de audiência de conciliação ou de mediação."
+  }
+ ],
+ "Reclamação Constitucional": [
+  {
+   "r": [
+    [
+     "CPC",
+     "989",
+     "II"
+    ]
+   ],
+   "p": "Liminar para suspender o processo ou o ato impugnado (evitar dano irreparável)."
+  },
+  {
+   "r": [
+    [
+     "CPC",
+     "989",
+     "I"
+    ]
+   ],
+   "p": "Requisição de informações à autoridade reclamada (10 dias)."
+  },
+  {
+   "r": [
+    [
+     "CPC",
+     "989",
+     "III"
+    ]
+   ],
+   "p": "Citação do beneficiário da decisão impugnada (15 dias para contestar)."
+  },
+  {
+   "r": [
+    [
+     "CPC",
+     "991",
+     ""
+    ]
+   ],
+   "p": "Vista ao Ministério Público, quando não for o autor (5 dias)."
+  },
+  {
+   "r": [
+    [
+     "CPC",
+     "992",
+     ""
+    ]
+   ],
+   "p": "Ao final, procedência para cassar a decisão ou determinar a medida adequada à preservação da competência ou da autoridade da decisão."
+  },
+  {
+   "r": [
+    [
+     "CRFB/88",
+     "103-A",
+     "§ 3º"
+    ],
+    [
+     "Lei nº 11.417/2006",
+     "7º",
+     "§ 2º"
+    ]
+   ],
+   "p": "Contra súmula vinculante: anular o ato administrativo ou cassar a decisão judicial, determinando que outra seja proferida."
+  },
+  {
+   "r": [
+    [
+     "CPC",
+     "993",
+     ""
+    ]
+   ],
+   "p": "Cumprimento imediato da decisão."
+  },
+  {
+   "r": [
+    [
+     "CPC",
+     "988",
+     "§ 2º"
+    ]
+   ],
+   "p": "Instruir com prova documental e dirigir ao presidente do tribunal.",
+   "t": "atencao"
+  },
+  {
+   "r": [
+    [
+     "CPC",
+     "988",
+     "§ 5º"
+    ]
+   ],
+   "p": "Não cabe após o trânsito em julgado da decisão reclamada.",
+   "t": "atencao"
+  },
+  {
+   "r": [
+    [
+     "Lei nº 11.417/2006",
+     "7º",
+     "§ 1º"
+    ]
+   ],
+   "p": "Contra ato ou omissão da administração pública: só após esgotar as vias administrativas.",
+   "t": "atencao"
+  }
+ ],
+ "Recurso Extraordinário": [
+  {
+   "r": [
+    [
+     "CPC",
+     "1.029",
+     ""
+    ]
+   ],
+   "p": "Interposição perante o presidente ou vice-presidente do tribunal recorrido (petição de interposição + razões)."
+  },
+  {
+   "r": [
+    [
+     "CPC",
+     "1.030",
+     ""
+    ]
+   ],
+   "p": "Intimação do recorrido para contrarrazões (15 dias)."
+  },
+  {
+   "r": [
+    [
+     "CPC",
+     "1.030",
+     "V"
+    ]
+   ],
+   "p": "Juízo de admissibilidade positivo e remessa ao STF."
+  },
+  {
+   "r": [
+    [
+     "CPC",
+     "1.029",
+     "§ 5º"
+    ]
+   ],
+   "p": "Se necessário, efeito suspensivo ao recurso."
+  },
+  {
+   "r": [
+    [
+     "CPC",
+     "1.035",
+     "§ 2º"
+    ],
+    [
+     "CRFB/88",
+     "102",
+     "§ 3º"
+    ]
+   ],
+   "p": "Preliminar formal de repercussão geral.",
+   "t": "atencao"
+  },
+  {
+   "r": [
+    [
+     "CRFB/88",
+     "102",
+     "III"
+    ],
+    [
+     "CPC",
+     "1.029",
+     "III"
+    ]
+   ],
+   "p": "Conhecimento e provimento do recurso, para reformar ou invalidar o acórdão recorrido."
+  },
+  {
+   "r": [
+    [
+     "CPC",
+     "1.007",
+     ""
+    ]
+   ],
+   "p": "Comprovação do preparo."
+  },
+  {
+   "r": [
+    [
+     "CPC",
+     "85",
+     ""
+    ]
+   ],
+   "p": "Inversão dos ônus da sucumbência."
+  }
+ ],
+ "Recurso Ordinário Constitucional": [
+  {
+   "r": [
+    [
+     "CRFB/88",
+     "102",
+     "II, a"
+    ],
+    [
+     "CRFB/88",
+     "105",
+     "II, a e b"
+    ]
+   ],
+   "p": "Cabimento: ao STF (MS, HD, MI e HC denegados em única instância pelos Tribunais Superiores) ou ao STJ (HC denegado por TRF ou TJ; MS denegado em única instância por TRF ou TJ).",
+   "t": "atencao"
+  },
+  {
+   "r": [
+    [
+     "CPC",
+     "1.028",
+     "§ 2º"
+    ]
+   ],
+   "p": "Interposição no tribunal de origem e intimação do recorrido para contrarrazões (15 dias)."
+  },
+  {
+   "r": [
+    [
+     "CPC",
+     "1.028",
+     "§ 3º"
+    ]
+   ],
+   "p": "Remessa ao tribunal superior, independentemente de juízo de admissibilidade."
+  },
+  {
+   "r": [
+    [
+     "CPC",
+     "1.027",
+     "§ 2º"
+    ],
+    [
+     "CPC",
+     "1.029",
+     "§ 5º"
+    ]
+   ],
+   "p": "Efeito suspensivo ou liminar no recurso, se necessário."
+  },
+  {
+   "r": [
+    [
+     "CPC",
+     "1.027",
+     "§ 2º"
+    ],
+    [
+     "CPC",
+     "1.013",
+     "§ 3º"
+    ]
+   ],
+   "p": "Julgamento imediato do mérito pelo tribunal superior (causa madura)."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 8.038/1990",
+     "35",
+     ""
+    ]
+   ],
+   "p": "RO em mandado de segurança no STJ: vista ao Ministério Público (5 dias)."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 8.038/1990",
+     "31",
+     ""
+    ]
+   ],
+   "p": "RO em habeas corpus: vista ao Ministério Público (2 dias)."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 8.038/1990",
+     "32",
+     ""
+    ]
+   ],
+   "p": "RO em habeas corpus: aplica-se o regime do habeas corpus originário (inclusive liminar)."
+  },
+  {
+   "r": [
+    [
+     "Lei nº 8.038/1990",
+     "30",
+     ""
+    ]
+   ],
+   "p": "RO em habeas corpus: prazo de 5 dias, com as razões do pedido de reforma.",
+   "t": "atencao"
+  },
+  {
+   "r": [
+    [
+     "Lei nº 12.016/2009",
+     "25",
+     ""
+    ]
+   ],
+   "p": "RO em mandado de segurança: não peça honorários advocatícios.",
+   "t": "atencao"
+  },
+  {
+   "r": [
+    [
+     "CRFB/88",
+     "102",
+     "II, a"
+    ],
+    [
+     "CRFB/88",
+     "105",
+     "II, a e b"
+    ]
+   ],
+   "p": "Conhecimento e provimento do recurso, para reformar o acórdão e conceder a segurança (ou a ordem)."
+  }
+ ]
+}
