@@ -54,6 +54,18 @@ function notaDe(T, s = {}) {
   return { peca, q, total: peca + q };
 }
 
+// desempenho: só entra o treino que a pessoa salvou. Cada salvamento guarda uma cópia das respostas
+// ({ id, n, em, s: { pk, st, q } }), então recomeçar o treino não apaga o que já foi salvo.
+const respostasDe = (s = {}) => ({ pk: s.pk || [], st: s.st || {}, q: s.q || {} });
+const temResposta = (s = {}) => !!(s.pk?.length || Object.keys(s.st || {}).length || Object.keys(s.q || {}).length);
+const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+// quem já usava antes desta opção existir: tudo o que estava respondido continua contando
+function salvosDe(E) {
+  if (Array.isArray(E.salvos)) return E.salvos;
+  return Object.entries(E.t || {}).filter(([, s]) => temResposta(s)).map(([n, s]) => ({ id: 'a' + n, n: +n, em: s.fim || null, s: respostasDe(s) }));
+}
+const dataBR = (ts) => (ts ? new Date(ts).toLocaleDateString('pt-BR') : '');
+
 function Trocas({ ops }) {
   const L = ops.map((o, j) => (o.ok ? null : o.w ? `Opção ${LT[j]}: trocou “${o.w.map((x) => x[0]).join('” e “')}” por “${o.w.map((x) => x[1]).join('” e “')}”.` : `Opção ${LT[j]}: texto de outro caso.`)).filter(Boolean);
   return L.length ? <ul className="oab-trocas">{L.map((t) => <li key={t}>{t}</li>)}</ul> : null;
@@ -116,7 +128,8 @@ export default function SegundaFaseOAB({ ctx }) {
   const aba = E.aba || 'peca';
   const T = D?.[cur - 1];
   const s = E.t?.[cur] || {};
-  const salvar = (parcial, estado = null) => ctx.setPrefs({ oab2: { ...E, ...(estado || {}), ...parcial } });
+  // na primeira ação depois desta opção existir, fixa a lista do que já contava no desempenho
+  const salvar = (parcial, estado = null) => ctx.setPrefs({ oab2: { ...E, ...(Array.isArray(E.salvos) ? {} : { salvos: salvosDe(E) }), ...(estado || {}), ...parcial } });
   const salvarT = (novo, extra = {}) => salvar({ t: { ...(E.t || {}), [cur]: { ...s, ...novo } }, ...extra });
   const topo = () => document.querySelector('main')?.scrollIntoView({ behavior: 'smooth' });
   const ir = (n, a = 'peca') => { salvar({ cur: n, aba: a }); topo(); };
@@ -124,6 +137,32 @@ export default function SegundaFaseOAB({ ctx }) {
   const log = (etapa, escolha, acertou, tentativa) => registrarTentativaOAB({ treino: cur, peca: T.peca, etapa, escolha: String(escolha).slice(0, 300), acertou, tentativa });
 
   const feito = (n) => !!E.t?.[n]?.fim;
+  const salvos = salvosDe(E);
+  const idAtual = s.sid || 'a' + cur;
+  const copia = salvos.find((x) => x.id === idAtual && x.n === cur);
+  const salvoEmDia = !!copia && igual(copia.s, respostasDe(s));
+  const salvarNoDesempenho = () => {
+    const id = s.sid || (copia ? idAtual : 't' + Date.now());
+    salvarT({ sid: id }, { salvos: [...salvos.filter((x) => x.id !== id), { id, n: cur, em: Date.now(), s: respostasDe(s) }] });
+  };
+  const tirarDoDesempenho = () => salvar({ salvos: salvos.filter((x) => x.id !== idAtual) });
+  function BotaoSalvar() {
+    if (!temResposta(s)) return null;
+    if (salvoEmDia) {
+      return (
+        <p className="oab-fb ok" role="status">
+          ✓ Salvo no seu desempenho{copia.em ? ` em ${dataBR(copia.em)}` : ''}.{' '}
+          <button className="btn peq" onClick={tirarDoDesempenho}>Tirar do desempenho</button>
+        </p>
+      );
+    }
+    return (
+      <div>
+        <button className="btn pri" onClick={salvarNoDesempenho}>💾 {copia ? 'Atualizar no meu desempenho' : 'Salvar no meu desempenho'}</button>
+        <p className="sub">{copia ? 'Você respondeu mais coisas depois de salvar. Atualize para elas contarem.' : s.fim ? 'Sem salvar, este treino não conta no seu desempenho.' : 'Você pode salvar agora o que já respondeu ou esperar concluir o treino.'}</p>
+      </div>
+    );
+  }
   const resumo = useMemo(() => {
     if (!D) return null;
     const feitos = D.filter((x) => E.t?.[x.n]?.fim);
@@ -142,6 +181,7 @@ export default function SegundaFaseOAB({ ctx }) {
       <div className="card" role="status">
         <h3 style={{ marginTop: 0 }}>✓ Treino nº {num(cur)} concluído</h3>
         <p>Nota estimada: <b>{virg(r.total)}</b> (peça {virg(r.peca)} + questões {virg(r.q)}).</p>
+        <BotaoSalvar />
         <p className="sub">O que você quer fazer agora?</p>
         <div className="linha">
           {prox && <button className="btn pri" onClick={() => ir(prox.n)}>Ir para o próximo treino (nº {num(prox.n)})</button>}
@@ -309,12 +349,14 @@ export default function SegundaFaseOAB({ ctx }) {
           <div><b className="oab-num">{virg(r.total)}</b><p className="sub">total — aprova com 6,00</p></div>
         </div>
         <p className="sub">Conta só a 1ª tentativa. Peça errada na 1ª tentativa zera a peça. Nas questões, Sim/Não e fundamentação certos valem o item inteiro; só um dos dois vale metade.</p>
+        <div style={{ marginTop: 12 }}><BotaoSalvar /></div>
         <p className="sub" style={{ marginTop: 12 }}>Exportar o treino completo (enunciado, peça, questões com padrão de resposta e artigos) no padrão ABNT:</p>
         {s.pfim ? <BotoesExportar T={T} completo /> : <p className="aviso">Conclua a peça primeiro: o arquivo traz o espelho e revelaria qual é a peça.</p>}
         <div className="linha" style={{ marginTop: 12 }}>
           {s.fim && proximo() && <button className="btn pri" onClick={() => ir(proximo().n)}>Ir para o próximo treino (nº {num(proximo().n)})</button>}
-          <button className="btn perigo peq" onClick={() => { const t = { ...(E.t || {}) }; delete t[cur]; salvar({ t, aba: 'peca' }); }}>Recomeçar este treino</button>
+          <button className="btn perigo peq" onClick={() => { const t = { ...(E.t || {}) }; delete t[cur]; salvar({ t, salvos: salvos.map((x) => (x.id === idAtual ? { ...x, id: 'h' + Date.now() } : x)), aba: 'peca' }); }}>Recomeçar este treino</button>
         </div>
+        <p className="sub">Recomeçar apaga as respostas deste treino, mas não apaga o que você já salvou no desempenho.</p>
       </div>
     );
   }
@@ -352,7 +394,7 @@ export default function SegundaFaseOAB({ ctx }) {
           <ul>{T.anexo.map((t, k) => (/^(Peça prático-profissional|Questões)$/.test(t) ? <li key={k} style={{ listStyle: 'none', fontWeight: 700, marginTop: 8 }}>{t}</li> : <li key={k}>{t}</li>))}</ul>
         </div>
       )}
-      {aba === 'desempenho' && <Desempenho D={D} E={E} />}
+      {aba === 'desempenho' && <Desempenho D={D} salvos={salvos} pendentes={Object.entries(E.t || {}).filter(([n, x]) => temResposta(x) && !salvos.some((y) => y.id === (x.sid || 'a' + n) && igual(y.s, respostasDe(x)))).length} />}
     </div>
   );
 }
@@ -399,8 +441,8 @@ function BotoesExportar({ T, completo }) {
   );
 }
 
-// ranking do que mais erra, calculado do andamento salvo (1ª tentativa)
-function Desempenho({ D, E }) {
+// ranking do que mais erra, calculado dos treinos salvos no desempenho (1ª tentativa)
+function Desempenho({ D, salvos, pendentes }) {
   const grupos = {};
   const somar = (g, ok) => { grupos[g] = grupos[g] || [0, 0]; grupos[g][0] += ok ? 1 : 0; grupos[g][1]++; };
   const cat = (t) => {
@@ -409,9 +451,11 @@ function Desempenho({ D, E }) {
     return 'Outros tópicos';
   };
   let n = 0;
-  for (const T of D) {
-    const s = E.t?.[T.n];
-    if (!s) continue;
+  const aviso = pendentes > 0 && <p className="aviso">{pendentes === 1 ? 'Há 1 treino com respostas que ainda não foram salvas' : `Há ${pendentes} treinos com respostas que ainda não foram salvas`} no desempenho. Abra o treino, vá na aba “Nota” e toque em “Salvar no meu desempenho”.</p>;
+  for (const reg of salvos) {
+    const T = D[reg.n - 1];
+    const s = reg.s;
+    if (!T || !s) continue;
     if (s.pk?.length) { n++; somar('Identificar a peça: ' + T.peca, s.pk[0] === T.peca); }
     topicos(T).forEach(([P, i]) => { const a = s.st?.[i]; if (a?.length) somar('Peça — ' + cat(P.t), opcoesTopico(T.n, i, P)[a[0]]?.ok); });
     T.qs.forEach((Q, qi) => itensDe(Q).forEach((it) => {
@@ -422,10 +466,12 @@ function Desempenho({ D, E }) {
     }));
   }
   const linhas = Object.entries(grupos).map(([g, [a, t]]) => ({ g, a, t, p: a / t })).sort((x, y) => x.p - y.p || y.t - x.t);
-  if (!n) return <div className="card"><p>Ainda não há treinos respondidos. Faça o primeiro e o seu ranking aparece aqui.</p></div>;
+  if (!n) return <div className="card"><p>Ainda não há treinos salvos no desempenho. Conclua um treino, toque em “Salvar no meu desempenho” e o seu ranking aparece aqui.</p>{aviso}</div>;
   return (
     <div className="card">
       <h3>Onde você mais erra (1ª tentativa)</h3>
+      <p className="sub">{salvos.length === 1 ? '1 treino salvo' : `${salvos.length} treinos salvos`}. Só entram os treinos que você salvou; se refizer e salvar de novo, as duas vezes contam.</p>
+      {aviso}
       <div className="tabela-wrap">
         <table>
           <thead><tr><th>Ponto</th><th>Acertos</th><th>%</th></tr></thead>
