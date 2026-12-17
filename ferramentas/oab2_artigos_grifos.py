@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Gera, para cada treino da 2ª fase OAB, a lista dos artigos que a aba "Vade Mecum" sugere grifar:
-- `anexoPed`: artigos citados no tópico DOS PEDIDOS (grifar de verde);
+- `anexoPed`: artigos citados no tópico DOS PEDIDOS deste caso;
+- `pedUsa`: índices dos itens do catálogo de pedidos da peça (oab2_pedidos_catalogo.py, que vai para
+  public/dados/oab2-pedidos.json e é a lista verde) que este caso usou;
+- `pedExtra`: artigos dos pedidos deste caso que não estão no catálogo;
 - `anexoFund`: artigos citados no tópico dos fundamentos (DOS FUNDAMENTOS JURÍDICOS, DOS PRECEITOS
   FUNDAMENTAIS, DAS RAZÕES PARA A REFORMA; grifar de amarelo).
 Lê só o texto correto de cada tópico (steps[].ok) de public/dados/oab2fase-treinos.json.
@@ -153,8 +156,7 @@ def topico(T, qual):
     return ps[0] if ps else None
 
 
-def lista(T, P):
-    grupos, juris = extrair(P['ok'])
+def sem_ficticios(T, grupos):
     # artigo da Constituição inventado pelo caso (a norma que falta regulamentar, p. ex. "Art. 7º-B"):
     # não existe no Vade Mecum, então só fica o que também está na lista de artigos da peça
     cf = ' '.join(l for l in T['anexo'] if l.startswith('CRFB/88:'))
@@ -163,12 +165,43 @@ def lista(T, P):
             del grupos['CRFB/88'][a]
     if 'CRFB/88' in grupos and not grupos['CRFB/88']:
         del grupos['CRFB/88']
-    return linhas(grupos, juris)
+    return grupos
+
+
+def lista(T, P):
+    grupos, juris = extrair(P['ok'])
+    return linhas(sem_ficticios(T, grupos), juris)
+
+
+def fichas(det):
+    """Pedaços de um detalhe ("§ 3º", "I e II", "parágrafo único", "I, a") para comparar."""
+    t = set(re.findall(r'§§? ?\d+º?|parágrafo único|\b' + ROM + r'\b|\b[a-z]\b', det))
+    return {re.sub(r'§§? ?', '§ ', x) for x in t if x not in ('e', 'c')}
+
+
+def usados(T, cat):
+    grupos = sem_ficticios(T, extrair(topico(T, 'ped')['ok'])[0])
+    usa = []
+    for k, item in enumerate(cat):
+        for norma, art, det in item['r'][:1]:
+            dets = grupos.get(norma, {}).get(art)
+            if dets is None:
+                continue
+            tem = set().union(*(fichas(d) for d in dets)) if dets else set()
+            if fichas(det) <= tem:
+                usa.append(k)
+    no_cat = {(n, a) for it in cat for n, a, _ in it['r']}
+    extra = {n: {a: d for a, d in arts.items() if (n, a) not in no_cat} for n, arts in grupos.items()}
+    return usa, linhas({n: a for n, a in extra.items() if a}, [])
 
 
 def main():
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from oab2_pedidos_catalogo import CATALOGO
+    (ARQ.parent / 'oab2-pedidos.json').write_text(json.dumps(CATALOGO, ensure_ascii=False, indent=1), encoding='utf-8')
     D = json.loads(ARQ.read_text(encoding='utf-8'))
     for T in D:
+        T['pedUsa'], T['pedExtra'] = usados(T, CATALOGO[T['peca']])
         for qual, campo in (('ped', 'anexoPed'), ('fund', 'anexoFund')):
             P = topico(T, qual)
             T[campo] = lista(T, P) if P else []
