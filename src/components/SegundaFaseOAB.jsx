@@ -392,11 +392,17 @@ export default function SegundaFaseOAB({ ctx }) {
           <h3>Artigos para marcar no Vade Mecum</h3>
           {!s.pfim && <p className="aviso">Os artigos da peça podem entregar qual é a ação. Se ainda não resolveu, volte depois.</p>}
           <ul>{T.anexo.map((t, k) => (/^(Peça prático-profissional|Questões)$/.test(t) ? <li key={k} style={{ listStyle: 'none', fontWeight: 700, marginTop: 8 }}>{t}</li> : <li key={k}>{t}</li>))}</ul>
+          <h3>🟨 Fundamentos — grife de amarelo</h3>
+          <p className="sub">Artigos citados no tópico dos fundamentos (o mérito: por que você tem razão). Sugestão: grife estes de <b>amarelo</b>.</p>
+          {T.anexoFund?.length
+            ? <ul className="oab-ped">{T.anexoFund.map((t) => <li key={t}><mark className="oab-amarelo">{t}</mark> <span className="sub">(amarelo)</span></li>)}</ul>
+            : <p>O tópico dos fundamentos deste treino não cita artigo de lei.</p>}
           <h3>🟩 Pedidos — grife de verde</h3>
-          <p className="sub">Artigos citados no tópico “Dos pedidos” desta peça ({T.peca}). Sugestão: grife estes de <b>verde</b> no Vade Mecum. Assim, ao abrir a lei na prova, tudo o que estiver em verde é o que entra nos pedidos.</p>
+          <p className="sub">Artigos citados no tópico “Dos pedidos” desta peça ({T.peca}). Sugestão: grife estes de <b>verde</b>. Assim, ao abrir a lei na prova, o que estiver em amarelo sustenta o mérito e o que estiver em verde entra nos pedidos.</p>
           {T.anexoPed?.length
             ? <ul className="oab-ped">{T.anexoPed.map((t) => <li key={t}><mark className="oab-verde">{t}</mark> <span className="sub">(verde)</span></li>)}</ul>
             : <p>Os pedidos deste treino não citam artigo de lei: pede-se o conhecimento e o provimento do recurso. Não há o que grifar de verde aqui.</p>}
+          <p className="sub">Se o mesmo artigo aparecer nas duas listas, ele serve às duas partes da peça: grife de verde e faça um traço amarelo na margem.</p>
         </div>
       )}
       {aba === 'desempenho' && <Desempenho D={D} salvos={salvos} pendentes={Object.entries(E.t || {}).filter(([n, x]) => temResposta(x) && !salvos.some((y) => y.id === (x.sid || 'a' + n) && igual(y.s, respostasDe(x)))).length} />}
@@ -431,6 +437,7 @@ function exportar(T, completo, comoPDF) {
       for (const [l, r] of Object.entries(Q.resp)) if (l !== '_') r.forEach((t, k) => b.push({ tipo: 'p', texto: (k ? '' : l + ') ') + t }));
     });
     b.push({ tipo: 'h2', texto: 'Artigos para marcar no Vade Mecum' }, ...T.anexo.map((t) => ({ tipo: /^(Peça prático-profissional|Questões)$/.test(t) ? 'secao' : 'esq', texto: t })));
+    if (T.anexoFund?.length) b.push({ tipo: 'secao', texto: 'Fundamentos — grifar de amarelo' }, ...T.anexoFund.map((t) => ({ tipo: 'esq', texto: t })));
     if (T.anexoPed?.length) b.push({ tipo: 'secao', texto: 'Pedidos — grifar de verde' }, ...T.anexoPed.map((t) => ({ tipo: 'esq', texto: t })));
   }
   const nome = `OAB-2fase-treino-${num(T.n)}${completo ? '-completo' : '-peca'}`;
