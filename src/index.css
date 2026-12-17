@@ -645,6 +645,11 @@ body:has(.vt) { overflow-x: clip; }
 .oab-fb { font-weight: 700; margin: 10px 0 0; }
 .oab-fb.ok { color: var(--ok); }
 .oab-fb.erro { color: var(--erro); }
+/* Vade Mecum: artigos dos pedidos, na cor em que devem ser grifados (verde) */
+.oab-ped { margin-top: 6px; }
+.oab-ped li { margin-bottom: 6px; }
+.oab-verde { background: #b9f0c8; color: #0b3d1e; border-radius: 4px; padding: 2px 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+[data-tema='escuro'] .oab-verde { background: #1f6b3a; color: #eafff0; }
 .oab-trocas { font-size: 0.88rem; color: var(--sub); margin: 6px 0 0; padding-left: 20px; }
 .oab-sim-ok { border-color: var(--ok) !important; background: var(--ok-bg) !important; color: var(--ok) !important; opacity: 1 !important; }
 .oab-sim-erro { border-color: var(--erro) !important; background: var(--erro-bg) !important; color: var(--erro) !important; opacity: 1 !important; }
