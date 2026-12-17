@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Gera, para cada treino da 2ª fase OAB, a lista dos artigos citados no tópico DOS PEDIDOS
-(campo `anexoPed` de public/dados/oab2fase-treinos.json), para a aba "Vade Mecum" mostrar
-o que grifar de verde. Lê só o texto correto do tópico (steps[].ok). Rode de novo sempre que
-mudar o texto de algum pedido:  python3 ferramentas/oab2_artigos_pedidos.py [--ver]
+"""Gera, para cada treino da 2ª fase OAB, a lista dos artigos que a aba "Vade Mecum" sugere grifar:
+- `anexoPed`: artigos citados no tópico DOS PEDIDOS (grifar de verde);
+- `anexoFund`: artigos citados no tópico dos fundamentos (DOS FUNDAMENTOS JURÍDICOS, DOS PRECEITOS
+  FUNDAMENTAIS, DAS RAZÕES PARA A REFORMA; grifar de amarelo).
+Lê só o texto correto de cada tópico (steps[].ok) de public/dados/oab2fase-treinos.json.
+Rode de novo sempre que mudar o texto de um desses tópicos:
+    python3 ferramentas/oab2_artigos_grifos.py [--ver]
 """
 import json, re, sys
 from pathlib import Path
@@ -10,8 +13,8 @@ from pathlib import Path
 ARQ = Path(__file__).resolve().parent.parent / 'public/dados/oab2fase-treinos.json'
 NUM = r'\d+º?(?:-[A-Z])?'
 ROM = r'[IVXLC]+'
-DET = (r'(?:, (?:caput|parágrafo único|§§ ?\d+º? e \d+º?|§ ?\d+º?|incisos? ' + ROM + r'(?:(?:, | e | ou )' + ROM + r')*|alíneas? [a-z](?: e [a-z])?)'
-       r'| e (?:parágrafo único|§ ?\d+º?))')
+DET = (r'(?:, (?:caput|parágrafo único|§§ ?\d+º? e \d+º?|§ ?\d+º?|incisos? ' + ROM + r'(?:(?:, | e | ou )' + ROM + r')*|alíneas? [a-z](?: e [a-z](?![a-zà-ú]))?)'
+       r'|,? e (?:parágrafo único|§ ?\d+º?))')
 NORMA = r'(?:Lei (?:nº )?[\d.]+/\d{4}|CRFB/88|Constituição Federal|CPC|CPP|CDC)'
 ART = re.compile(r'Arts?\. (?P<nums>' + NUM + r'(?: e ' + NUM + r')?)(?P<det>(?:' + DET + r')*)(?:,? d[ao] (?P<norma>' + NORMA + r'))?')
 LIGA = re.compile(r'^,? ?(?:e|c/c)(?: d[ao])? $')
@@ -21,6 +24,7 @@ def limpa_det(d):
     d = d.strip(', ')
     d = re.sub(r'incisos? ', '', d)
     d = re.sub(r'alíneas? ', '', d)
+    d = re.sub(r'^([a-z]) e (parágrafo|§)', r'\1, e \2', d)
     return d
 
 
@@ -35,10 +39,22 @@ def chave_art(a):
     return (int(m.group(1)), m.group(2) or '')
 
 
+AMBOS = re.compile(r'(?:todos|ambos|todas|ambas) d[ao] (' + NORMA + ')')
+
+
 def extrair(paras):
     txt = ' '.join(paras)
-    ms = list(ART.finditer(txt))
+    # "a) Art. 1º — ..." e "do Art. 2º — ...": título que aponta o artigo da lei impugnada no caso, não do Vade Mecum
+    ms = [m for m in ART.finditer(txt) if not m.group('norma') and not re.match(r'\s*—', txt[m.end():]) or m.group('norma')]
     normas = [m.group('norma') for m in ms]
+    # "(Art. 3º, inciso IV) e a igualdade (Art. 5º, caput), ambos da CRFB/88"
+    for i, m in enumerate(ms):
+        if normas[i]:
+            continue
+        fim = txt.find('. ', m.end())
+        a = AMBOS.search(txt, m.end(), fim if fim > 0 else len(txt))
+        if a:
+            normas[i] = a.group(1)
     # citação sem a lei: herda da próxima se estiver ligada por "e"/"c/c"; senão da anterior; senão da próxima
     for i, m in enumerate(ms):
         if normas[i]:
@@ -86,7 +102,6 @@ def e(lista):
 def junta(dets):
     """Devolve as entradas de um artigo: junta incisos (I e II) e parágrafos (§§ 1º e 3º) soltos."""
     inc, par, resto = set(), set(), []
-    puro = '' in dets
     for d in dets:
         if not d:
             continue
@@ -96,15 +111,18 @@ def junta(dets):
             par.update(re.findall(r'\d+º?', d))
         elif d not in resto:
             resto.append(d)
-    out = []
+    cab = [d for d in resto if d == 'caput']
+    resto = [d for d in resto if d != 'caput']
+    partes = cab[:]
     if inc:
-        out.append(e(sorted(inc, key=romano)))
+        partes.append(e(sorted(inc, key=romano)))
     if par:
         ps = sorted(par, key=lambda x: int(x.rstrip('º')))
-        out.append(('§ ' if len(ps) == 1 else '§§ ') + e(ps))
+        partes.append(('§ ' if len(ps) == 1 else '§§ ') + e(ps))
+    if len(partes) > 1 and partes[-1].startswith('§'):
+        partes = [', '.join(partes[:-1]) + ' e ' + partes[-1]]
+    out = [', '.join(partes)] if partes else []
     out += sorted(resto)
-    if puro and (par or resto) and not inc:
-        out.insert(0, '')
     return out or ['']
 
 
@@ -124,24 +142,40 @@ def linhas(grupos, juris):
     return out
 
 
+FUND = re.compile(r'FUNDAMENTOS JURÍDICOS|PRECEITOS FUNDAMENTAIS|RAZÕES PARA A REFORMA')
+FUND_RESERVA = re.compile(r'USURPAÇÃO|VIOLAÇÃO|DESCUMPRIMENTO')  # reclamação sem tópico próprio de fundamentos
+
+
+def topico(T, qual):
+    if qual == 'ped':
+        return [p for p in T['steps'] if 'PEDIDO' in p['t'].upper() and 'LIMINAR' not in p['t'].upper()][-1]
+    ps = [p for p in T['steps'] if FUND.search(p['t'])] or [p for p in T['steps'] if FUND_RESERVA.search(p['t'])]
+    return ps[0] if ps else None
+
+
+def lista(T, P):
+    grupos, juris = extrair(P['ok'])
+    # artigo da Constituição inventado pelo caso (a norma que falta regulamentar, p. ex. "Art. 7º-B"):
+    # não existe no Vade Mecum, então só fica o que também está na lista de artigos da peça
+    cf = ' '.join(l for l in T['anexo'] if l.startswith('CRFB/88:'))
+    for a in list(grupos.get('CRFB/88', {})):
+        if '-' in a and not re.search(r'Art\. ' + re.escape(a) + r'(?![\dº-])', cf):
+            del grupos['CRFB/88'][a]
+    if 'CRFB/88' in grupos and not grupos['CRFB/88']:
+        del grupos['CRFB/88']
+    return linhas(grupos, juris)
+
+
 def main():
     D = json.loads(ARQ.read_text(encoding='utf-8'))
     for T in D:
-        P = [p for p in T['steps'] if 'PEDIDO' in p['t'].upper()][-1]
-        grupos, juris = extrair(P['ok'])
-        # artigo da Constituição inventado pelo caso (a norma que falta regulamentar, p. ex. "Art. 7º-B"):
-        # não existe no Vade Mecum, então só fica o que também está na lista de artigos da peça
-        cf = ' '.join(l for l in T['anexo'] if l.startswith('CRFB/88:'))
-        for a in list(grupos.get('CRFB/88', {})):
-            if '-' in a and not re.search(r'Art\. ' + re.escape(a) + r'(?![\dº-])', cf):
-                del grupos['CRFB/88'][a]
-        if 'CRFB/88' in grupos and not grupos['CRFB/88']:
-            del grupos['CRFB/88']
-        T['anexoPed'] = linhas(grupos, juris)
-        if '--ver' in sys.argv:
-            print(f"\n#{T['n']:02d} {T['peca']} — {P['t']}")
-            for l in T['anexoPed']:
-                print('   ', l)
+        for qual, campo in (('ped', 'anexoPed'), ('fund', 'anexoFund')):
+            P = topico(T, qual)
+            T[campo] = lista(T, P) if P else []
+            if '--ver' in sys.argv:
+                print(f"\n#{T['n']:02d} {T['peca']} — {P['t'] if P else '(sem tópico)'}")
+                for l in T[campo]:
+                    print('   ', l)
     ARQ.write_text(json.dumps(D, ensure_ascii=False), encoding='utf-8')
 
 
