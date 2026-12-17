@@ -79,7 +79,7 @@ export default function CartaoQuestao({ q, numero, resp, respostas, modo = 'estu
         {q.dificuldade && <span><b>Nível:</b> {q.dificuldade}</span>}
       </p>
 
-      <div className="enunciado">{q.enunciado}</div>
+      <div className="enunciado abnt">{String(q.enunciado || '').split(/\n+/).filter((t) => t.trim()).map((t, i) => <p key={i}>{t}</p>)}</div>
 
       <div className="alts" role="group" aria-label="Alternativas">
         {letras.map((L) => {
@@ -98,7 +98,7 @@ export default function CartaoQuestao({ q, numero, resp, respostas, modo = 'estu
               <button type="button" className={`alt ${cls}${riscada ? ' riscada' : ''}`} disabled={!!resp} onClick={() => escolher(L)} aria-pressed={marcada === L}>
                 <span className="letra">{L}</span>
                 <span>
-                  <span className="alt-texto">{texto}</span>
+                  <span className="alt-texto abnt-curto">{texto}</span>
                   {certa && <b className="alt-tag ok">✓ OPÇÃO CORRETA</b>}
                   {errada && <b className="alt-tag erro">✗ Sua resposta</b>}
                 </span>
@@ -142,7 +142,7 @@ export default function CartaoQuestao({ q, numero, resp, respostas, modo = 'estu
               {q.comentario ? (
                 <>
                   <h3>Comentário</h3>
-                  <p style={{ whiteSpace: 'pre-line' }}>{q.comentario}</p>
+                  <div className="abnt">{String(q.comentario).split(/\n+/).filter((t) => t.trim()).map((t, i) => <p key={i}>{t}</p>)}</div>
                 </>
               ) : (
                 <p className="sub">Questão de prova anterior, ainda sem comentário.</p>
@@ -150,7 +150,7 @@ export default function CartaoQuestao({ q, numero, resp, respostas, modo = 'estu
               {q.fonte && (
                 <>
                   <h3>{q.origem === 'prova_anterior' ? 'Origem' : 'Fundamentação'}</h3>
-                  <p>{q.fonte}</p>
+                  <p className="abnt-curto">{q.fonte}</p>
                 </>
               )}
             </>
