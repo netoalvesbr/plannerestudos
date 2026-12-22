@@ -53,7 +53,7 @@ export function lerEdital(linhasOriginais) {
   }
 
   // número do edital
-  const ed = linhas.find((l) => /EDITAL\s+(N[º°o.]|DE ABERTURA)/i.test(l));
+  const ed = linhas.find((l) => /EDITAL\s+(?:[–-]\s*)?(N[º°o.]|DE ABERTURA)/i.test(l));
   if (ed) r.edital = ed.replace(/\s+/g, ' ').trim().slice(0, 120);
 
   // órgão: linha em maiúsculas com palavras típicas; prefere o órgão específico ao "Governo do Estado"
@@ -68,9 +68,15 @@ export function lerEdital(linhasOriginais) {
   }
   const orgao = [...freq.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
   if (orgao) {
-    r.orgao = titulo(orgao);
+    // nome do órgão quebrado em duas linhas ("... – SECRETARIA" / "ESPECIAL DA RECEITA FEDERAL DO BRASIL")
+    const iOrg = linhas.findIndex((l) => l.replace(/\s+/g, ' ').trim() === orgao);
+    const inicioNome = iOrg > 0 && linhas[iOrg - 1].match(/(?:^|[–-]\s*)(SECRETARIA|MINIST[EÉ]RIO|DEPARTAMENTO|INSTITUTO|CONSELHO|AG[EÊ]NCIA|TRIBUNAL|FUNDA[ÇC][ÃA]O)\s*$/);
+    r.orgao = titulo(inicioNome ? `${inicioNome[1]} ${orgao}` : orgao);
     r.nome = r.orgao;
-    r.sigla = siglaDe(r.orgao);
+    // a sigla oficial, quando o edital a escreve logo depois do nome: "Receita Federal do Brasil (RFB)"
+    const nomeEm = r.orgao.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+');
+    const oficial = plano.match(new RegExp(`${nomeEm}\\s*\\(([A-Z]{2,8})\\)`, 'i'));
+    r.sigla = oficial && oficial[1] === oficial[1].toUpperCase() ? oficial[1] : siglaDe(r.orgao);
   }
   // só é edital da OAB quando o próprio Exame de Ordem aparece no começo e se repete (outros editais citam a OAB como requisito)
   const nExame = (plano.match(/EXAME DE ORDEM/gi) || []).length;
@@ -96,6 +102,8 @@ export function lerEdital(linhasOriginais) {
   for (const i of ordem) {
     if (r.cronograma.length >= 40) break;
     const noQuadro = iCrono >= 0 && i >= iCrono;
+    // quadro completo: não mistura com frases soltas do edital que só citam uma data
+    if (iCrono >= 0 && !noQuadro && r.cronograma.length >= 8) break;
     const l = linhas[i].replace(/\*+/g, ' ');
     if (l.length > 220 || (!noQuadro && LEGAL.test(l)) || !EVENTO.test(l)) continue;
     const ds = datasNoTexto(l).filter((d) => +d.iso.slice(0, 4) >= anoAtual - 1 && +d.iso.slice(0, 4) <= anoAtual + 2);
@@ -112,6 +120,19 @@ export function lerEdital(linhasOriginais) {
       .replace(/[\s:–—-]+$/, '')
       .replace(/\s{2,}/g, ' ')
       .trim();
+    // no quadro, o nome do evento pode continuar nas linhas de baixo (sem data)
+    if (noQuadro && ev.length >= 4) {
+      const semData = l.replace(/[\s\d/–-]*(?:\b(?:a|e|até)\b[\s\d/–-]*)?$/i, '');
+      let aberto = /(?:\s(?:de|da|do|das|dos|e|a|para|em)|,)$/i.test(semData);
+      let junto = aberto ? semData.trim() : ev;
+      for (let j = i + 1; j <= i + 3; j++) {
+        const c = (linhas[j] || '').trim();
+        if (!c || c.length > 110 || datasNoTexto(c).length || !(aberto || /^\p{Ll}/u.test(c))) break;
+        junto += ' ' + c;
+        aberto = /(?:\s(?:de|da|do|das|dos|e|a|para|em)|,)$/i.test(c);
+      }
+      ev = junto;
+    }
     if (ev.length < 4 || vistos.has(ds[0].iso + ev)) continue;
     vistos.add(ds[0].iso + ev);
     r.cronograma.push({ data: ds[0].iso, fim: ds[1]?.iso || '', evento: ev.slice(0, 140) });
@@ -204,7 +225,15 @@ export function lerEdital(linhasOriginais) {
 
   const porCargo = lerCargosEConteudo(linhas);
   r.cargos = porCargo.cargos;
-  r.disciplinas = porCargo.disciplinas.length >= 3 ? porCargo.disciplinas : lerConteudoProgramatico(linhas);
+  r.disciplinas = porCargo.disciplinas;
+  if (r.disciplinas.length < 3) {
+    // matérias escritas em letra comum ("Língua Portuguesa: 1. ...") e um título para cada cargo (FGV)
+    const porTitulo = lerConteudoPorTitulos(linhas);
+    if (porTitulo.disciplinas.length >= 3) {
+      r.disciplinas = porTitulo.disciplinas;
+      if (porTitulo.cargos.length) r.cargos = porTitulo.cargos;
+    } else r.disciplinas = lerConteudoProgramatico(linhas);
+  }
   return r;
 }
 
@@ -490,6 +519,133 @@ export function lerCargosEConteudo(linhas) {
     }
     if (atual) atual._txt += ' ' + t.slice(ult);
   }
+}
+
+// Conteúdo programático no estilo da FGV: um título em maiúsculas para cada cargo ("AUDITOR-FISCAL",
+// "CONTEÚDO PROGRAMÁTICO - ANALISTA-TRIBUTÁRIO"), depois os módulos e as matérias em letra comum,
+// com os tópicos na mesma linha ("Língua Portuguesa: 1. Compreensão ..." ou "Língua Inglesa. 1. ...").
+const RE_MATERIA_TITULO = /^(\p{Lu}[\p{L} ,()/–-]{2,90}?)\s*[:.]\s+1\s*[.)–-]?\s+(?=\p{Lu})/u;
+const RE_BLOCO = /^(?:(?:M[ÓO]DULO|BLOCO|PARTE|GRUPO)\s+[IVX\d]+\s*[:–-]?\s*)?(CONHECIMENTOS?\s.+)$/;
+export function lerConteudoPorTitulos(linhas) {
+  const nada = { cargos: [], disciplinas: [] };
+  // cabeçalho e rodapé de página (o número da página muda, então os números não contam)
+  const chave = (l) => l.trim().replace(/\d+/g, '#');
+  const freq = new Map();
+  for (const l of linhas) if (l) freq.set(chave(l), (freq.get(chave(l)) || 0) + 1);
+  const paginas = linhas.filter((l) => l === '').length || 1;
+  const minimo = Math.max(4, Math.round(paginas * 0.4));
+  const uteis = linhas.map((l) => l.trim()).filter((l) => l && freq.get(chave(l)) < minimo);
+  // o anexo do conteúdo é o título que tem matérias logo abaixo (o sumário e as citações não têm)
+  const ini = uteis.findIndex((l, i) => /CONTE[ÚU]DOS? PROGRAM[ÁA]TICOS?/.test(l) && uteis.slice(i + 1, i + 8).some((x) => RE_MATERIA_TITULO.test(x)));
+  if (ini < 0) return nada;
+  const plano = linhas.join(' ').replace(/\s+/g, ' ');
+  const nomeCompleto = (t) => {
+    // o texto do edital traz o nome inteiro: "30 vagas de Auditor-Fiscal da Receita Federal do Brasil (AFRFB)"
+    const m = plano.match(new RegExp(`vagas?\\s+(?:de|para(?:\\s+o\\s+cargo\\s+de)?)\\s+(${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[\\p{L} –-]{0,60}?)(?=\\s*[(,;.]|\\s+e\\s+\\d)`, 'iu'));
+    return m ? m[1].trim() : titulo(t).replace(/-(\p{Ll})/gu, (_, x) => '-' + x.toUpperCase());
+  };
+  const cargos = [];
+  const disciplinas = [];
+  let escopo = null;
+  let bloco = '';
+  let atual = null;
+  const fechar = () => {
+    if (atual) {
+      const topicos = agruparTopicos(atual.txt);
+      if (topicos.length) {
+        // mesma matéria com o mesmo conteúdo em dois cargos: uma só ficha; conteúdo diferente: uma por cargo
+        const igual = disciplinas.find((d) => semAcento(d.nome) === semAcento(atual.nome) && d.bloco === atual.bloco && semAcento(d.topicos.join()) === semAcento(topicos.join()));
+        if (igual && escopo) igual.cargos = [...new Set([...(igual.cargos || []), escopo])];
+        else if (!igual) disciplinas.push({ nome: atual.nome, bloco: atual.bloco, ...(escopo ? { cargos: [escopo] } : {}), topicos });
+      }
+    }
+    atual = null;
+  };
+  for (let i = ini; i < uteis.length; i++) {
+    const l = uteis[i];
+    if (i > ini && /^ANEXO\s+[IVX\d]+\b/.test(l) && !/CONTE[ÚU]DO/.test(l)) break;
+    if (MAIUSC.test(l) && temLetra(l) && l.length < 110 && !/^\d/.test(l)) {
+      const b = l.match(RE_BLOCO);
+      if (b) {
+        fechar();
+        bloco = titulo(b[1]);
+        continue;
+      }
+      // título de cargo: a linha seguinte já é um módulo ou uma matéria
+      const prox = uteis[i + 1] || '';
+      if (RE_BLOCO.test(prox) || RE_MATERIA_TITULO.test(prox)) {
+        const t = l.replace(/^ANEXO\s+[IVX\d]+\s*[:–-]?\s*/, '').replace(/^CONTE[ÚU]DOS? PROGRAM[ÁA]TICOS?\s*[:–-]?\s*/, '').replace(/^CARGO\s*(?:\d+)?\s*[:–-]?\s*/, '').trim();
+        fechar();
+        if (t) {
+          const nome = nomeCompleto(t);
+          escopo = slug(nome);
+          bloco = '';
+          if (!cargos.some((c) => c.id === escopo)) cargos.push({ id: escopo, nome });
+        }
+        continue;
+      }
+    }
+    const m = l.match(RE_MATERIA_TITULO);
+    if (m) {
+      fechar();
+      atual = { nome: m[1].trim(), bloco, txt: l.slice(l.search(/[:.]\s+1\s*[.)–-]?\s/) + 1) };
+      continue;
+    }
+    // palavra composta partida no fim da linha ("político-" / "administrativa"): junta sem espaço
+    if (atual) atual.txt += (/\p{L}-$/u.test(atual.txt) ? '' : ' ') + l;
+  }
+  fechar();
+  return { cargos, disciplinas: disciplinas.slice(0, 120) };
+}
+
+// Tópicos numerados em vários níveis ("13. Crédito tributário. 13.1. Conceito. 13.2. ..."): junta os subitens
+// curtos ao item de cima, para cada tópico fazer sentido sozinho e render uma sessão de estudo.
+const TAM_TOPICO = 230;
+export function agruparTopicos(txt) {
+  const t = txt.replace(/\s+/g, ' ').replace(/\s+Observa[çc][ãa]o:\s.*$/, '').trim();
+  const partes = t.split(/(?:^|\s)(?=\d{1,2}(?:\.\d{1,2})*\.?\s+[A-ZÀ-Ý])/).map((p) => p.trim()).filter(Boolean);
+  const raiz = { nivel: 0, nome: '', filhos: [] };
+  const pilha = [raiz];
+  for (const p of partes) {
+    const m = p.match(/^(\d{1,2}(?:\.\d{1,2})*)\.?\s+(.*)$/);
+    if (!m) continue;
+    const no = { nivel: m[1].split('.').length, nome: m[2].replace(/[.;:]\s*$/, '').trim(), filhos: [] };
+    while (pilha.at(-1).nivel >= no.nivel) pilha.pop();
+    pilha.at(-1).filhos.push(no);
+    pilha.push(no);
+  }
+  const inteiro = (n) => (n.filhos.length ? `${n.nome}${/:/.test(n.nome) ? ' –' : ':'} ${n.filhos.map((f) => (f.filhos.length ? `${f.nome} (${f.filhos.map((x) => inteiro(x)).join('; ')})` : f.nome)).join('; ')}` : n.nome);
+  const out = [];
+  const andar = (n, prefixo) => {
+    const tudo = prefixo + inteiro(n);
+    if (!n.filhos.length || tudo.length <= TAM_TOPICO) {
+      out.push(tudo);
+      return;
+    }
+    let pre = `${prefixo}${n.nome}: `;
+    // título muito comprido: aparece inteiro só no primeiro tópico e abreviado nos seguintes
+    const curto = n.nome.length > 90 ? `${n.nome.slice(0, 85).replace(/\s+\S*$/, '')}…` : n.nome;
+    let grupo = [];
+    const soltar = () => {
+      if (!grupo.length) return;
+      out.push(pre + grupo.join('; '));
+      pre = `${prefixo}${curto}: `;
+      grupo = [];
+    };
+    for (const f of n.filhos) {
+      const s = inteiro(f);
+      if (f.filhos.length && (pre + s).length > TAM_TOPICO) {
+        soltar();
+        andar(f, prefixo ? prefixo : `${n.nome} – `);
+      } else {
+        if (grupo.length && (pre + [...grupo, s].join('; ')).length > TAM_TOPICO) soltar();
+        grupo.push(s);
+      }
+    }
+    soltar();
+  };
+  for (const n of raiz.filhos) andar(n, '');
+  return out;
 }
 
 export function dividirTopicos(txt) {

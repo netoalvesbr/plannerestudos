@@ -78,7 +78,7 @@ function MinhasImportacoes({ ctx, aoExcluido }) {
   const lotes = useMemo(() => {
     const m = new Map();
     for (const q of QUESTOES) {
-      if (!q.remoto || !(usuario.admin || q.criadoPor === usuario.id || q.criadoPor === 'local')) continue;
+      if (!q.remoto || q.lote || !(usuario.admin || q.criadoPor === usuario.id || q.criadoPor === 'local')) continue;
       const dia = (q.criadoEm || '').slice(0, 10);
       const k = [dia, q.concursoRef || getConcurso(q.concursos?.[0])?.sigla || '', q.materia, q.assunto].join('|');
       if (!m.has(k)) m.set(k, { k, dia, ref: q.concursoRef || getConcurso(q.concursos?.[0])?.sigla || '', materia: q.materia, assunto: q.assunto, uids: [], semGab: 0 });
@@ -239,7 +239,7 @@ function QuestoesRepetidas({ ctx, aoExcluido }) {
   function buscar() {
     setBuscando(true);
     setTimeout(() => {
-      const r = encontrarRepetidas(QUESTOES);
+      const r = encontrarRepetidas(QUESTOES.filter((q) => !q.lote));
       // pré-marca pra exclusão todas menos a mais completa de cada grupo
       const sel = {};
       for (const g of r) for (const q of g.itens.slice(1)) sel[q.uid] = true;

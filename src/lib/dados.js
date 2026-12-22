@@ -58,12 +58,24 @@ export const cargoInclui = (cargo, lista) => cargo === 'ambos' || !cargo || (Arr
 export function disciplinasDo(concursoId, cargo, fase, area) {
   const c = getConcurso(concursoId);
   if (!c) return [];
-  return c.disciplinas.filter(
+  const lista = c.disciplinas.filter(
     (d) =>
       cargoInclui(cargo, d.cargos) &&
       (!fase || !d.fase || d.fase === fase) &&
       (!area || !d.area || d.area === area),
   );
+  // quem estuda para dois cargos: a mesma matéria com conteúdo diferente em cada cargo vira uma só, com os tópicos somados
+  const vistas = new Map();
+  for (const d of lista) {
+    const k = `${chave(d.nome)}|${d.fase || ''}|${d.area || ''}`;
+    const e = vistas.get(k);
+    if (!e) vistas.set(k, d);
+    else {
+      const tem = new Set((e.topicos || []).map(chave));
+      vistas.set(k, { ...e, cargos: e.cargos && d.cargos ? [...new Set([...e.cargos, ...d.cargos])] : null, topicos: [...(e.topicos || []), ...(d.topicos || []).filter((t) => !tem.has(chave(t)))] });
+    }
+  }
+  return [...vistas.values()];
 }
 
 // unificado = inclui questões de outros concursos cujas disciplinas existam neste concurso
@@ -80,6 +92,8 @@ export function questoesDo(concursoId, cargo, fase, { unificado, area = null } =
     if (q.anulada) return false;
     const proprio = q.concursos.includes(concursoId);
     if (proprio) {
+      // lote pronto da plataforma: só as matérias do cargo escolhido
+      if (q.lote) return nomes.has(chave(q.materia));
       if (q.remoto) return (!fase || !q.fase || q.fase === fase) && (!area || !q.area || q.area === area);
       return nomes.has(chave(q.materia));
     }
