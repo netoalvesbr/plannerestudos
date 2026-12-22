@@ -1,0 +1,2531 @@
+{
+"versao_esquema": "2.0",
+"concursoRef": "RFB",
+"concurso_id": "98a69302-740d-490a-afbd-9c3bcb48ea77",
+"banca": "FGV",
+"origem": "inédita",
+"formato": "A-E",
+"lote": 1,
+"questoes": [
+{
+"uid": "bb7f6b0f5f3efed6",
+"materia": "Língua Portuguesa",
+"assunto": "Interpretação de textos",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Leia o texto a seguir.\n\n\"Costuma-se dizer que ninguém gosta de pagar tributos, como se a frase encerrasse a discussão. Ela apenas a começa. O cidadão que reclama da fila do hospital e festeja o desconto sem nota fiscal raramente percebe que os dois gestos pertencem à mesma conta. Não se trata de hipocrisia, mas de distância: entre o valor que sai do bolso e o serviço que chega à rua há tantos intermediários que o vínculo se apaga. Onde esse vínculo é visível, como nas pequenas comunidades que custeiam juntas a própria escola, o pagamento deixa de ser visto como perda. Talvez, portanto, o maior desafio do Estado não seja arrecadar mais, e sim tornar legível aquilo que arrecada.\"\n\nA tese sustentada pelo autor é a de que",
+"alternativas": {
+"A": "as pequenas comunidades administram melhor os recursos públicos do que os grandes centros.",
+"B": "a arrecadação atual é suficiente, razão pela qual o Estado deveria reduzir a carga tributária.",
+"C": "a resistência ao tributo decorre da falta de percepção do elo entre o que se paga e o que se recebe.",
+"D": "a sonegação cotidiana revela a hipocrisia de quem exige serviços públicos sem contribuir para eles.",
+"E": "o excesso de intermediários desvia recursos que deveriam custear hospitais e escolas."
+},
+"gabarito": "C",
+"comentario": "Correta a C. O texto afasta a hipocrisia como causa e aponta a distância entre o valor pago e o serviço (\"o vínculo se apaga\"); por isso conclui que o desafio é tornar legível a arrecadação. O autor não acusa desvio de recursos, não afirma que a arrecadação é suficiente nem compara a qualidade da gestão: esses distratores extrapolam o texto.",
+"fonte": "Compreensão e interpretação de textos – tese e extrapolação"
+},
+{
+"uid": "83a94cea5c4fab59",
+"materia": "Língua Portuguesa",
+"assunto": "Organização do texto e argumentação",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Leia o texto a seguir.\n\n\"Costuma-se dizer que ninguém gosta de pagar tributos, como se a frase encerrasse a discussão. Ela apenas a começa. O cidadão que reclama da fila do hospital e festeja o desconto sem nota fiscal raramente percebe que os dois gestos pertencem à mesma conta. Não se trata de hipocrisia, mas de distância: entre o valor que sai do bolso e o serviço que chega à rua há tantos intermediários que o vínculo se apaga. Onde esse vínculo é visível, como nas pequenas comunidades que custeiam juntas a própria escola, o pagamento deixa de ser visto como perda. Talvez, portanto, o maior desafio do Estado não seja arrecadar mais, e sim tornar legível aquilo que arrecada.\"\n\nNo desenvolvimento da argumentação, a referência às \"pequenas comunidades que custeiam juntas a própria escola\" cumpre a função de",
+"alternativas": {
+"A": "mostrar uma situação em que a causa apontada está ausente, o que reforça a explicação.",
+"B": "antecipar uma objeção do leitor, que será refutada no período seguinte.",
+"C": "apresentar uma exceção que enfraquece a tese e obriga o autor a relativizá-la na conclusão.",
+"D": "introduzir um argumento de autoridade, fundado na experiência consolidada de grupos sociais.",
+"E": "propor um modelo de financiamento escolar a ser adotado pelo Estado em substituição aos tributos."
+},
+"gabarito": "A",
+"comentario": "Correta a A. O raciocínio é: a distância apaga o vínculo e gera a sensação de perda; onde o vínculo é visível, a sensação desaparece. O exemplo mostra o efeito sumindo quando a causa some, e isso confirma a tese. Não há autoridade citada, proposta de política nem objeção de um interlocutor.",
+"fonte": "Modos de organização textual – função do exemplo na argumentação"
+},
+{
+"uid": "55a96879900d4b73",
+"materia": "Língua Portuguesa",
+"assunto": "Coesão e valor dos conectores",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "média",
+"enunciado": "Leia o texto a seguir.\n\n\"Costuma-se dizer que ninguém gosta de pagar tributos, como se a frase encerrasse a discussão. Ela apenas a começa. O cidadão que reclama da fila do hospital e festeja o desconto sem nota fiscal raramente percebe que os dois gestos pertencem à mesma conta. Não se trata de hipocrisia, mas de distância: entre o valor que sai do bolso e o serviço que chega à rua há tantos intermediários que o vínculo se apaga. Onde esse vínculo é visível, como nas pequenas comunidades que custeiam juntas a própria escola, o pagamento deixa de ser visto como perda. Talvez, portanto, o maior desafio do Estado não seja arrecadar mais, e sim tornar legível aquilo que arrecada.\"\n\nNo último período do texto, a combinação de \"Talvez\" com \"portanto\" produz o seguinte efeito de sentido:",
+"alternativas": {
+"A": "expressa uma condição da qual depende a validade dos argumentos apresentados.",
+"B": "marca uma concessão, já que o autor admite que arrecadar mais também é um desafio.",
+"C": "contradiz o raciocínio anterior, pois a dúvida anula o valor conclusivo do conector.",
+"D": "apresenta uma conclusão do que foi exposto, formulada de modo atenuado.",
+"E": "indica que a conclusão é apenas uma hipótese contrária àquela defendida ao longo do texto."
+},
+"gabarito": "D",
+"comentario": "Correta a D. \"Portanto\" tem valor conclusivo e \"talvez\" modaliza a afirmação, atenuando o grau de certeza. Os dois valores convivem: uma conclusão pode ser apresentada com cautela. Não há relação de concessão, condição ou oposição entre o período e os anteriores.",
+"fonte": "Emprego de conectores e modalização"
+},
+{
+"uid": "9c29b4a4261c443c",
+"materia": "Língua Portuguesa",
+"assunto": "Reescrita e preservação de sentido",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Leia o texto a seguir.\n\n\"Costuma-se dizer que ninguém gosta de pagar tributos, como se a frase encerrasse a discussão. Ela apenas a começa. O cidadão que reclama da fila do hospital e festeja o desconto sem nota fiscal raramente percebe que os dois gestos pertencem à mesma conta. Não se trata de hipocrisia, mas de distância: entre o valor que sai do bolso e o serviço que chega à rua há tantos intermediários que o vínculo se apaga. Onde esse vínculo é visível, como nas pequenas comunidades que custeiam juntas a própria escola, o pagamento deixa de ser visto como perda. Talvez, portanto, o maior desafio do Estado não seja arrecadar mais, e sim tornar legível aquilo que arrecada.\"\n\nAssinale a opção em que a reescrita do segmento \"há tantos intermediários que o vínculo se apaga\" preserva o sentido original e a correção gramatical.",
+"alternativas": {
+"A": "há intermediários para que o vínculo se apague.",
+"B": "existe tantos intermediários que o vínculo se apaga.",
+"C": "há tantos intermediários quanto o vínculo que se apaga.",
+"D": "o vínculo se apaga, tal é o número de intermediários.",
+"E": "apesar de haver muitos intermediários, o vínculo se apaga."
+},
+"gabarito": "D",
+"comentario": "Correta a D. O segmento expressa causa (muitos intermediários) e consequência (o vínculo se apaga). A reescrita com \"tal é a quantidade\" mantém essa relação. Nas demais: \"existe\" deveria concordar no plural; \"tantos... quanto\" cria comparação; \"apesar de\" introduz concessão; \"para que\" transforma a consequência em finalidade.",
+"fonte": "Reescrita de frases – oração consecutiva e concordância"
+},
+{
+"uid": "5ecff7a0c110d3b3",
+"materia": "Língua Portuguesa",
+"assunto": "Pontuação",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "média",
+"enunciado": "Leia o texto a seguir.\n\n\"Costuma-se dizer que ninguém gosta de pagar tributos, como se a frase encerrasse a discussão. Ela apenas a começa. O cidadão que reclama da fila do hospital e festeja o desconto sem nota fiscal raramente percebe que os dois gestos pertencem à mesma conta. Não se trata de hipocrisia, mas de distância: entre o valor que sai do bolso e o serviço que chega à rua há tantos intermediários que o vínculo se apaga. Onde esse vínculo é visível, como nas pequenas comunidades que custeiam juntas a própria escola, o pagamento deixa de ser visto como perda. Talvez, portanto, o maior desafio do Estado não seja arrecadar mais, e sim tornar legível aquilo que arrecada.\"\n\nEm \"Não se trata de hipocrisia, mas de distância: entre o valor que sai do bolso e o serviço que chega à rua há tantos intermediários que o vínculo se apaga\", os dois-pontos introduzem",
+"alternativas": {
+"A": "uma retificação do que se afirmou sobre a distância.",
+"B": "uma explicação do sentido em que o termo \"distância\" foi empregado.",
+"C": "uma citação indireta da fala atribuída ao cidadão comum.",
+"D": "uma consequência da hipocrisia negada no início do período.",
+"E": "uma enumeração dos elementos que compõem a noção de hipocrisia."
+},
+"gabarito": "B",
+"comentario": "Correta a B. Depois dos dois-pontos o autor esclarece de que distância fala: a que existe entre o valor pago e o serviço, preenchida por intermediários. É um uso explicativo. Não há enumeração, citação ou correção, e a hipocrisia foi descartada, de modo que nada se segue dela.",
+"fonte": "Emprego dos sinais de pontuação – dois-pontos"
+},
+{
+"uid": "88accf4a601a4248",
+"materia": "Língua Portuguesa",
+"assunto": "Concordância verbal e nominal",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Assinale a frase que está de acordo com a norma-padrão quanto à concordância.",
+"alternativas": {
+"A": "Devem ser analisados com cautela os indícios de que houve irregularidades na operação.",
+"B": "Faltou, na declaração entregue pela empresa, os comprovantes das despesas médicas.",
+"C": "Fazem mais de cinco anos que os créditos foram constituídos.",
+"D": "Segue anexo as notas fiscais solicitadas no termo de intimação.",
+"E": "Tratam-se de lançamentos que já haviam sido homologados pela autoridade."
+},
+"gabarito": "A",
+"comentario": "Correta a A. \"Os indícios\" é o sujeito posposto de \"devem ser analisados\", e \"haver\" no sentido de existir fica no singular (\"houve irregularidades\"). Correções das demais: \"Trata-se de lançamentos\" (sujeito indeterminado); \"Faltaram os comprovantes\"; \"Faz mais de cinco anos\"; \"Seguem anexas as notas fiscais\".",
+"fonte": "Concordância verbal e nominal – sujeito posposto e verbos impessoais"
+},
+{
+"uid": "fa8ddacd540798b5",
+"materia": "Língua Portuguesa",
+"assunto": "Regência e pronomes relativos",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Assinale a frase em que o emprego do pronome relativo atende à regência exigida pela norma-padrão.",
+"alternativas": {
+"A": "A norma a que o auditor se referiu foi revogada no ano passado.",
+"B": "O documento que o contribuinte necessita está disponível no portal.",
+"C": "A empresa cuja a sede foi transferida deixou de comunicar a alteração.",
+"D": "São esses os princípios que a Administração não pode prescindir.",
+"E": "O prazo que o recurso está sujeito é contado em dias úteis."
+},
+"gabarito": "A",
+"comentario": "Correta a A. \"Referir-se\" rege a preposição \"a\": \"a norma a que se referiu\". Nas demais: \"de que o contribuinte necessita\"; \"de que a Administração não pode prescindir\"; \"a que o recurso está sujeito\"; e \"cuja sede\", porque o relativo \"cujo\" não admite artigo depois dele.",
+"fonte": "Regência verbal e nominal com pronomes relativos"
+},
+{
+"uid": "fa28d0351d76c40f",
+"materia": "Língua Portuguesa",
+"assunto": "Crase",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "média",
+"enunciado": "O sinal indicativo de crase está corretamente empregado em:",
+"alternativas": {
+"A": "O fiscal compareceu à uma das unidades da empresa.",
+"B": "A equipe se dispôs à revisar todos os lançamentos.",
+"C": "O contribuinte se dirigiu à Vossa Senhoria por meio de petição.",
+"D": "O sistema ficará indisponível de segunda à sexta-feira.",
+"E": "A decisão é semelhante à que foi proferida no processo anterior."
+},
+"gabarito": "E",
+"comentario": "Correta a E. \"Semelhante a\" + \"a [decisão] que\" resulta em \"à que\". Não há crase em \"de segunda a sexta-feira\" (sem artigo antes do primeiro termo), diante do artigo indefinido \"uma\", diante de pronome de tratamento como \"Vossa Senhoria\" nem diante de verbo.",
+"fonte": "Emprego do sinal indicativo de crase"
+},
+{
+"uid": "5d9901883c605deb",
+"materia": "Língua Portuguesa",
+"assunto": "Colocação pronominal",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "média",
+"enunciado": "Quanto à colocação dos pronomes átonos, está de acordo com a norma-padrão a frase:",
+"alternativas": {
+"A": "A autoridade que encarregou-se do caso pediu novas diligências.",
+"B": "Tendo encerrado-se a fiscalização, o termo foi lavrado.",
+"C": "Me informaram que o parcelamento foi rescindido.",
+"D": "Jamais se comprovou que os valores lhe tivessem sido restituídos.",
+"E": "Apresentaria-se a defesa se o prazo não tivesse terminado."
+},
+"gabarito": "D",
+"comentario": "Correta a D. \"Jamais\" e a conjunção \"que\" atraem o pronome (próclise). Nas demais: não se inicia frase com pronome átono; o relativo \"que\" exige próclise (\"que se encarregou\"); o futuro do pretérito pede mesóclise ou próclise (\"Apresentar-se-ia\"); não se coloca o pronome depois do particípio (\"Tendo-se encerrado\").",
+"fonte": "Colocação dos pronomes átonos"
+},
+{
+"uid": "bc37c3c16a33b3a5",
+"materia": "Língua Portuguesa",
+"assunto": "Semântica e ambiguidade",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Um manual de atendimento recomenda evitar frases que admitam mais de uma interpretação. Assinale a frase que atende a essa recomendação.",
+"alternativas": {
+"A": "O analista avisou ao contribuinte que o seu processo estava concluído.",
+"B": "O analista recebeu o relatório do contribuinte que estava incompleto.",
+"C": "O analista, ao sair, avisou o contribuinte da conclusão do processo.",
+"D": "O analista encontrou o contribuinte saindo da sala de atendimento.",
+"E": "O chefe informou o analista de que ele seria transferido."
+},
+"gabarito": "C",
+"comentario": "Correta a C. Na frase correta, a expressão \"ao sair\", entre vírgulas e junto de \"analista\", refere-se só a ele. Nas demais há ambiguidade: \"seu\" pode ser do analista ou do contribuinte; \"saindo\" pode referir-se a um ou a outro; \"ele\" pode ser o chefe ou o analista; e \"que estava incompleto\" pode referir-se ao relatório ou, gramaticalmente, ao contribuinte.",
+"fonte": "Semântica – ambiguidade e referência pronominal"
+},
+{
+"uid": "b15b97a69363871d",
+"materia": "Língua Inglesa",
+"assunto": "Reading comprehension – main idea",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "média",
+"enunciado": "Read the text and answer the question.\n\n\"Customs authorities have long relied on the seasoned officer's hunch. That hunch is now being challenged, though hardly replaced, by algorithms that score every declaration before the ship has even docked. Proponents hail fewer random inspections and shorter queues. Sceptics counter that a model trained on yesterday's seizures will keep looking where it has always looked, thereby confirming its own prejudices. The most sensible agencies have settled for a compromise: the machine ranks, the officer decides, and a small share of low-risk cargo is still opened at random, lest the system stop learning.\"\n\nThe main purpose of the text is to",
+"alternativas": {
+"A": "weigh the pros and cons of algorithmic screening.",
+"B": "persuade customs agencies to abandon risk-scoring models altogether.",
+"C": "claim that random inspections are a waste of public resources.",
+"D": "report that human officers have been replaced by automated systems.",
+"E": "explain in technical detail how declarations are scored before arrival."
+},
+"gabarito": "A",
+"comentario": "Correta a A. O texto apresenta a posição dos defensores, a dos céticos e a solução de compromisso adotada pelas agências mais sensatas. Ele afirma que os oficiais dificilmente foram substituídos (\"hardly replaced\"), não detalha tecnicamente o modelo e defende manter parte das inspeções aleatórias.",
+"fonte": "Leitura – ideia principal"
+},
+{
+"uid": "40b2571c1d717a80",
+"materia": "Língua Inglesa",
+"assunto": "Reading comprehension – inference",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Read the text and answer the question.\n\n\"Customs authorities have long relied on the seasoned officer's hunch. That hunch is now being challenged, though hardly replaced, by algorithms that score every declaration before the ship has even docked. Proponents hail fewer random inspections and shorter queues. Sceptics counter that a model trained on yesterday's seizures will keep looking where it has always looked, thereby confirming its own prejudices. The most sensible agencies have settled for a compromise: the machine ranks, the officer decides, and a small share of low-risk cargo is still opened at random, lest the system stop learning.\"\n\nThe sceptics' argument, as presented in the text, is that the model",
+"alternativas": {
+"A": "learns faster when it is fed with older seizures.",
+"B": "should only be used to inspect high-risk cargo.",
+"C": "tends to reproduce the biases of its training data.",
+"D": "makes more mistakes than experienced officers do.",
+"E": "is unable to process declarations before the ship arrives."
+},
+"gabarito": "C",
+"comentario": "Correta a C. \"A model trained on yesterday's seizures will keep looking where it has always looked, thereby confirming its own prejudices\": o modelo repete o viés dos dados de treinamento. O texto não compara a taxa de erro com a dos oficiais nem diz que o modelo não consegue agir antes da chegada do navio; diz o contrário.",
+"fonte": "Leitura – inferência"
+},
+{
+"uid": "faa50208ccd50e93",
+"materia": "Língua Inglesa",
+"assunto": "Linking words",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Read the text and answer the question.\n\n\"Customs authorities have long relied on the seasoned officer's hunch. That hunch is now being challenged, though hardly replaced, by algorithms that score every declaration before the ship has even docked. Proponents hail fewer random inspections and shorter queues. Sceptics counter that a model trained on yesterday's seizures will keep looking where it has always looked, thereby confirming its own prejudices. The most sensible agencies have settled for a compromise: the machine ranks, the officer decides, and a small share of low-risk cargo is still opened at random, lest the system stop learning.\"\n\nIn \"a small share of low-risk cargo is still opened at random, lest the system stop learning\", the word \"lest\" introduces",
+"alternativas": {
+"A": "a reason why random inspections were abandoned.",
+"B": "something undesirable that the action is meant to prevent.",
+"C": "a result that has already been achieved by the agencies.",
+"D": "a condition under which the cargo may be opened.",
+"E": "a contrast between the machine and the officer."
+},
+"gabarito": "B",
+"comentario": "Correta a B. \"Lest\" significa \"para que não\", \"a fim de evitar que\". Abre-se parte da carga ao acaso para evitar que o sistema pare de aprender. O verbo sem flexão (\"stop\") é o subjuntivo típico dessa construção. Não indica condição, resultado obtido nem contraste.",
+"fonte": "Conectores – lest"
+},
+{
+"uid": "c129fbbe6209fd3c",
+"materia": "Língua Inglesa",
+"assunto": "Vocabulary in context",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "média",
+"enunciado": "Read the text and answer the question.\n\n\"Customs authorities have long relied on the seasoned officer's hunch. That hunch is now being challenged, though hardly replaced, by algorithms that score every declaration before the ship has even docked. Proponents hail fewer random inspections and shorter queues. Sceptics counter that a model trained on yesterday's seizures will keep looking where it has always looked, thereby confirming its own prejudices. The most sensible agencies have settled for a compromise: the machine ranks, the officer decides, and a small share of low-risk cargo is still opened at random, lest the system stop learning.\"\n\nThe word \"hunch\" in \"the seasoned officer's hunch\" is closest in meaning to",
+"alternativas": {
+"A": "training.",
+"B": "intuition.",
+"C": "authority.",
+"D": "evidence.",
+"E": "complaint."
+},
+"gabarito": "B",
+"comentario": "Correta a B. \"Hunch\" é palpite, intuição: um julgamento baseado na experiência, sem prova. Por isso se opõe à pontuação calculada pelos algoritmos. \"Seasoned\" quer dizer experiente.",
+"fonte": "Vocabulário em contexto"
+},
+{
+"uid": "e1db0136711c3cc8",
+"materia": "Língua Inglesa",
+"assunto": "Grammar – adverbs",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Read the text and answer the question.\n\n\"Customs authorities have long relied on the seasoned officer's hunch. That hunch is now being challenged, though hardly replaced, by algorithms that score every declaration before the ship has even docked. Proponents hail fewer random inspections and shorter queues. Sceptics counter that a model trained on yesterday's seizures will keep looking where it has always looked, thereby confirming its own prejudices. The most sensible agencies have settled for a compromise: the machine ranks, the officer decides, and a small share of low-risk cargo is still opened at random, lest the system stop learning.\"\n\nThe segment \"though hardly replaced\" conveys the idea that the officer's hunch",
+"alternativas": {
+"A": "was replaced because it had been challenged.",
+"B": "has been strongly defended by the algorithms.",
+"C": "has been replaced with great difficulty.",
+"D": "will be fully replaced in the near future.",
+"E": "has scarcely been substituted so far."
+},
+"gabarito": "E",
+"comentario": "Correta a E. \"Hardly\" é advérbio de sentido negativo (quase não, dificilmente) e não equivale a \"hard\" (com esforço). \"Though\" marca concessão: a intuição é desafiada, mas praticamente não foi substituída. O distrator \"with great difficulty\" explora a confusão entre \"hardly\" e \"hard\".",
+"fonte": "Advérbios – hardly x hard; concessão com though"
+},
+{
+"uid": "e7617758ef88c2c8",
+"materia": "Língua Inglesa",
+"assunto": "Reading comprehension – statements",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Read the text and answer the question.\n\n\"Customs authorities have long relied on the seasoned officer's hunch. That hunch is now being challenged, though hardly replaced, by algorithms that score every declaration before the ship has even docked. Proponents hail fewer random inspections and shorter queues. Sceptics counter that a model trained on yesterday's seizures will keep looking where it has always looked, thereby confirming its own prejudices. The most sensible agencies have settled for a compromise: the machine ranks, the officer decides, and a small share of low-risk cargo is still opened at random, lest the system stop learning.\"\n\nBased on the text, consider the statements below.\n\nI. Declarations are scored before the vessel docks.\nII. In the compromise described, the final decision is left to the machine.\nIII. Some cargo considered low-risk is still physically inspected.\n\nIt is correct only what is stated in",
+"alternativas": {
+"A": "I and II.",
+"B": "I.",
+"C": "II and III.",
+"D": "I and III.",
+"E": "II."
+},
+"gabarito": "D",
+"comentario": "Correta a D. I é correta (\"before the ship has even docked\"). II é incorreta: \"the machine ranks, the officer decides\". III é correta (\"a small share of low-risk cargo is still opened at random\").",
+"fonte": "Leitura – verificação de afirmativas"
+},
+{
+"uid": "7ea9337e7191d059",
+"materia": "Língua Inglesa",
+"assunto": "Reference",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "média",
+"enunciado": "Read the text and answer the question.\n\n\"Customs authorities have long relied on the seasoned officer's hunch. That hunch is now being challenged, though hardly replaced, by algorithms that score every declaration before the ship has even docked. Proponents hail fewer random inspections and shorter queues. Sceptics counter that a model trained on yesterday's seizures will keep looking where it has always looked, thereby confirming its own prejudices. The most sensible agencies have settled for a compromise: the machine ranks, the officer decides, and a small share of low-risk cargo is still opened at random, lest the system stop learning.\"\n\nIn \"confirming its own prejudices\", the word \"its\" refers to",
+"alternativas": {
+"A": "the officer.",
+"B": "the agency.",
+"C": "the model.",
+"D": "the seizure.",
+"E": "the cargo."
+},
+"gabarito": "C",
+"comentario": "Correta a C. O possessivo retoma o sujeito da oração, \"a model trained on yesterday's seizures\". É o modelo que confirma os próprios preconceitos.",
+"fonte": "Referência pronominal"
+},
+{
+"uid": "d5812eb19d6d54fe",
+"materia": "Língua Inglesa",
+"assunto": "Verb forms and meaning",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Read the text and answer the question.\n\n\"Customs authorities have long relied on the seasoned officer's hunch. That hunch is now being challenged, though hardly replaced, by algorithms that score every declaration before the ship has even docked. Proponents hail fewer random inspections and shorter queues. Sceptics counter that a model trained on yesterday's seizures will keep looking where it has always looked, thereby confirming its own prejudices. The most sensible agencies have settled for a compromise: the machine ranks, the officer decides, and a small share of low-risk cargo is still opened at random, lest the system stop learning.\"\n\nIf the sentence \"The most sensible agencies have settled for a compromise\" were rewritten without changing its meaning, the correct option would be:",
+"alternativas": {
+"A": "The most cautious agencies have rejected any kind of agreement.",
+"B": "The most reasonable agencies have resolved to fulfil their obligations.",
+"C": "The most sensitive agencies have committed themselves to a deadline.",
+"D": "The most sensitive agencies have accepted a middle-ground solution.",
+"E": "The most reasonable agencies have accepted a middle-ground solution."
+},
+"gabarito": "E",
+"comentario": "Correta a E. Há dois falsos cognatos: \"sensible\" é sensato (e não sensível, \"sensitive\") e \"compromise\" é meio-termo, concessão mútua (e não compromisso, \"commitment\"). \"Settle for\" é contentar-se com, aceitar.",
+"fonte": "Falsos cognatos – sensible e compromise"
+},
+{
+"uid": "8bbc665ece5ffee0",
+"materia": "Raciocínio Lógico-Matemático e Estatística",
+"assunto": "Probabilidade condicional – Bayes",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Em um porto, 5% das declarações de importação contêm irregularidade. Um sistema de seleção aponta como suspeitas 90% das declarações irregulares e, por engano, 8% das regulares. Uma declaração escolhida ao acaso foi apontada como suspeita. A probabilidade de que ela seja realmente irregular é de, aproximadamente,",
+"alternativas": {
+"A": "4,5%",
+"B": "37,2%",
+"C": "62,8%",
+"D": "90,0%",
+"E": "45,0%"
+},
+"gabarito": "B",
+"comentario": "Correta a B. P(suspeita) = 0,05 × 0,90 + 0,95 × 0,08 = 0,045 + 0,076 = 0,121. Pelo teorema de Bayes, P(irregular | suspeita) = 0,045 ÷ 0,121 ≈ 37,2%. O distrator 90% confunde P(suspeita | irregular) com P(irregular | suspeita).",
+"fonte": "Teorema de Bayes"
+},
+{
+"uid": "5d7164a089b39585",
+"materia": "Raciocínio Lógico-Matemático e Estatística",
+"assunto": "Lógica – negação de condicional",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Considere a afirmação: \"Se a carga é de alto risco, então ela é conferida e o importador é notificado\". A negação lógica dessa afirmação é:",
+"alternativas": {
+"A": "A carga é de alto risco, não é conferida e o importador não é notificado, isto é, nenhuma das duas providências ocorre.",
+"B": "Se a carga não é conferida ou o importador não é notificado, então ela não é de alto risco.",
+"C": "A carga não é de alto risco ou ela é conferida e o importador é notificado.",
+"D": "Se a carga não é de alto risco, então ela não é conferida e o importador não é notificado.",
+"E": "A carga é de alto risco e pelo menos uma das duas providências (conferência ou notificação) não ocorre."
+},
+"gabarito": "E",
+"comentario": "Correta a E. ¬(P → (Q ∧ R)) equivale a P ∧ (¬Q ∨ ¬R): mantém-se o antecedente e nega-se o consequente, trocando \"e\" por \"ou\" (De Morgan). Negar as duas providências ao mesmo tempo é forte demais. A forma \"se não Q ou não R, então não P\" é a contrapositiva e a forma \"não P ou (Q e R)\" é equivalente à afirmação, portanto não são negações.",
+"fonte": "Equivalências lógicas – negação da condicional e leis de De Morgan"
+},
+{
+"uid": "3cf31d1b0100387e",
+"materia": "Raciocínio Lógico-Matemático e Estatística",
+"assunto": "Análise combinatória",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "média",
+"enunciado": "Uma equipe de 4 servidores será formada a partir de 5 auditores e 6 analistas. A equipe deve ter pelo menos 2 analistas e pelo menos 1 auditor. O número de equipes diferentes que podem ser formadas é",
+"alternativas": {
+"A": "330",
+"B": "600",
+"C": "150",
+"D": "265",
+"E": "250"
+},
+"gabarito": "E",
+"comentario": "Correta a E. Casos possíveis: 2 analistas e 2 auditores, C(6,2) × C(5,2) = 15 × 10 = 150; ou 3 analistas e 1 auditor, C(6,3) × C(5,1) = 20 × 5 = 100. Total: 250. Incluir 4 analistas (15 casos) viola a exigência de pelo menos 1 auditor.",
+"fonte": "Combinações com restrição"
+},
+{
+"uid": "460aecc5069506f1",
+"materia": "Raciocínio Lógico-Matemático e Estatística",
+"assunto": "Inferência – tamanho da amostra",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Para estimar o tempo médio de despacho, em horas, admite-se distribuição normal com desvio padrão populacional de 40 horas. Deseja-se um intervalo de 95% de confiança cuja amplitude total não ultrapasse 10 horas. Use P(-1,96 < Z < 1,96) = 0,95. O menor tamanho de amostra que atende à exigência é",
+"alternativas": {
+"A": "123",
+"B": "62",
+"C": "16",
+"D": "246",
+"E": "174"
+},
+"gabarito": "D",
+"comentario": "Correta a D. Se a amplitude total é 10, a margem de erro é 5. Então 1,96 × 40 ÷ √n ≤ 5, √n ≥ 15,68 e n ≥ 245,86, ou seja, 246. Usar 10 como margem de erro (em vez de amplitude) leva a 62.",
+"fonte": "Intervalo de confiança para a média com variância conhecida"
+},
+{
+"uid": "859965a768c032bc",
+"materia": "Raciocínio Lógico-Matemático e Estatística",
+"assunto": "Distribuição binomial",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "média",
+"enunciado": "Em certo setor, 20% das declarações retificadoras são entregues fora do prazo. Selecionam-se 5 declarações retificadoras, de forma independente. A probabilidade de que pelo menos 2 tenham sido entregues fora do prazo é de, aproximadamente,",
+"alternativas": {
+"A": "67,2%",
+"B": "26,3%",
+"C": "73,7%",
+"D": "20,5%",
+"E": "41,0%"
+},
+"gabarito": "B",
+"comentario": "Correta a B. P(X ≥ 2) = 1 − P(0) − P(1) = 1 − 0,8⁵ − 5 × 0,2 × 0,8⁴ = 1 − 0,32768 − 0,40960 = 0,26272 ≈ 26,3%. O valor 67,2% corresponde a pelo menos 1, e 20,5% corresponde a exatamente 2.",
+"fonte": "Distribuição binomial"
+},
+{
+"uid": "40e00d724f970209",
+"materia": "Raciocínio Lógico-Matemático e Estatística",
+"assunto": "Correlação e regressão linear",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Um analista ajustou, por mínimos quadrados, a reta Y = 12 − 3X, em que X é o número de anos de experiência do despachante e Y é o número de erros por cem declarações. O coeficiente de determinação foi R² = 0,64. Considere as afirmativas:\n\nI. O coeficiente de correlação linear entre X e Y é −0,8.\nII. Cada ano adicional de experiência está associado, em média, a 3 erros a menos por cem declarações.\nIII. O modelo prova que a experiência é a causa da redução dos erros.\n\nEstá correto o que se afirma em",
+"alternativas": {
+"A": "II, apenas.",
+"B": "I e III, apenas.",
+"C": "I e II, apenas.",
+"D": "I, II e III.",
+"E": "I, apenas."
+},
+"gabarito": "C",
+"comentario": "Correta a C. I é correta: |r| = √0,64 = 0,8, e o sinal acompanha o da inclinação, que é negativa. II é correta: é a interpretação do coeficiente angular. III é incorreta: regressão mede associação e, sozinha, não prova causalidade.",
+"fonte": "Regressão linear simples – r, R² e interpretação dos coeficientes"
+},
+{
+"uid": "05cc718e1c1290bb",
+"materia": "Raciocínio Lógico-Matemático e Estatística",
+"assunto": "Conjuntos e diagramas",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "média",
+"enunciado": "De 200 empresas fiscalizadas, 110 tinham irregularidade no IRPJ, 90 na CSLL e 70 no IPI. Sabe-se que 45 tinham irregularidade no IRPJ e na CSLL, 35 no IRPJ e no IPI, 30 na CSLL e no IPI, e 15 nos três tributos. O número de empresas com irregularidade em exatamente um tributo é",
+"alternativas": {
+"A": "95",
+"B": "65",
+"C": "120",
+"D": "160",
+"E": "105"
+},
+"gabarito": "A",
+"comentario": "Correta a A. Só IRPJ: 110 − 45 − 35 + 15 = 45. Só CSLL: 90 − 45 − 30 + 15 = 30. Só IPI: 70 − 35 − 30 + 15 = 20. Total: 95. É preciso devolver a interseção tripla, que foi descontada duas vezes.",
+"fonte": "Princípio da inclusão-exclusão"
+},
+{
+"uid": "51c4d9d166a217b3",
+"materia": "Raciocínio Lógico-Matemático e Estatística",
+"assunto": "Testes de hipóteses – valor-p",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Em um teste de hipóteses com nível de significância de 5%, o valor-p obtido foi 0,03. É correto afirmar que",
+"alternativas": {
+"A": "há 3% de probabilidade de um resultado ao menos tão extremo, se a hipótese nula for verdadeira.",
+"B": "o poder do teste é de 97%, já que corresponde ao complemento do valor-p.",
+"C": "há 3% de probabilidade de a hipótese nula ser verdadeira, dado o resultado observado na amostra.",
+"D": "a hipótese nula deve ser rejeitada também ao nível de significância de 1%.",
+"E": "a hipótese nula não deve ser rejeitada, porque o valor-p é inferior ao nível de significância."
+},
+"gabarito": "A",
+"comentario": "Correta a A. O valor-p é calculado supondo H0 verdadeira: é a probabilidade de um resultado tão ou mais extremo que o observado. Não é a probabilidade de H0 ser verdadeira. Como 0,03 < 0,05, rejeita-se H0 a 5%, mas não a 1%. O poder do teste é 1 − β e não se obtém do valor-p.",
+"fonte": "Testes de hipóteses – valor-p, significância e poder"
+},
+{
+"uid": "d922c4b16b90c659",
+"materia": "Direito Constitucional",
+"assunto": "Medidas provisórias e matéria tributária",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Em outubro de 2025, o Presidente da República editou medida provisória que majorou a alíquota do imposto sobre a renda das pessoas jurídicas. A medida foi prorrogada e convertida em lei em março de 2026, sem alteração de texto. À luz da Constituição, a majoração",
+"alternativas": {
+"A": "produz efeitos a partir da publicação da lei de conversão, porque o imposto sobre a renda não se sujeita à anterioridade nonagesimal.",
+"B": "não poderá alcançar o exercício de 2026, porque a conversão em lei não ocorreu até o último dia do exercício em que a medida foi editada.",
+"C": "produz efeitos desde 1º de janeiro de 2026, porque a medida provisória foi editada no exercício anterior.",
+"D": "é inconstitucional, porque a Constituição veda o uso de medida provisória para majorar impostos.",
+"E": "produz efeitos noventa dias depois da edição da medida provisória, por força da anterioridade nonagesimal."
+},
+"gabarito": "B",
+"comentario": "Correta a B. O art. 62, § 2º, da CF permite medida provisória que institua ou majore imposto, mas ela só produz efeitos no exercício seguinte se for convertida em lei até o último dia daquele em que foi editada, salvo II, IE, IPI, IOF e imposto extraordinário. Convertida só em 2026, a majoração do IR não alcança 2026. O IR é exceção à noventena (art. 150, § 1º), não à anterioridade anual.",
+"fonte": "CF, art. 62, § 2º, e art. 150, III, b e c, e § 1º"
+},
+{
+"uid": "591c89107930fe92",
+"materia": "Direito Constitucional",
+"assunto": "Controle concentrado – efeitos da decisão",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "média",
+"enunciado": "O Supremo Tribunal Federal julgou procedente ação direta de inconstitucionalidade contra lei federal que instituía taxa. Por razões de segurança jurídica, o relator propôs que a decisão só tivesse eficácia a partir do trânsito em julgado. Nesse caso, a restrição dos efeitos",
+"alternativas": {
+"A": "é desnecessária, porque a decisão em ação direta tem, como regra, eficácia a partir do trânsito em julgado.",
+"B": "depende do voto da maioria absoluta dos membros do Tribunal, o mesmo quórum exigido para declarar a inconstitucionalidade.",
+"C": "depende do voto de dois terços dos membros do Tribunal e, se não for aprovada, prevalece a regra da eficácia retroativa.",
+"D": "pode ser decidida pelo relator, sujeita a referendo do Plenário na sessão seguinte.",
+"E": "é vedada em matéria tributária, porque o contribuinte tem direito à restituição do que pagou."
+},
+"gabarito": "C",
+"comentario": "Correta a C. O art. 27 da Lei nº 9.868/1999 exige maioria de dois terços dos membros, além de razões de segurança jurídica ou excepcional interesse social. A regra é a eficácia ex tunc. A maioria absoluta (art. 97 da CF) é o quórum para declarar a inconstitucionalidade. Não há vedação de modulação em matéria tributária.",
+"fonte": "Lei nº 9.868/1999, art. 27; CF, art. 97"
+},
+{
+"uid": "f3f92561977f9a60",
+"materia": "Direito Constitucional",
+"assunto": "Repartição das receitas tributárias",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "O Estado Alfa contratou empresa para prestar serviços de limpeza e, ao pagar a fatura, reteve na fonte o imposto sobre a renda incidente. Conforme a Constituição e a jurisprudência do Supremo Tribunal Federal, o valor retido",
+"alternativas": {
+"A": "pertence à União, que deve entregar ao Estado metade do produto da arrecadação.",
+"B": "integra o Fundo de Participação dos Estados, para rateio entre todas as unidades da Federação.",
+"C": "pertence ao Município em que o serviço foi prestado, por se tratar de retenção sobre serviços.",
+"D": "pertence ao Estado Alfa, inclusive quando a retenção recai sobre pagamento a fornecedor.",
+"E": "pertence à União, porque a titularidade estadual se limita ao imposto retido sobre a remuneração de servidores."
+},
+"gabarito": "D",
+"comentario": "Correta a D. O art. 157, I, da CF atribui aos Estados e ao DF o produto do IR retido na fonte sobre rendimentos pagos, a qualquer título, por eles, suas autarquias e fundações. No Tema 1130 da repercussão geral, o STF firmou que isso inclui os pagamentos a pessoas físicas ou jurídicas contratadas para fornecer bens ou serviços. O distrator da remuneração de servidores reproduz a tese vencida.",
+"fonte": "CF, art. 157, I; STF, Tema 1130 (RE 1.293.453)"
+},
+{
+"uid": "1b1315af460b521f",
+"materia": "Direito Constitucional",
+"assunto": "Direitos fundamentais – sigilo bancário",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Autoridade fiscal, no curso de procedimento administrativo regularmente instaurado e por considerar indispensável o exame, requisitou diretamente a instituição financeira informações sobre a movimentação de um contribuinte. Segundo o Supremo Tribunal Federal, essa requisição, prevista na Lei Complementar nº 105/2001, é",
+"alternativas": {
+"A": "constitucional, desde que o contribuinte seja previamente notificado e concorde com o fornecimento dos dados.",
+"B": "constitucional apenas quando houver inquérito policial ou ação penal em curso contra o contribuinte.",
+"C": "inconstitucional, porque o acesso a dados bancários está sob reserva de jurisdição.",
+"D": "inconstitucional, porque matéria relativa a sigilo só pode ser tratada por emenda à Constituição.",
+"E": "constitucional, porque há transferência do dever de sigilo da esfera bancária para a fiscal, e não quebra de sigilo."
+},
+"gabarito": "E",
+"comentario": "Correta a E. No RE 601.314 (Tema 225) e nas ADIs 2.390, 2.386, 2.397 e 2.859, o STF validou o art. 6º da LC nº 105/2001: há translado do dever de sigilo para o Fisco, sem ofensa à intimidade. A lei exige processo administrativo ou procedimento fiscal em curso e que o exame seja indispensável, não ordem judicial, anuência ou inquérito.",
+"fonte": "LC nº 105/2001, art. 6º; STF, Tema 225"
+},
+{
+"uid": "63f2ad2b5f2f4a29",
+"materia": "Direito Constitucional",
+"assunto": "Administração tributária",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "média",
+"enunciado": "De acordo com a Constituição da República, as administrações tributárias da União, dos Estados, do Distrito Federal e dos Municípios",
+"alternativas": {
+"A": "não podem receber recursos vinculados, em razão da proibição de vincular receita de impostos a órgão, fundo ou despesa.",
+"B": "podem ser objeto de delegação a particulares, desde que mediante licitação e sob fiscalização do Tribunal de Contas.",
+"C": "são atividades essenciais ao funcionamento do Estado, com recursos prioritários e atuação integrada.",
+"D": "subordinam-se tecnicamente à administração tributária da União, que fixa as normas de fiscalização dos demais entes.",
+"E": "atuam de forma isolada, vedado o compartilhamento de cadastros e de informações fiscais entre os entes."
+},
+"gabarito": "C",
+"comentario": "Correta a C. É o que dispõe o art. 37, XXII, da CF, que ainda prevê o compartilhamento de cadastros e informações, na forma da lei ou convênio. O art. 167, IV, ressalva expressamente da não vinculação a destinação de recursos para atividades da administração tributária. Não existe subordinação entre os entes.",
+"fonte": "CF, art. 37, XXII, e art. 167, IV"
+},
+{
+"uid": "f3ba56ad3060d9f8",
+"materia": "Direito Constitucional",
+"assunto": "Competência legislativa concorrente",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Na ausência de lei federal de normas gerais sobre determinado tema de direito financeiro, o Estado Beta editou lei disciplinando integralmente a matéria. Dois anos depois, a União editou lei de normas gerais em sentido parcialmente contrário. Nessa situação, a lei estadual",
+"alternativas": {
+"A": "é revogada integralmente, porque a União passou a exercer a sua competência.",
+"B": "é nula desde a origem, porque o Estado não poderia legislar sem lei federal de normas gerais.",
+"C": "tem a eficácia suspensa no que contrariar a lei federal e pode recuperá-la se esta for revogada.",
+"D": "é revogada apenas no que for contrário à lei federal, sem possibilidade de voltar a produzir efeitos.",
+"E": "prevalece sobre a lei federal, por ser anterior e por atender a peculiaridades regionais."
+},
+"gabarito": "C",
+"comentario": "Correta a C. Na competência concorrente (art. 24), se não houver lei federal de normas gerais, o Estado exerce competência legislativa plena (§ 3º). A superveniência da lei federal suspende a eficácia da estadual no que lhe for contrário (§ 4º). É suspensão, não revogação: por isso, se a lei federal for revogada, a estadual recupera a eficácia.",
+"fonte": "CF, art. 24, I e §§ 1º a 4º"
+},
+{
+"uid": "6d97b33d247c484d",
+"materia": "Direito Constitucional",
+"assunto": "Controle externo – Tribunal de Contas da União",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "O Tribunal de Contas da União constatou ilegalidade em contrato administrativo em execução e fixou prazo para que o órgão adotasse as providências necessárias, sem que fosse atendido. Quanto à sustação do contrato, a Constituição estabelece que o ato",
+"alternativas": {
+"A": "será adotado diretamente pelo Tribunal, que comunicará a decisão à Câmara dos Deputados e ao Senado Federal.",
+"B": "será adotado diretamente pelo Congresso Nacional, vedada qualquer atuação posterior do Tribunal.",
+"C": "é privativo do Poder Judiciário, mediante ação proposta pelo Ministério Público junto ao Tribunal.",
+"D": "será adotado pelo Senado Federal, que tem competência privativa para sustar contratos da União.",
+"E": "caberá ao Congresso Nacional e, se nada for feito em noventa dias, o Tribunal decidirá a respeito."
+},
+"gabarito": "E",
+"comentario": "Correta a E. O art. 71 distingue: na sustação de ato, o próprio TCU age e comunica às Casas (inciso X); na de contrato, a sustação cabe diretamente ao Congresso Nacional, que solicita de imediato ao Executivo as medidas cabíveis (§ 1º). Se em noventa dias nada for feito, o Tribunal decide a respeito (§ 2º). O principal distrator troca a regra do contrato pela do ato.",
+"fonte": "CF, art. 71, X e §§ 1º e 2º"
+},
+{
+"uid": "7f74d38a322e81ef",
+"materia": "Direito Constitucional",
+"assunto": "Poder constituinte e limites ao poder de reforma",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "média",
+"enunciado": "Proposta de emenda à Constituição com o objetivo de extinguir a imunidade recíproca de impostos entre os entes federativos foi rejeitada em primeiro turno na Câmara dos Deputados. Considerando a Constituição e a jurisprudência do Supremo Tribunal Federal, a matéria",
+"alternativas": {
+"A": "não pode ser reapresentada na mesma sessão legislativa e, no mérito, esbarra na cláusula pétrea da forma federativa de Estado.",
+"B": "pode ser reapresentada na mesma sessão legislativa, desde que por iniciativa da maioria absoluta dos membros de qualquer das Casas.",
+"C": "não pode ser reapresentada na mesma sessão legislativa, mas não encontra limite material na Constituição.",
+"D": "não pode ser reapresentada na mesma legislatura, embora não encontre limite material na Constituição.",
+"E": "pode ser reapresentada a qualquer tempo e não encontra limite material, porque imunidade tributária não é direito fundamental."
+},
+"gabarito": "A",
+"comentario": "Correta a A. Pelo art. 60, § 5º, matéria de PEC rejeitada ou prejudicada não pode ser objeto de nova proposta na mesma sessão legislativa. A exceção por maioria absoluta vale para projeto de lei (art. 67). Na ADI 939, o STF reconheceu que a imunidade recíproca é garantia da Federação, protegida pelo art. 60, § 4º, I.",
+"fonte": "CF, art. 60, §§ 4º, I, e 5º, e art. 67; STF, ADI 939"
+},
+{
+"uid": "e9e9978efceeba16",
+"materia": "Direito Administrativo",
+"assunto": "Processo administrativo – delegação de competência",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "média",
+"enunciado": "O superintendente de um órgão federal delegou a um chefe de divisão, sem relação de subordinação com ele, competência para autorizar viagens a serviço. À luz da Lei nº 9.784/1999, a delegação é",
+"alternativas": {
+"A": "possível, ainda que não haja subordinação hierárquica, e as decisões tomadas consideram-se editadas pelo delegado.",
+"B": "possível, mas irrevogável até o término do prazo fixado no ato de delegação.",
+"C": "possível também para a decisão de recursos administrativos, desde que publicada em meio oficial.",
+"D": "possível, ainda que não haja subordinação hierárquica, e as decisões tomadas consideram-se editadas pelo delegante.",
+"E": "nula, porque a delegação pressupõe subordinação hierárquica entre delegante e delegado."
+},
+"gabarito": "A",
+"comentario": "Correta a A. O art. 12 admite delegação a órgão ou titular não subordinado, quando conveniente. Pelo art. 14, § 3º, as decisões por delegação mencionam essa qualidade e consideram-se editadas pelo delegado. O ato é revogável a qualquer tempo (art. 14, § 2º), e não se delegam atos normativos, decisão de recursos e matérias de competência exclusiva (art. 13).",
+"fonte": "Lei nº 9.784/1999, arts. 12 a 14"
+},
+{
+"uid": "a325279965a5c35c",
+"materia": "Direito Administrativo",
+"assunto": "Improbidade administrativa",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Um servidor, por negligência na conferência de documentos, permitiu o pagamento em duplicidade a um fornecedor, o que causou prejuízo ao erário. Não se provou intenção de beneficiar o fornecedor. Conforme a Lei nº 8.429/1992, com a redação atual, a conduta",
+"alternativas": {
+"A": "não configura improbidade administrativa, o que afasta também o dever de ressarcir o dano.",
+"B": "configura improbidade por lesão ao erário, modalidade que admite a forma culposa.",
+"C": "configura improbidade por lesão ao erário, se a negligência for qualificada como culpa grave.",
+"D": "não configura improbidade, que exige dolo, mas pode gerar ressarcimento e punição disciplinar.",
+"E": "configura improbidade por violação de princípios, porque a eficiência foi descumprida."
+},
+"gabarito": "D",
+"comentario": "Correta a D. A Lei nº 14.230/2021 passou a exigir dolo em todas as modalidades (art. 1º, §§ 1º a 3º), definido como vontade livre e consciente de alcançar o resultado ilícito. A forma culposa, inclusive a culpa grave, deixou de existir para esse fim. A conduta ainda pode gerar ressarcimento e punição disciplinar, por serem instâncias independentes.",
+"fonte": "Lei nº 8.429/1992, art. 1º, §§ 1º a 3º, e art. 10 (redação da Lei nº 14.230/2021)"
+},
+{
+"uid": "e45c9c549f693a78",
+"materia": "Direito Administrativo",
+"assunto": "Anulação e decadência administrativa",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Em 2019, a Administração Federal concedeu gratificação a uma servidora, que a recebeu de boa-fé, em parcelas mensais. O primeiro pagamento ocorreu em março de 2019. Em outubro de 2025, sem ter havido antes qualquer medida de impugnação, a Administração concluiu que a concessão fora ilegal. Conforme a Lei nº 9.784/1999, o direito de anular o ato",
+"alternativas": {
+"A": "decaiu, pois transcorreram mais de cinco anos da ciência da ilegalidade pela Administração.",
+"B": "não decaiu, pois, em atos de efeitos patrimoniais contínuos, o prazo se renova a cada pagamento.",
+"C": "não decaiu, pois o prazo de cinco anos só se aplica à revogação de atos, e não à anulação.",
+"D": "decaiu, pois transcorreram mais de cinco anos do primeiro pagamento, recebido de boa-fé.",
+"E": "não decaiu, pois atos ilegais podem ser anulados a qualquer tempo, em razão do poder de autotutela."
+},
+"gabarito": "D",
+"comentario": "Correta a D. O art. 54 fixa em cinco anos o prazo para anular atos com efeitos favoráveis ao destinatário, salvo comprovada má-fé. Se os efeitos patrimoniais são contínuos, conta-se da percepção do primeiro pagamento (§ 1º): março de 2019 a março de 2024. A decadência limita a autotutela e não depende da ciência da ilegalidade.",
+"fonte": "Lei nº 9.784/1999, art. 54, caput e §§ 1º e 2º"
+},
+{
+"uid": "35e702bae194ee7e",
+"materia": "Direito Administrativo",
+"assunto": "Contratos administrativos – alteração unilateral",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Contrato para reforma de edifício público, regido pela Lei nº 14.133/2021, tem valor inicial atualizado de R$ 10 milhões. Por fato superveniente, a Administração pretende alterá-lo unilateralmente. Quanto aos limites, o contratado é obrigado a aceitar, nas mesmas condições,",
+"alternativas": {
+"A": "acréscimos de até R$ 5 milhões e supressões de até R$ 5 milhões.",
+"B": "acréscimos de até R$ 5 milhões e supressões de até R$ 2,5 milhões.",
+"C": "quaisquer acréscimos ou supressões, desde que mantido o equilíbrio econômico-financeiro.",
+"D": "acréscimos de até R$ 2,5 milhões e supressões de até R$ 2,5 milhões.",
+"E": "acréscimos de até R$ 2,5 milhões e supressões de até R$ 5 milhões."
+},
+"gabarito": "B",
+"comentario": "Correta a B. O art. 125 obriga o contratado a aceitar acréscimos ou supressões de até 25% do valor inicial atualizado. Na reforma de edifício ou de equipamento, o limite sobe para 50%, mas só para os acréscimos. As supressões continuam em 25%.",
+"fonte": "Lei nº 14.133/2021, art. 125"
+},
+{
+"uid": "46182e552041bbe9",
+"materia": "Direito Administrativo",
+"assunto": "Processo administrativo disciplinar – prescrição",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Segundo a Lei nº 8.112/1990 e a jurisprudência do Superior Tribunal de Justiça, a prescrição da ação disciplinar quanto à infração punível com demissão que não constitua crime",
+"alternativas": {
+"A": "tem prazo de cinco anos, contado da data em que o fato se tornou conhecido, e a interrupção perdura, sem limite, até a decisão final.",
+"B": "tem prazo de cinco anos, contado do conhecimento do fato, e volta a correr por inteiro 140 dias após a interrupção.",
+"C": "tem prazo de 180 dias, contado da data em que o fato se tornou conhecido, e se interrompe uma única vez.",
+"D": "tem prazo de cinco anos, contado da data em que o fato foi praticado, e fica suspensa até a decisão final do processo.",
+"E": "tem prazo de dois anos, contado da data em que o fato se tornou conhecido, e não se interrompe."
+},
+"gabarito": "B",
+"comentario": "Correta a B. O art. 142 fixa cinco anos para infrações puníveis com demissão, dois anos para suspensão e 180 dias para advertência, contados do conhecimento do fato. A abertura de sindicância ou PAD interrompe o prazo. Pela Súmula 635 do STJ, ele volta a fluir por inteiro após 140 dias da interrupção.",
+"fonte": "Lei nº 8.112/1990, art. 142; STJ, Súmula 635"
+},
+{
+"uid": "82533013ee6e1918",
+"materia": "Direito Administrativo",
+"assunto": "Responsabilidade civil do Estado",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "média",
+"enunciado": "Servidor público, no exercício da função, causou dano a particular ao conduzir viatura oficial. O particular pretende obter reparação. Conforme a tese fixada pelo Supremo Tribunal Federal, a ação de indenização deve ser proposta",
+"alternativas": {
+"A": "contra o ente público, que responde somente se provada a culpa do servidor.",
+"B": "contra o servidor, com responsabilidade subsidiária do ente público.",
+"C": "contra o servidor e o ente público, em litisconsórcio necessário.",
+"D": "contra o servidor ou contra o ente público, à escolha do particular.",
+"E": "contra o ente público, que terá regresso se houver dolo ou culpa."
+},
+"gabarito": "E",
+"comentario": "Correta a E. No Tema 940 (RE 1.027.633), o STF firmou que a ação deve ser proposta contra o Estado ou a pessoa jurídica prestadora de serviço público, sendo parte ilegítima o autor do ato, assegurado o regresso por dolo ou culpa (dupla garantia). A responsabilidade do ente é objetiva (CF, art. 37, § 6º).",
+"fonte": "CF, art. 37, § 6º; STF, Tema 940"
+},
+{
+"uid": "cf7d7df43d5cb56f",
+"materia": "Direito Administrativo",
+"assunto": "Proteção de dados pessoais – LGPD",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Órgão público federal pretende tratar, de forma compartilhada com outro órgão federal, dados pessoais sensíveis de cidadãos necessários à execução de política pública prevista em lei. De acordo com a Lei nº 13.709/2018, o tratamento",
+"alternativas": {
+"A": "pode ocorrer sem o consentimento do titular, com fundamento no legítimo interesse do controlador.",
+"B": "não se sujeita à lei, que não se aplica ao tratamento realizado por pessoas jurídicas de direito público.",
+"C": "depende de autorização prévia da Autoridade Nacional de Proteção de Dados para cada operação.",
+"D": "pode ocorrer sem o consentimento do titular, se for indispensável à política pública prevista em lei.",
+"E": "depende sempre do consentimento específico e destacado do titular, por se tratar de dado sensível."
+},
+"gabarito": "D",
+"comentario": "Correta a D. O art. 11, II, b, dispensa o consentimento no tratamento compartilhado de dados necessários à execução, pela Administração, de políticas públicas previstas em leis ou regulamentos; nesse caso, dá-se publicidade à dispensa (§ 2º). O legítimo interesse (art. 7º, IX) não consta entre as bases para dados sensíveis. A lei se aplica ao Poder Público (arts. 23 e seguintes).",
+"fonte": "Lei nº 13.709/2018, arts. 11, II, b e § 2º, e 23"
+},
+{
+"uid": "6662d052f5be3862",
+"materia": "Direito Administrativo",
+"assunto": "Atos administrativos – convalidação",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "média",
+"enunciado": "Constatou-se que um ato administrativo vinculado foi praticado por agente incompetente, em matéria que não é de competência exclusiva. Não houve lesão ao interesse público nem prejuízo a terceiros. O ato",
+"alternativas": {
+"A": "é inexistente e dispensa declaração de nulidade.",
+"B": "é insanável, porque o vício de competência não admite convalidação em nenhuma hipótese.",
+"C": "pode ser convalidado pela autoridade competente, com efeitos retroativos.",
+"D": "pode ser convalidado, com efeitos apenas a partir da data da ratificação.",
+"E": "deve ser revogado, porque o vício de competência torna o ato inoportuno."
+},
+"gabarito": "C",
+"comentario": "Correta a C. São sanáveis os vícios de competência, quando ela não é exclusiva, e de forma, quando não é essencial. O art. 55 da Lei nº 9.784/1999 autoriza convalidar atos com defeitos sanáveis se não houver lesão ao interesse público nem prejuízo a terceiros. Os efeitos retroagem (ex tunc). Revogação trata de conveniência e oportunidade, não de ilegalidade.",
+"fonte": "Lei nº 9.784/1999, art. 55"
+},
+{
+"uid": "e2d535a6b3b0b99a",
+"materia": "Administração Geral e Pública e Finanças Públicas",
+"assunto": "Gestão de riscos",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "média",
+"enunciado": "Ao mapear os riscos de um terminal de cargas, a equipe decidiu manter a operação e contratar seguro que cobre os prejuízos com avarias. Essa resposta ao risco é classificada como",
+"alternativas": {
+"A": "mitigar, porque o seguro reduz a probabilidade de ocorrência das avarias.",
+"B": "aceitar, porque a operação continua sem alteração.",
+"C": "evitar, porque a causa do risco deixa de existir.",
+"D": "compartilhar, porque um terceiro passa a suportar parte do impacto.",
+"E": "explorar, porque a organização tira proveito da incerteza."
+},
+"gabarito": "D",
+"comentario": "Correta a D. No seguro, o impacto financeiro é transferido, no todo ou em parte, à seguradora. A probabilidade de avaria não muda, e por isso não é mitigação da causa. Evitar seria descontinuar a atividade. Aceitar seria não adotar providência. Explorar é resposta a oportunidades.",
+"fonte": "Gestão de riscos – respostas ao risco"
+},
+{
+"uid": "dccfb52c5ec1291c",
+"materia": "Administração Geral e Pública e Finanças Públicas",
+"assunto": "Governança pública",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Em um órgão federal, o comitê de governança definiu prioridades estratégicas e passou a acompanhar indicadores para verificar se os resultados atendiam às partes interessadas. A execução dos planos ficou a cargo das áreas técnicas. Considerando a distinção entre governança e gestão, as atividades do comitê correspondem às funções de",
+"alternativas": {
+"A": "planejar, executar e controlar, próprias da gestão.",
+"B": "avaliar, direcionar e monitorar, próprias da governança.",
+"C": "avaliar, direcionar e monitorar, próprias da gestão.",
+"D": "planejar, organizar, dirigir e controlar, próprias da governança.",
+"E": "executar, controlar e agir, próprias da governança."
+},
+"gabarito": "B",
+"comentario": "Correta a B. Governança avalia, direciona e monitora a gestão. Gestão planeja, executa, controla e age para cumprir o direcionamento. No caso, o comitê define prioridades e monitora resultados, e a execução cabe às áreas técnicas. Os distratores trocam os conjuntos de funções ou a quem pertencem.",
+"fonte": "Governança pública – Decreto nº 9.203/2017 e referencial do TCU"
+},
+{
+"uid": "86ec859b797320da",
+"materia": "Administração Geral e Pública e Finanças Públicas",
+"assunto": "Gestão de processos – BPM",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "média",
+"enunciado": "Uma equipe concluiu o mapeamento da situação atual (as is) do processo de restituição e identificou retrabalho e gargalos. Seguindo o ciclo de gerenciamento de processos de negócio, a etapa seguinte é",
+"alternativas": {
+"A": "analisar as causas das falhas e desenhar o processo futuro (to be).",
+"B": "automatizar imediatamente o processo atual, para eliminar os gargalos com tecnologia.",
+"C": "medir o desempenho do processo futuro, para depois decidir como desenhá-lo.",
+"D": "redesenhar a estrutura hierárquica, porque o BPM se organiza por departamentos.",
+"E": "encerrar o ciclo, já que o objetivo do BPM é documentar os processos existentes."
+},
+"gabarito": "A",
+"comentario": "Correta a A. Depois do as is vêm a análise e o desenho do to be, e só então a implementação, o monitoramento e o refinamento. Automatizar o processo atual consolida as falhas. O BPM é contínuo, não se limita a documentar, e olha o processo de ponta a ponta, atravessando os departamentos.",
+"fonte": "BPM – ciclo de vida dos processos de negócio"
+},
+{
+"uid": "6a4f4e6fae77faec",
+"materia": "Administração Geral e Pública e Finanças Públicas",
+"assunto": "Evolução da Administração Pública",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Determinada reforma administrativa buscou transferir o controle do processo para o controle de resultados, ampliar a autonomia do gestor e tratar o cidadão como cliente, sem abandonar o concurso público e a avaliação de desempenho. Essas características permitem associá-la ao modelo",
+"alternativas": {
+"A": "patrimonial, porque a autonomia do gestor permite confundir o patrimônio público com o privado.",
+"B": "burocrático, porque a manutenção do concurso público é incompatível com os demais modelos.",
+"C": "gerencial, que rompe integralmente com o burocrático e elimina os controles formais.",
+"D": "burocrático, porque o controle de resultados é o seu traço distintivo.",
+"E": "gerencial, que se apoia no burocrático e conserva alguns de seus princípios."
+},
+"gabarito": "E",
+"comentario": "Correta a E. O modelo gerencial, ligado à Nova Gestão Pública, apoia-se no burocrático, do qual conserva, com flexibilidade, a admissão por mérito e a avaliação de desempenho. A diferença central está no controle, que passa dos processos para os resultados. Dizer que rompe integralmente com o burocrático é o erro clássico.",
+"fonte": "Modelos de administração pública – Plano Diretor de 1995 e NPM"
+},
+{
+"uid": "8c974e11937acbe3",
+"materia": "Administração Geral e Pública e Finanças Públicas",
+"assunto": "Ciclo de políticas públicas",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "média",
+"enunciado": "Um problema antigo só passou a receber atenção do governo depois de um acidente de grande repercussão, que coincidiu com a existência de uma proposta técnica já elaborada e com um ambiente político favorável. Essa descrição refere-se à fase de",
+"alternativas": {
+"A": "implementação, na qual os atores transformam a decisão em ações concretas.",
+"B": "formulação, na qual se escolhe a alternativa que será executada.",
+"C": "avaliação ex post, na qual se medem os efeitos do acidente sobre a política.",
+"D": "monitoramento, na qual se acompanham os indicadores do problema.",
+"E": "formação da agenda, na qual convergem problemas, soluções e política."
+},
+"gabarito": "E",
+"comentario": "Correta a E. O enunciado descreve o modelo dos fluxos múltiplos, de Kingdon: quando problemas, soluções e política convergem, abre-se uma janela de oportunidade e o tema entra na agenda. As demais fases são posteriores.",
+"fonte": "Ciclo de políticas públicas – formação da agenda (Kingdon)"
+},
+{
+"uid": "da736d1e700ce1b1",
+"materia": "Administração Geral e Pública e Finanças Públicas",
+"assunto": "Liderança situacional",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "De acordo com o modelo de liderança situacional de Hersey e Blanchard, um gestor que coordena um analista com alta capacidade técnica, mas inseguro para assumir a tarefa, deve adotar preferencialmente o estilo",
+"alternativas": {
+"A": "participativo, com muito apoio e pouca direção.",
+"B": "autocrático, com decisão centralizada e supervisão constante.",
+"C": "diretivo, com muita direção e pouco apoio.",
+"D": "delegador, com pouca direção e pouco apoio.",
+"E": "persuasivo, com muita direção e muito apoio."
+},
+"gabarito": "A",
+"comentario": "Correta a A. O estilo depende da maturidade do liderado. Quem é capaz, mas está inseguro ou pouco disposto (M3), precisa de apoio e não de instrução: estilo participativo (E3). Direção é para quem não é capaz e está inseguro (M1), persuasão para quem não é capaz mas está disposto (M2), e delegação para quem é capaz e seguro (M4).",
+"fonte": "Liderança situacional – Hersey e Blanchard"
+},
+{
+"uid": "fb0e140ad174fdd0",
+"materia": "Administração Geral e Pública e Finanças Públicas",
+"assunto": "Funções econômicas do Estado",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "média",
+"enunciado": "O governo decidiu custear diretamente um sistema de sinalização náutica, porque o consumo por um usuário não reduz o dos demais e não é viável excluir quem não paga. Nesse caso, a atuação estatal corresponde à função",
+"alternativas": {
+"A": "distributiva, voltada a corrigir desigualdades na repartição da renda.",
+"B": "estabilizadora, voltada a manter o nível de emprego e a estabilidade de preços.",
+"C": "alocativa, voltada ao fornecimento de bens que o mercado não oferta adequadamente.",
+"D": "distributiva, voltada a transferir recursos dos usuários para os não usuários.",
+"E": "reguladora, voltada a limitar o poder de mercado dos agentes privados."
+},
+"gabarito": "C",
+"comentario": "Correta a C. Não rivalidade e não exclusão caracterizam o bem público puro, uma falha de mercado. Supri-lo é função alocativa. A distributiva ajusta a renda (transferências, progressividade), e a estabilizadora cuida de emprego, preços e crescimento.",
+"fonte": "Finanças públicas – funções alocativa, distributiva e estabilizadora (Musgrave)"
+},
+{
+"uid": "cdd34bc83ee9a648",
+"materia": "Administração Geral e Pública e Finanças Públicas",
+"assunto": "Ingressos e receitas públicas",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Considere os seguintes ingressos nos cofres públicos:\n\nI. Aluguel de imóvel da União cedido a empresa privada.\nII. Multa aplicada por infração à legislação aduaneira.\nIII. Caução em dinheiro prestada por licitante, a ser devolvida ao final do contrato.\n\nQuanto à natureza, os ingressos I, II e III são, respectivamente,",
+"alternativas": {
+"A": "receita originária, receita originária e receita derivada.",
+"B": "receita derivada, receita derivada e receita originária.",
+"C": "receita derivada, receita originária e ingresso extraorçamentário.",
+"D": "receita originária, receita derivada e receita orçamentária de capital.",
+"E": "receita originária, receita derivada e ingresso extraorçamentário."
+},
+"gabarito": "E",
+"comentario": "Correta a E. Aluguel vem da exploração do patrimônio, em relação de coordenação: receita originária. Multa decorre do poder de império: receita derivada, embora não seja tributo. A caução será devolvida, não integra em definitivo o patrimônio público e é ingresso extraorçamentário.",
+"fonte": "Classificação das receitas públicas – originárias, derivadas e extraorçamentárias"
+},
+{
+"uid": "f82146d5dff33108",
+"materia": "Fluência em Dados",
+"assunto": "SQL – valores nulos",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "A tabela DECL tem as linhas a seguir (id, canal, valor), em que NULL indica valor nulo:\n\n(1, 'verde', 100)\n(2, NULL, 200)\n(3, 'amarelo', 300)\n(4, 'vermelho', NULL)\n(5, NULL, 500)\n(6, 'verde', NULL)\n\nO resultado do comando SELECT COUNT(*), COUNT(valor) FROM DECL WHERE canal <> 'verde' é",
+"alternativas": {
+"A": "2 e 1.",
+"B": "2 e 2.",
+"C": "4 e 3.",
+"D": "4 e 4.",
+"E": "6 e 4."
+},
+"gabarito": "A",
+"comentario": "Correta a A. A comparação com NULL resulta em desconhecido, e o WHERE só mantém o que é verdadeiro. Por isso as linhas 2 e 5 ficam de fora e restam a 3 e a 4: COUNT(*) = 2. COUNT(valor) ignora nulos, e a linha 4 tem valor nulo: resultado 1. Para incluir os nulos seria preciso acrescentar OR canal IS NULL.",
+"fonte": "SQL – lógica de três valores e funções de agregação"
+},
+{
+"uid": "cbd3a1978a80571c",
+"materia": "Fluência em Dados",
+"assunto": "SQL – junções",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "A tabela EMP tem a coluna id com os valores 1, 2, 3 e 4. A tabela AUTO tem as colunas emp e multa, com as linhas (1, 10), (1, 20), (3, 30) e (5, 40). O comando\n\nSELECT * FROM EMP LEFT JOIN AUTO ON EMP.id = AUTO.emp\n\nretorna",
+"alternativas": {
+"A": "4 linhas.",
+"B": "5 linhas.",
+"C": "6 linhas.",
+"D": "3 linhas.",
+"E": "16 linhas."
+},
+"gabarito": "B",
+"comentario": "Correta a B. A empresa 1 combina com duas linhas; a 3, com uma; a 2 e a 4 não têm par, mas são mantidas pelo LEFT JOIN com nulos: 2 + 1 + 1 + 1 = 5 linhas. A autuação da empresa 5 não aparece, porque a tabela preservada é a da esquerda. O INNER JOIN retornaria 3 linhas.",
+"fonte": "SQL – LEFT JOIN"
+},
+{
+"uid": "65502d5a6375a3ec",
+"materia": "Fluência em Dados",
+"assunto": "Python – listas e fatiamento",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Considere o código em Python:\n\nx = [n**2 for n in range(1, 10) if n % 3 != 0]\nprint(x[1:-1:2])\n\nA saída é",
+"alternativas": {
+"A": "[4, 25, 64]",
+"B": "[4, 16, 25, 49]",
+"C": "[1, 16, 49]",
+"D": "[16, 49]",
+"E": "[4, 25]"
+},
+"gabarito": "E",
+"comentario": "Correta a E. range(1, 10) vai de 1 a 9. Sem os múltiplos de 3 restam 1, 2, 4, 5, 7 e 8, e os quadrados são [1, 4, 16, 25, 49, 64]. A fatia começa no índice 1, para antes do último elemento e avança de 2 em 2: [4, 25]. Esquecer que o limite final é excluído leva a [4, 25, 64].",
+"fonte": "Python – compreensão de listas, range e slicing"
+},
+{
+"uid": "82c3eb3a023e2f05",
+"materia": "Fluência em Dados",
+"assunto": "Aprendizado de máquina – métricas",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Um modelo de detecção de fraude foi testado em 1.000 declarações. Das 80 fraudulentas, identificou corretamente 60. Das 920 regulares, classificou 40 como fraudulentas. A precisão (precision), a revocação (recall) e a acurácia do modelo são, respectivamente,",
+"alternativas": {
+"A": "94%, 75% e 60%.",
+"B": "60%, 75% e 94%.",
+"C": "75%, 94% e 60%.",
+"D": "75%, 60% e 94%.",
+"E": "60%, 75% e 88%."
+},
+"gabarito": "B",
+"comentario": "Correta a B. VP = 60, FN = 20, FP = 40, VN = 880. Precisão = 60 ÷ 100 = 60%. Revocação = 60 ÷ 80 = 75%. Acurácia = 940 ÷ 1.000 = 94%. A acurácia alta engana em bases desbalanceadas: um modelo que dissesse \"regular\" para tudo teria 92%.",
+"fonte": "Matriz de confusão – precisão, revocação e acurácia"
+},
+{
+"uid": "97f88da192f4b4b4",
+"materia": "Fluência em Dados",
+"assunto": "Aprendizado de máquina – sobreajuste",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "média",
+"enunciado": "Um modelo de classificação de risco obteve 99% de acerto nos dados de treinamento e 71% em dados novos. O diagnóstico mais provável e uma providência adequada são, respectivamente,",
+"alternativas": {
+"A": "sobreajuste (overfitting) e aumento do número de parâmetros do modelo.",
+"B": "subajuste (underfitting) e redução da quantidade de dados de treinamento.",
+"C": "vazamento de dados e inclusão dos dados novos no conjunto de treinamento, seguida de novo teste com os mesmos dados.",
+"D": "sobreajuste (overfitting) e uso de regularização ou de um modelo mais simples, com validação cruzada.",
+"E": "subajuste (underfitting) e aumento da complexidade do modelo."
+},
+"gabarito": "D",
+"comentario": "Correta a D. Desempenho muito melhor no treino do que em dados novos indica que o modelo memorizou particularidades do treino: sobreajuste. Regularização, simplificação, mais dados e validação cruzada ajudam. Aumentar parâmetros agrava o problema. No subajuste, o desempenho é ruim também no treino.",
+"fonte": "Aprendizado de máquina – viés, variância e regularização"
+},
+{
+"uid": "728d33ed339b7443",
+"materia": "Fluência em Dados",
+"assunto": "Governança de dados",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "média",
+"enunciado": "Em um órgão, uma área central define padrões, políticas e catálogo de dados, enquanto cada unidade de negócio responde pela gestão e pela qualidade dos dados do seu domínio. Esse arranjo corresponde à governança de dados",
+"alternativas": {
+"A": "transacional.",
+"B": "centralizada.",
+"C": "descentralizada, sem coordenação.",
+"D": "federada.",
+"E": "terceirizada."
+},
+"gabarito": "D",
+"comentario": "Correta a D. Na governança federada, o núcleo central fixa diretrizes comuns e os domínios têm autonomia para executá-las. Na centralizada, a mesma equipe define e executa. Na descentralizada, cada unidade define suas próprias regras. Terceirizada e transacional não são modelos de governança de dados previstos no edital.",
+"fonte": "Governança de dados – tipos"
+},
+{
+"uid": "ce9f295dbac59966",
+"materia": "Fluência em Dados",
+"assunto": "Criptografia e assinatura digital",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Ana envia a Bruno um documento assinado digitalmente, sem necessidade de sigilo. Em um esquema de chaves assimétricas, para assinar e para verificar a assinatura são usadas, respectivamente,",
+"alternativas": {
+"A": "a chave pública de Ana, aplicada sobre o resumo (hash) do documento, e a chave privada de Ana.",
+"B": "a chave privada de Ana, aplicada sobre o resumo (hash) do documento, e a chave pública de Ana.",
+"C": "uma chave secreta compartilhada por ambos, usada nas duas operações.",
+"D": "a chave privada de Bruno, aplicada sobre o documento, e a chave pública de Ana.",
+"E": "a chave pública de Bruno, aplicada sobre o documento, e a chave privada de Bruno."
+},
+"gabarito": "B",
+"comentario": "Correta a B. Só Ana tem a sua chave privada, e isso garante autenticidade e não repúdio. Qualquer pessoa confere com a chave pública dela, e o hash garante a integridade. Usar a chave pública de Bruno para cifrar e a privada de Bruno para decifrar garante sigilo, que não é o objetivo no caso.",
+"fonte": "Criptografia assimétrica e assinatura digital"
+},
+{
+"uid": "efc662e598d2461f",
+"materia": "Fluência em Dados",
+"assunto": "Bancos de dados não relacionais",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "média",
+"enunciado": "Um sistema precisa representar empresas, sócios e endereços e responder rapidamente a consultas como \"quais empresas estão ligadas entre si por uma cadeia de até quatro vínculos societários\". O tipo de banco NoSQL mais adequado é o",
+"alternativas": {
+"A": "orientado a grafos.",
+"B": "de séries temporais.",
+"C": "orientado a documentos.",
+"D": "orientado a colunas.",
+"E": "chave-valor."
+},
+"gabarito": "A",
+"comentario": "Correta a A. Consultas que percorrem relacionamentos em vários níveis são o ponto forte dos grafos, com nós e arestas. Documentos servem a registros semiestruturados; chave-valor, a acesso direto por chave; colunas, a agregações em grande volume; séries temporais, a medições ao longo do tempo.",
+"fonte": "NoSQL – modelos de armazenamento"
+},
+{
+"uid": "3f3b60a667323be5",
+"materia": "Fluência em Dados",
+"assunto": "Inteligência artificial generativa",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "difícil",
+"enunciado": "Um servidor pediu a um modelo de linguagem de grande escala a relação de decisões administrativas sobre um tema. O texto obtido era fluente, mas citava acórdãos inexistentes. Sobre o episódio, é correto afirmar que",
+"alternativas": {
+"A": "reduzir a zero o parâmetro de temperatura elimina a possibilidade de informações falsas.",
+"B": "a responsabilidade pelo conteúdo é do modelo, o que dispensa o servidor de revisá-lo.",
+"C": "o modelo gera sequências prováveis de palavras, sem garantia de correspondência com os fatos.",
+"D": "a falha indica que o modelo foi treinado sem dados jurídicos e não ocorreria com um modelo maior.",
+"E": "a citação de documentos inexistentes decorre de ataque externo do tipo phishing contra o modelo."
+},
+"gabarito": "C",
+"comentario": "Correta a C. É a alucinação: a resposta é plausível, mas falsa, porque o modelo é probabilístico e não consulta necessariamente uma base de fatos. Modelos maiores também alucinam, e a temperatura zero só reduz a variação das respostas. A supervisão humana e a responsabilidade do agente público permanecem.",
+"fonte": "IA generativa – alucinação e supervisão humana"
+},
+{
+"uid": "0bda7b9832cf93bd",
+"materia": "Fluência em Dados",
+"assunto": "Versionamento de código – Git",
+"bloco": "Conhecimentos Básicos",
+"dificuldade": "média",
+"enunciado": "Dois analistas trabalham no mesmo repositório Git. Um deles concluiu alterações em um ramo (branch) próprio, já registradas em commits locais, e quer disponibilizá-las no servidor remoto, sem ainda incorporá-las ao ramo principal. O comando adequado é",
+"alternativas": {
+"A": "git clone, indicando o endereço do repositório.",
+"B": "git commit, indicando o ramo principal.",
+"C": "git push, indicando o ramo em que trabalhou.",
+"D": "git merge, indicando o ramo principal.",
+"E": "git pull, indicando o ramo em que trabalhou."
+},
+"gabarito": "C",
+"comentario": "Correta a C. git push envia ao repositório remoto os commits locais do ramo. git commit só registra localmente. git merge une históricos, o que ainda não se deseja. git pull traz as alterações do remoto. git clone cria uma cópia local do repositório.",
+"fonte": "Versionamento – comandos do Git"
+},
+{
+"uid": "033c19824cf39b05",
+"materia": "Contabilidade Geral",
+"assunto": "Operações com mercadorias – custo de aquisição",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "média",
+"enunciado": "Uma empresa comercial, contribuinte do ICMS e não contribuinte do IPI, comprou mercadorias para revenda. O preço dos produtos foi de R$ 100.000, com ICMS de R$ 18.000 incluído. A nota destacou IPI de R$ 10.000, cobrado à parte. A empresa pagou ainda R$ 2.000 de frete, sem crédito de ICMS. Desconsiderando outros tributos, o custo de aquisição registrado em estoques foi de",
+"alternativas": {
+"A": "R$ 112.000",
+"B": "R$ 92.000",
+"C": "R$ 84.000",
+"D": "R$ 74.000",
+"E": "R$ 94.000"
+},
+"gabarito": "E",
+"comentario": "Correta a E. O ICMS é recuperável e sai do custo. O IPI não é recuperável para quem só revende e entra no custo, assim como o frete pago pelo comprador: 100.000 − 18.000 + 10.000 + 2.000 = R$ 94.000.",
+"fonte": "NBC TG 16 (R2), itens 10 e 11"
+},
+{
+"uid": "8d2845a2905987f7",
+"materia": "Contabilidade Geral",
+"assunto": "Operações com mercadorias – critérios de avaliação",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "média",
+"enunciado": "Uma empresa iniciou o mês com 100 unidades de uma mercadoria, ao custo unitário de R$ 20. No dia 10, comprou 200 unidades a R$ 23 cada. No dia 20, vendeu 220 unidades. Pelo critério PEPS, o custo das mercadorias vendidas foi de",
+"alternativas": {
+"A": "R$ 4.400",
+"B": "R$ 4.840",
+"C": "R$ 5.000",
+"D": "R$ 4.760",
+"E": "R$ 5.060"
+},
+"gabarito": "D",
+"comentario": "Correta a D. No PEPS saem primeiro as unidades mais antigas: 100 × 20 + 120 × 23 = 2.000 + 2.760 = R$ 4.760. Pela média ponderada seria 220 × 22 = R$ 4.840. O valor R$ 5.000 corresponde ao UEPS, que a NBC TG 16 não admite.",
+"fonte": "NBC TG 16 (R2), itens 25 a 27"
+},
+{
+"uid": "426228392e4abddd",
+"materia": "Contabilidade Geral",
+"assunto": "Depreciação – mudança de estimativa",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Uma máquina foi adquirida por R$ 500.000, com valor residual de R$ 50.000 e vida útil de 10 anos, pelo método linear. Ao fim do quarto ano, a empresa concluiu que a máquina será usada por mais 4 anos e que o valor residual será de R$ 20.000. A despesa anual de depreciação a partir do quinto ano é de",
+"alternativas": {
+"A": "R$ 67.500",
+"B": "R$ 80.000",
+"C": "R$ 45.000",
+"D": "R$ 75.000",
+"E": "R$ 60.000"
+},
+"gabarito": "D",
+"comentario": "Correta a D. Depreciação anual original: (500.000 − 50.000) ÷ 10 = 45.000. Após 4 anos, o valor contábil é 500.000 − 180.000 = R$ 320.000. Mudança de estimativa é prospectiva: (320.000 − 20.000) ÷ 4 = R$ 75.000. Não se recalculam os anos anteriores.",
+"fonte": "NBC TG 27 (R4), item 51; NBC TG 23 (R2)"
+},
+{
+"uid": "e309150cb1286711",
+"materia": "Contabilidade Geral",
+"assunto": "Ativos intangíveis – pesquisa e desenvolvimento",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "No desenvolvimento interno de um software para uso próprio, uma empresa gastou R$ 200 mil na fase de pesquisa, R$ 120 mil na fase de desenvolvimento antes de demonstrar o atendimento a todos os critérios de reconhecimento e R$ 300 mil depois dessa demonstração. Gastou ainda R$ 40 mil para treinar a equipe que usará o sistema. O valor reconhecido no ativo intangível é de",
+"alternativas": {
+"A": "R$ 460 mil.",
+"B": "R$ 340 mil.",
+"C": "R$ 620 mil.",
+"D": "R$ 420 mil.",
+"E": "R$ 300 mil."
+},
+"gabarito": "E",
+"comentario": "Correta a E. Gastos com pesquisa são sempre despesa. Os de desenvolvimento só são ativados a partir do momento em que todos os critérios são atendidos, e o que já foi lançado como despesa não pode ser ativado depois. Gastos com treinamento não integram o custo do intangível.",
+"fonte": "NBC TG 04 (R4), itens 54, 57, 65, 67 e 71"
+},
+{
+"uid": "bb86d3f197215231",
+"materia": "Contabilidade Geral",
+"assunto": "Provisões e passivos contingentes",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Em 31/12, o departamento jurídico de uma empresa informou a situação de três processos em que ela é ré:\n\nProcesso 1: perda provável, com desembolso estimado de forma confiável em R$ 300 mil.\nProcesso 2: perda possível, com desembolso estimado em R$ 500 mil.\nProcesso 3: perda remota, com desembolso estimado em R$ 100 mil.\n\nNas demonstrações contábeis, a empresa deve",
+"alternativas": {
+"A": "reconhecer provisão de R$ 300 mil, divulgar o processo 2 em nota explicativa e não divulgar o processo 3.",
+"B": "divulgar os três processos em nota explicativa, sem reconhecer provisão antes do trânsito em julgado.",
+"C": "reconhecer provisão de R$ 800 mil e divulgar o processo 3 em nota explicativa.",
+"D": "reconhecer provisão de R$ 300 mil e divulgar os processos 2 e 3 em nota explicativa.",
+"E": "reconhecer provisão de R$ 900 mil, em respeito à prudência."
+},
+"gabarito": "A",
+"comentario": "Correta a A. Reconhece-se provisão quando há obrigação presente, saída provável de recursos e estimativa confiável. O passivo contingente de perda possível é apenas divulgado. Se a possibilidade de saída é remota, nem a divulgação é exigida.",
+"fonte": "NBC TG 25 (R2), itens 14, 27, 28 e 86"
+},
+{
+"uid": "6f9c48af6ec6c1d0",
+"materia": "Contabilidade Geral",
+"assunto": "Ajuste a valor presente",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Em 31/12/2025, uma empresa comprou equipamento para uso próprio, com pagamento de R$ 121.000 em parcela única após 12 meses. A taxa de juros aplicável à operação é de 10% ao ano e o efeito do ajuste é relevante. No reconhecimento inicial, o custo do equipamento é de",
+"alternativas": {
+"A": "R$ 121.000, e os juros não são segregados, por estarem embutidos no preço.",
+"B": "R$ 100.000, e a diferença será apropriada como despesa financeira ao longo do prazo.",
+"C": "R$ 110.000, e a diferença será apropriada como despesa financeira ao longo do prazo.",
+"D": "R$ 108.900, e a diferença será apropriada como receita financeira ao longo do prazo.",
+"E": "R$ 110.000, e a diferença será reconhecida de imediato como despesa do exercício de 2025."
+},
+"gabarito": "C",
+"comentario": "Correta a C. Valor presente: 121.000 ÷ 1,10 = R$ 110.000. O custo do imobilizado é o equivalente ao preço à vista. Os R$ 11.000 restantes são juros a transcorrer, apropriados por competência como despesa financeira.",
+"fonte": "NBC TG 27 (R4), item 23; NBC TG 12; Lei nº 6.404/1976, art. 183, VIII"
+},
+{
+"uid": "2fc9ec1fbd27ede8",
+"materia": "Contabilidade Geral",
+"assunto": "Folha de pagamentos",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "média",
+"enunciado": "A folha de um mês apresentou: salários brutos de R$ 100.000; contribuição previdenciária descontada dos empregados de R$ 11.000; imposto de renda retido na fonte de R$ 8.000; contribuição previdenciária patronal de R$ 20.000; e FGTS de R$ 8.000. A despesa total da empresa e o valor líquido a pagar aos empregados são, respectivamente,",
+"alternativas": {
+"A": "R$ 147.000 e R$ 81.000.",
+"B": "R$ 128.000 e R$ 89.000.",
+"C": "R$ 128.000 e R$ 73.000.",
+"D": "R$ 100.000 e R$ 81.000.",
+"E": "R$ 128.000 e R$ 81.000."
+},
+"gabarito": "E",
+"comentario": "Correta a E. São encargos da empresa a contribuição patronal e o FGTS: 100.000 + 20.000 + 8.000 = R$ 128.000. A contribuição do empregado e o IRRF são retenções que saem do salário bruto e não aumentam a despesa: 100.000 − 11.000 − 8.000 = R$ 81.000.",
+"fonte": "Folha de pagamentos – encargos e retenções; regime de competência"
+},
+{
+"uid": "5e07c596f3238d35",
+"materia": "Contabilidade Geral",
+"assunto": "Demonstração do Resultado do Exercício",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "média",
+"enunciado": "Uma empresa apurou no ano, em milhares de reais: receita bruta de vendas, 500; devoluções de vendas, 20; descontos incondicionais concedidos, 10; tributos sobre vendas, 90; custo das mercadorias vendidas, 210; descontos financeiros concedidos por pagamento antecipado, 5; comissões sobre vendas, 15. O lucro bruto foi de",
+"alternativas": {
+"A": "R$ 170 mil",
+"B": "R$ 165 mil",
+"C": "R$ 150 mil",
+"D": "R$ 380 mil",
+"E": "R$ 180 mil"
+},
+"gabarito": "A",
+"comentario": "Correta a A. Receita líquida = 500 − 20 − 10 − 90 = 380. Lucro bruto = 380 − 210 = R$ 170 mil. O desconto por pagamento antecipado é condicional (despesa financeira) e as comissões são despesa com vendas: ambos vêm depois do lucro bruto.",
+"fonte": "Lei nº 6.404/1976, art. 187"
+},
+{
+"uid": "8e9071b63753b499",
+"materia": "Contabilidade Geral",
+"assunto": "Demonstração dos Fluxos de Caixa – método indireto",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "No exercício, uma empresa apresentou, em milhares de reais: lucro líquido, 80; despesa de depreciação, 20; ganho na venda de imobilizado, 15; aumento de clientes, 30; aumento de estoques, 10; aumento de fornecedores, 25. O caixa líquido gerado pelas atividades operacionais foi de",
+"alternativas": {
+"A": "R$ 100 mil",
+"B": "R$ 20 mil",
+"C": "R$ 30 mil",
+"D": "R$ 70 mil",
+"E": "R$ 85 mil"
+},
+"gabarito": "D",
+"comentario": "Correta a D. 80 + 20 − 15 − 30 − 10 + 25 = R$ 70 mil. Soma-se a depreciação, que não consome caixa. Subtrai-se o ganho na venda, porque o valor recebido vai para as atividades de investimento. Aumento de ativo operacional reduz o caixa e aumento de passivo operacional o eleva.",
+"fonte": "NBC TG 03 (R3), itens 18 a 20"
+},
+{
+"uid": "9945e894d1fb4535",
+"materia": "Contabilidade Geral",
+"assunto": "Demonstração do Valor Adicionado",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Uma empresa apresentou, em milhares de reais: receita de vendas, 1000; insumos adquiridos de terceiros, 400; depreciação, 50; receitas financeiras, 30; salários, 220; tributos, 180; juros, 60. O valor adicionado total a distribuir foi de",
+"alternativas": {
+"A": "R$ 600 mil",
+"B": "R$ 980 mil",
+"C": "R$ 580 mil",
+"D": "R$ 630 mil",
+"E": "R$ 550 mil"
+},
+"gabarito": "C",
+"comentario": "Correta a C. Valor adicionado bruto: 1.000 − 400 = 600. Líquido: 600 − 50 = 550. Total a distribuir: 550 + 30 recebidos em transferência = R$ 580 mil. Salários, tributos e juros mostram como a riqueza foi distribuída e não entram na sua formação; os 120 restantes são lucro.",
+"fonte": "NBC TG 09, estrutura da DVA"
+},
+{
+"uid": "4a74d244f64d08dd",
+"materia": "Contabilidade Geral",
+"assunto": "Destinação do resultado – reserva legal",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Uma companhia tem capital social de R$ 1.000.000, reserva legal de R$ 190.000 e nenhuma reserva de capital. No exercício, apurou lucro líquido de R$ 400.000, sem prejuízos acumulados. O valor que ela deve destinar à reserva legal é de",
+"alternativas": {
+"A": "R$ 20.000",
+"B": "R$ 0",
+"C": "R$ 10.000",
+"D": "R$ 200.000",
+"E": "R$ 80.000"
+},
+"gabarito": "C",
+"comentario": "Correta a C. A destinação é de 5% do lucro líquido, ou seja, R$ 20.000, mas a reserva não pode exceder 20% do capital social, que são R$ 200.000. Como o saldo é de R$ 190.000, só cabem mais R$ 10.000.",
+"fonte": "Lei nº 6.404/1976, art. 193, caput e § 1º"
+},
+{
+"uid": "9b9ff7cb7de24583",
+"materia": "Contabilidade Geral",
+"assunto": "Destinação do resultado – dividendo obrigatório",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "O estatuto de uma companhia aberta é omisso quanto ao dividendo. No exercício, em milhares de reais, o lucro líquido foi de 400, com 20 destinados à reserva legal e 30 à reserva para contingências, sem reversões. Não houve nenhuma situação que autorizasse a retenção do dividendo. O dividendo obrigatório é de",
+"alternativas": {
+"A": "R$ 175 mil",
+"B": "R$ 350 mil",
+"C": "R$ 200 mil",
+"D": "R$ 100 mil",
+"E": "R$ 87,5 mil"
+},
+"gabarito": "A",
+"comentario": "Correta a A. Se o estatuto é omisso, o acionista tem direito a metade do lucro líquido ajustado pela reserva legal e pela reserva para contingências: (400 − 20 − 30) ÷ 2 = R$ 175 mil. O percentual de 25% só vale como mínimo quando o estatuto omisso é alterado para tratar da matéria.",
+"fonte": "Lei nº 6.404/1976, art. 202, I e § 2º"
+},
+{
+"uid": "92892412da813609",
+"materia": "Contabilidade Geral",
+"assunto": "Fatos contábeis",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "média",
+"enunciado": "Uma empresa pagou, com desconto, uma duplicata de R$ 10.000 a fornecedor, desembolsando R$ 9.500. Quanto à variação patrimonial, trata-se de fato",
+"alternativas": {
+"A": "modificativo aumentativo, pois a receita de desconto é o único efeito do pagamento.",
+"B": "misto diminutivo, pois o ativo diminuiu com a saída de caixa.",
+"C": "misto aumentativo, pois houve permuta e aumento do patrimônio líquido.",
+"D": "permutativo, pois a redução do ativo foi compensada pela redução do passivo.",
+"E": "modificativo diminutivo, pois houve saída de recursos sem contrapartida."
+},
+"gabarito": "C",
+"comentario": "Correta a C. O passivo caiu R$ 10.000 e o ativo, R$ 9.500; a diferença de R$ 500 é receita financeira, que aumenta o patrimônio líquido. Há permuta (parte do ativo pelo passivo) e modificação: fato misto, ou composto, aumentativo.",
+"fonte": "Fatos contábeis e variações patrimoniais"
+},
+{
+"uid": "db2ad2968eb2820b",
+"materia": "Contabilidade Geral",
+"assunto": "Despesas antecipadas",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Em 01/09/2026, uma empresa pagou R$ 36.000 por apólice de seguro com vigência de 24 meses a partir dessa data. No balanço de 31/12/2026, o prêmio de seguro aparece da seguinte forma:",
+"alternativas": {
+"A": "R$ 6.000 como despesa do exercício e R$ 30.000 no ativo circulante.",
+"B": "R$ 18.000 como despesa do exercício e R$ 18.000 no ativo não circulante.",
+"C": "R$ 6.000 como despesa do exercício, R$ 12.000 no ativo circulante e R$ 18.000 no ativo não circulante.",
+"D": "R$ 6.000 como despesa do exercício, R$ 18.000 no ativo circulante e R$ 12.000 no ativo não circulante.",
+"E": "R$ 36.000 como despesa do exercício, em razão do pagamento à vista."
+},
+"gabarito": "D",
+"comentario": "Correta a D. São R$ 1.500 por mês. De setembro a dezembro passaram 4 meses: R$ 6.000 de despesa. Dos 20 meses restantes, 12 vencem até 31/12/2027 e ficam no circulante (R$ 18.000); os outros 8 vão para o não circulante (R$ 12.000).",
+"fonte": "Regime de competência; Lei nº 6.404/1976, art. 179, I e II"
+},
+{
+"uid": "bb7ad5a8813ae940",
+"materia": "Contabilidade Geral",
+"assunto": "Demonstração do Resultado Abrangente",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "média",
+"enunciado": "Assinale o item que deve ser apresentado como outros resultados abrangentes, sem transitar pelo resultado do período no momento em que é reconhecido.",
+"alternativas": {
+"A": "Ganho na conversão de demonstrações contábeis de operação no exterior.",
+"B": "Variação cambial de empréstimo em moeda estrangeira tomado pela empresa.",
+"C": "Distribuição de dividendos aos acionistas.",
+"D": "Aumento de capital integralizado em dinheiro pelos sócios.",
+"E": "Ganho na venda de equipamento do ativo imobilizado."
+},
+"gabarito": "A",
+"comentario": "Correta a A. O ganho ou a perda na conversão de operação no exterior é reconhecido em outros resultados abrangentes. O ganho na venda de imobilizado e a variação cambial do empréstimo passam pelo resultado. Aporte de capital e dividendos são transações com sócios e não integram o resultado abrangente.",
+"fonte": "NBC TG 26 (R5), item 7; NBC TG 02 (R3)"
+},
+{
+"uid": "70b9389b81e4e328",
+"materia": "Contabilidade Geral",
+"assunto": "Operações financeiras – variação cambial",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Em 01/10/2026, uma empresa tomou empréstimo de US$ 100.000, com juros simples de 12% ao ano, a pagar no vencimento, em dois anos. A cotação do dólar era de R$ 5,00 na data da contratação e passou a R$ 5,30 em 31/12/2026. Considerando juros de 3 meses convertidos pela cotação de fechamento, o saldo da dívida em 31/12/2026 é de",
+"alternativas": {
+"A": "R$ 593.600",
+"B": "R$ 544.500",
+"C": "R$ 515.000",
+"D": "R$ 530.000",
+"E": "R$ 545.900"
+},
+"gabarito": "E",
+"comentario": "Correta a E. Principal: 100.000 × 5,30 = 530.000, com variação cambial passiva de R$ 30.000. Juros: 100.000 × 12% × 3/12 = US$ 3.000, que a 5,30 são R$ 15.900. Total: R$ 545.900.",
+"fonte": "NBC TG 02 (R3), itens 23 e 28; regime de competência"
+},
+{
+"uid": "78b5601e95bd87a0",
+"materia": "Direito Tributário e Previdenciário",
+"assunto": "Princípios constitucionais – anterioridade",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Lei estadual publicada em 20 de novembro de 2026 aumentou a alíquota do imposto sobre transmissão causa mortis e doação (ITCMD) e silenciou sobre o início da vigência do aumento. A nova alíquota poderá ser aplicada a fatos geradores ocorridos",
+"alternativas": {
+"A": "desde 1º de janeiro de 2027, início do exercício seguinte ao da publicação.",
+"B": "depois de decorridos noventa dias da publicação, já no exercício de 2027.",
+"C": "desde a data da publicação, porque o imposto tem função extrafiscal.",
+"D": "a partir de 45 dias da publicação, prazo geral de vigência das leis.",
+"E": "a partir de 1º de janeiro de 2028, porque os noventa dias terminam depois do início do exercício de 2027."
+},
+"gabarito": "B",
+"comentario": "Correta a B. O ITCMD se sujeita às duas anterioridades: anual (art. 150, III, b) e nonagesimal (art. 150, III, c). Aplicam-se em conjunto, e prevalece a que terminar por último. Os noventa dias terminam em fevereiro de 2027. Não é preciso esperar outro exercício, porque a lei foi publicada em 2026.",
+"fonte": "CF, art. 150, III, b e c"
+},
+{
+"uid": "d73e347c13a94c12",
+"materia": "Direito Tributário e Previdenciário",
+"assunto": "Imunidades tributárias",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "média",
+"enunciado": "Instituição de assistência social sem fins lucrativos, que atende aos requisitos da lei, alugou a uma farmácia um imóvel de sua propriedade e aplica os aluguéis em suas atividades essenciais. Quanto ao IPTU, o imóvel",
+"alternativas": {
+"A": "deixa de ser imune, porque a locação a empresa configura exploração de atividade econômica.",
+"B": "permanece imune, porque os aluguéis são aplicados nas atividades essenciais.",
+"C": "deixa de ser imune, porque a imunidade exige o uso direto do imóvel pela entidade.",
+"D": "permanece imune, desde que haja lei municipal que conceda isenção.",
+"E": "permanece imune, qualquer que seja a destinação dada aos aluguéis."
+},
+"gabarito": "B",
+"comentario": "Correta a B. É o teor da Súmula Vinculante 52: ainda quando alugado a terceiros, permanece imune ao IPTU o imóvel das entidades do art. 150, VI, c, desde que o valor dos aluguéis seja aplicado nas atividades para as quais foram constituídas. A destinação importa, e a imunidade decorre da Constituição, não de lei municipal.",
+"fonte": "CF, art. 150, VI, c, e § 4º; STF, Súmula Vinculante 52"
+},
+{
+"uid": "19e59a86f13ddf30",
+"materia": "Direito Tributário e Previdenciário",
+"assunto": "Responsabilidade dos sucessores",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "A empresa Alfa vendeu seu estabelecimento comercial à empresa Beta, que continuou a exploração do mesmo ramo, sob outra razão social. Três meses depois da venda, Alfa iniciou nova atividade em outro ramo de comércio. A venda não ocorreu em falência nem em recuperação judicial. Pelos tributos relativos ao estabelecimento, devidos até a data da venda, Beta responde",
+"alternativas": {
+"A": "integralmente, porque Alfa deixou de explorar o ramo de comércio do estabelecimento vendido.",
+"B": "subsidiariamente com Alfa, porque esta iniciou nova atividade em menos de seis meses.",
+"C": "em nenhuma hipótese, porque adotou outra razão social.",
+"D": "apenas pelas multas de mora, porque os tributos são de responsabilidade pessoal de quem praticou o fato gerador.",
+"E": "solidariamente com Alfa, porque ambas têm interesse comum na situação que constitui o fato gerador."
+},
+"gabarito": "B",
+"comentario": "Correta a B. Pelo art. 133 do CTN, o adquirente que continua a exploração, sob a mesma ou outra razão social, responde integralmente se o alienante cessar a atividade. Responde subsidiariamente se o alienante prosseguir ou iniciar, dentro de seis meses da alienação, nova atividade no mesmo ou em outro ramo.",
+"fonte": "CTN, art. 133, I e II, e § 1º"
+},
+{
+"uid": "0eb1c3a790a59745",
+"materia": "Direito Tributário e Previdenciário",
+"assunto": "Responsabilidade de terceiros",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Uma sociedade limitada deixou de recolher tributo regularmente declarado. Dois anos depois, oficial de justiça certificou que ela não funcionava mais no domicílio fiscal, sem comunicação aos órgãos competentes. Segundo a jurisprudência sumulada do Superior Tribunal de Justiça, o redirecionamento da execução fiscal ao sócio-gerente",
+"alternativas": {
+"A": "é legítimo pelo simples inadimplemento do tributo, que constitui infração à lei.",
+"B": "é legítimo em razão da presunção de dissolução irregular, e não pelo simples inadimplemento do tributo.",
+"C": "é ilegítimo, porque a sociedade limitada tem personalidade distinta da de seus sócios em qualquer circunstância.",
+"D": "é ilegítimo, porque a presunção de dissolução irregular exige condenação penal do sócio.",
+"E": "é legítimo em relação a qualquer sócio, mesmo sem poderes de gestão, em razão da presunção de dissolução irregular."
+},
+"gabarito": "B",
+"comentario": "Correta a B. Súmula 430: o inadimplemento da obrigação tributária pela sociedade não gera, por si só, a responsabilidade solidária do sócio-gerente. Súmula 435: presume-se dissolvida irregularmente a empresa que deixa de funcionar no seu domicílio fiscal sem comunicação, o que legitima o redirecionamento ao sócio-gerente.",
+"fonte": "CTN, art. 135, III; STJ, Súmulas 430 e 435"
+},
+{
+"uid": "157f6d8cc532008d",
+"materia": "Direito Tributário e Previdenciário",
+"assunto": "Lançamento e decadência",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Uma empresa não declarou nem recolheu tributo sujeito a lançamento por homologação, relativo a fato gerador ocorrido em março de 2020. Não houve qualquer medida preparatória do lançamento. A autoridade fiscal notificou a empresa do lançamento de ofício em novembro de 2025. O crédito foi constituído",
+"alternativas": {
+"A": "dentro do prazo, porque aos cinco anos da homologação tácita somam-se mais cinco para o lançamento de ofício.",
+"B": "fora do prazo, porque os cinco anos são contados da ocorrência do fato gerador.",
+"C": "fora do prazo, porque, sem pagamento, os cinco anos são contados do vencimento do tributo.",
+"D": "dentro do prazo, porque o prazo só começa quando a autoridade toma ciência da omissão.",
+"E": "dentro do prazo, porque os cinco anos são contados do primeiro dia do exercício de 2021."
+},
+"gabarito": "E",
+"comentario": "Correta a E. Sem pagamento e sem declaração, aplica-se o art. 173, I (Súmula 555 do STJ): o prazo começa em 01/01/2021 e termina em 31/12/2025. Se tivesse havido pagamento parcial, sem dolo, fraude ou simulação, valeria o art. 150, § 4º, contado do fato gerador, e o prazo teria acabado em março de 2025, regra que a LC nº 236/2026 deixou expressa no § 6º do art. 150. A tese dos \"cinco mais cinco\" está superada.",
+"fonte": "CTN, arts. 150, § 4º, e 173, I; STJ, Súmula 555"
+},
+{
+"uid": "1f11aff706dc8556",
+"materia": "Direito Tributário e Previdenciário",
+"assunto": "Constituição do crédito e prescrição",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Contribuinte entregou, em 20 de maio de 2022, declaração reconhecendo débito vencido em 25 de abril do mesmo ano, e não o pagou. Conforme a legislação e a jurisprudência do Superior Tribunal de Justiça,",
+"alternativas": {
+"A": "o crédito foi constituído pela entrega da declaração, a prescrição começou em 20 de maio de 2022 e não se interrompe por ato extrajudicial.",
+"B": "o crédito foi constituído pela entrega da declaração, a prescrição começou em 20 de maio de 2022 e pode ser interrompida pelo protesto extrajudicial.",
+"C": "o crédito foi constituído pela inscrição em dívida ativa, que também é o termo inicial da prescrição.",
+"D": "o crédito depende de lançamento de ofício, e corre prazo de decadência desde a entrega da declaração.",
+"E": "o crédito foi constituído pela entrega da declaração, a prescrição começou em 25 de abril de 2022 e só se interrompe pela citação do devedor."
+},
+"gabarito": "B",
+"comentario": "Correta a B. Súmula 436 do STJ: a entrega de declaração que reconhece débito constitui o crédito, dispensada outra providência do Fisco. A prescrição corre do vencimento ou da entrega da declaração, o que for posterior. A LC nº 208/2024 incluiu o protesto extrajudicial entre as causas de interrupção do art. 174 do CTN, ao lado do despacho que ordena a citação, e a LC nº 236/2026 acrescentou outras, como a instituição da arbitragem tributária.",
+"fonte": "CTN, art. 174, parágrafo único, I e II (LC nº 208/2024); STJ, Súmula 436"
+},
+{
+"uid": "994984a29f479043",
+"materia": "Direito Tributário e Previdenciário",
+"assunto": "Suspensão, extinção e exclusão do crédito",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "média",
+"enunciado": "Considere os seguintes institutos:\n\nI. Depósito do montante integral.\nII. Dação em pagamento em bens imóveis, na forma e nas condições da lei.\nIII. Anistia.\n\nEm relação ao crédito tributário, eles são, respectivamente, causas de",
+"alternativas": {
+"A": "suspensão da exigibilidade, extinção e exclusão.",
+"B": "suspensão da exigibilidade, exclusão e extinção.",
+"C": "extinção, extinção e exclusão.",
+"D": "suspensão da exigibilidade, extinção e extinção.",
+"E": "exclusão, suspensão da exigibilidade e extinção."
+},
+"gabarito": "A",
+"comentario": "Correta a A. Depósito do montante integral suspende a exigibilidade (art. 151, II); o que extingue é a sua conversão em renda (art. 156, VI). Dação em pagamento em bens imóveis extingue (art. 156, XI). Anistia, assim como a isenção, exclui o crédito (art. 175). A remissão, que perdoa o crédito, é que o extingue.",
+"fonte": "CTN, arts. 151, II, 156, VI e XI, e 175, II"
+},
+{
+"uid": "f5ae22bc0bd078af",
+"materia": "Direito Tributário e Previdenciário",
+"assunto": "Responsabilidade por infrações – denúncia espontânea",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Uma empresa declarou corretamente um tributo sujeito a lançamento por homologação e o pagou por inteiro, com juros, vinte dias depois do vencimento, antes de qualquer procedimento fiscal. Pretende afastar a multa de mora com fundamento na denúncia espontânea. Conforme a jurisprudência sumulada do Superior Tribunal de Justiça, a pretensão",
+"alternativas": {
+"A": "não procede, porque a denúncia espontânea exige também o pagamento da multa de mora.",
+"B": "procede, porque a denúncia espontânea exclui a multa de mora, mas não a multa de ofício.",
+"C": "não procede, porque o benefício não alcança tributo já declarado e pago em atraso.",
+"D": "não procede, porque a denúncia espontânea só alcança o descumprimento de obrigação acessória.",
+"E": "procede, porque o pagamento integral antes de procedimento fiscal exclui a responsabilidade pela infração."
+},
+"gabarito": "C",
+"comentario": "Correta a C. Súmula 360 do STJ: a denúncia espontânea não se aplica aos tributos sujeitos a lançamento por homologação regularmente declarados, mas pagos a destempo. A declaração já constituiu o crédito, e nada há a denunciar. Atenção à mudança recente: a LC nº 236/2026 passou a dizer no próprio art. 138 que a denúncia espontânea exclui a responsabilidade \"inclusive em relação à multa de mora\". Isso vale quando ela é cabível, isto é, para débito ainda não declarado e pago com juros antes de procedimento fiscal.",
+"fonte": "CTN, art. 138 (redação da LC nº 236/2026); STJ, Súmula 360"
+},
+{
+"uid": "b1f5419878332974",
+"materia": "Direito Tributário e Previdenciário",
+"assunto": "Compensação e pagamento indevido",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Contribuinte ajuizou ação para reconhecer que recolheu tributo indevidamente e, antes do trânsito em julgado da sentença favorável, quer compensar o valor com débitos próprios. De acordo com o Código Tributário Nacional, a compensação nessa situação é",
+"alternativas": {
+"A": "vedada, porque depende do trânsito em julgado da decisão judicial que reconheceu o indébito.",
+"B": "permitida, desde que o contribuinte ofereça garantia no valor do débito compensado.",
+"C": "permitida, porque o Código exige trânsito em julgado apenas para a restituição em dinheiro.",
+"D": "permitida, desde que a sentença tenha sido confirmada em segunda instância.",
+"E": "vedada, porque o indébito reconhecido em juízo só pode ser recebido por precatório."
+},
+"gabarito": "A",
+"comentario": "Correta a A. O art. 170-A do CTN veda a compensação mediante o aproveitamento de tributo objeto de contestação judicial antes do trânsito em julgado da decisão. Após o trânsito, o contribuinte pode escolher entre precatório e compensação (Súmula 461 do STJ).",
+"fonte": "CTN, art. 170-A; STJ, Súmula 461"
+},
+{
+"uid": "c7afc9e4817bb86b",
+"materia": "Direito Tributário e Previdenciário",
+"assunto": "Sigilo fiscal",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Conforme o Código Tributário Nacional, NÃO é vedada a divulgação, pela Fazenda Pública, de informações relativas a",
+"alternativas": {
+"A": "natureza e estado dos negócios do sujeito passivo, conhecidos durante a fiscalização.",
+"B": "rendimentos informados pelo contribuinte em declaração de ajuste anual.",
+"C": "movimentação bancária do contribuinte recebida das instituições financeiras.",
+"D": "situação econômica de terceiros, obtida em diligência no estabelecimento do contribuinte.",
+"E": "inscrições na Dívida Ativa da Fazenda Pública."
+},
+"gabarito": "E",
+"comentario": "Correta a E. O caput do art. 198 protege a situação econômica ou financeira do sujeito passivo ou de terceiros e a natureza e o estado de seus negócios. O § 3º ressalva as representações fiscais para fins penais, as inscrições em dívida ativa, o parcelamento ou a moratória e os incentivos, renúncias, benefícios ou imunidades de pessoas jurídicas.",
+"fonte": "CTN, art. 198, caput e § 3º"
+},
+{
+"uid": "33a8a0529b50cd46",
+"materia": "Direito Tributário e Previdenciário",
+"assunto": "Processo administrativo fiscal – prazo de impugnação",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Contribuinte foi intimado de auto de infração relativo a tributo federal em 30/11/2026, segunda-feira. Considere como não úteis apenas os sábados e os domingos e despreze eventual ausência de expediente. Conforme o Decreto nº 70.235/1972, com a redação atual, o último dia para apresentar a impugnação é",
+"alternativas": {
+"A": "30/12/2026.",
+"B": "20/01/2027.",
+"C": "11/02/2027.",
+"D": "28/01/2027.",
+"E": "28/12/2026."
+},
+"gabarito": "D",
+"comentario": "Correta a D. A LC nº 227/2026 mudou o prazo de 30 dias corridos para 20 dias úteis (art. 15), hoje previsto também no art. 208-D do CTN, e suspendeu os prazos processuais de 20 de dezembro a 20 de janeiro, inclusive (art. 5º-A). Contam-se 14 dias úteis de 1º a 18/12. Retomada a contagem em 21/01/2027, os 6 dias restantes terminam em 28/01/2027. A resposta 28/12/2026 esquece a suspensão e 30/12/2026 usa a regra antiga.",
+"fonte": "Decreto nº 70.235/1972, arts. 5º, 5º-A e 15 (LC nº 227/2026); CTN, art. 208-D (LC nº 236/2026)"
+},
+{
+"uid": "23c06cc0ed0fcd6f",
+"materia": "Direito Tributário e Previdenciário",
+"assunto": "Código de Defesa do Contribuinte – devedor contumaz",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Segundo a Lei Complementar nº 225/2026, no âmbito federal, a qualificação de um sujeito passivo como devedor contumaz pressupõe inadimplência substancial, reiterada e injustificada. A inadimplência é substancial quando há créditos tributários em situação irregular",
+"alternativas": {
+"A": "de valor igual ou superior a R$ 15 milhões, qualquer que seja o patrimônio conhecido do devedor.",
+"B": "de valor superior a 30% do patrimônio conhecido do devedor, qualquer que seja o montante.",
+"C": "de qualquer valor, desde que mantidos por doze meses consecutivos e inscritos em dívida ativa.",
+"D": "de valor igual ou superior a R$ 15 milhões e equivalentes a mais de 100% do patrimônio conhecido do devedor.",
+"E": "de valor igual ou superior a R$ 15 milhões ou equivalentes a mais de 100% do patrimônio conhecido do devedor, alternativamente."
+},
+"gabarito": "D",
+"comentario": "Correta a D. Os dois critérios são cumulativos: valor igual ou superior a R$ 15 milhões e superior a 100% do patrimônio conhecido (art. 11, § 2º, I). A reiteração exige irregularidade em pelo menos quatro períodos de apuração consecutivos ou seis alternados, em doze meses. O contribuinte é notificado e tem 30 dias para regularizar, demonstrar patrimônio ou se defender (art. 12).",
+"fonte": "Lei Complementar nº 225/2026, arts. 11 e 12"
+},
+{
+"uid": "35edaf29673f62bb",
+"materia": "Direito Tributário e Previdenciário",
+"assunto": "Segurados obrigatórios do RGPS",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "média",
+"enunciado": "Marina ocupa exclusivamente cargo em comissão, declarado em lei de livre nomeação e exoneração, em autarquia federal. Para a previdência social, ela é segurada",
+"alternativas": {
+"A": "obrigatória do Regime Geral, na categoria de contribuinte individual.",
+"B": "obrigatória do Regime Geral, na categoria de empregada.",
+"C": "obrigatória do Regime Geral, na categoria de trabalhadora avulsa.",
+"D": "obrigatória do regime próprio dos servidores da União.",
+"E": "facultativa do Regime Geral, enquanto durar a investidura."
+},
+"gabarito": "B",
+"comentario": "Correta a B. O art. 40, § 13, da CF vincula ao RGPS o agente público ocupante, exclusivamente, de cargo em comissão. A Lei nº 8.212/1991 (art. 12, I, g) o enquadra como empregado. O regime próprio é reservado aos servidores titulares de cargo efetivo.",
+"fonte": "CF, art. 40, § 13; Lei nº 8.212/1991, art. 12, I, g"
+},
+{
+"uid": "078f2156f4b88b0f",
+"materia": "Direito Tributário e Previdenciário",
+"assunto": "Salário de contribuição",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Assinale a parcela que NÃO integra o salário de contribuição do segurado empregado.",
+"alternativas": {
+"A": "Comissões sobre vendas pagas mensalmente ao empregado.",
+"B": "Horas extras prestadas com habitualidade, acrescidas do respectivo adicional.",
+"C": "Gratificação natalina, exceto para o cálculo do valor de benefício.",
+"D": "Prêmio pago por desempenho superior ao ordinariamente esperado.",
+"E": "Adicional noturno pago em caráter não eventual."
+},
+"gabarito": "D",
+"comentario": "Correta a D. Prêmios e abonos foram excluídos pelo art. 28, § 9º, z, da Lei nº 8.212/1991, incluído pela Lei nº 13.467/2017. O conceito de prêmio está no art. 457, § 4º, da CLT. Horas extras, adicional noturno e comissões são remuneração, e a gratificação natalina integra o salário de contribuição, embora não entre no cálculo do benefício (art. 28, § 7º).",
+"fonte": "Lei nº 8.212/1991, art. 28, I e §§ 7º e 9º, z; CLT, art. 457, § 4º"
+},
+{
+"uid": "5c3ee8e987a5bb4c",
+"materia": "Direito Tributário e Previdenciário",
+"assunto": "Qualidade de segurado – período de graça",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Paulo foi empregado por 14 anos, sem interrupção que acarretasse perda da qualidade de segurado, até ser demitido sem justa causa. Comprovou a situação de desemprego pelo registro no órgão próprio e não voltou a contribuir. O período em que mantém a qualidade de segurado, independentemente de contribuições, é de até",
+"alternativas": {
+"A": "24 meses.",
+"B": "12 meses.",
+"C": "36 meses.",
+"D": "18 meses.",
+"E": "48 meses."
+},
+"gabarito": "C",
+"comentario": "Correta a C. A regra é de 12 meses após a cessação das contribuições (art. 15, II). Há acréscimo de 12 meses para quem já pagou mais de 120 contribuições mensais sem perda da qualidade (§ 1º) e de outros 12 para o desempregado que comprove a situação (§ 2º): 12 + 12 + 12 = 36. Paulo tem 168 contribuições.",
+"fonte": "Lei nº 8.213/1991, art. 15, II e §§ 1º e 2º"
+},
+{
+"uid": "9a792ba87f0c3e5f",
+"materia": "Direito Tributário e Previdenciário",
+"assunto": "Período de carência",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "média",
+"enunciado": "Lucas começou a trabalhar como empregado e, no segundo mês de contribuição, sofreu acidente doméstico, em um domingo, que o incapacitou temporariamente por noventa dias. Quanto ao auxílio por incapacidade temporária, Lucas",
+"alternativas": {
+"A": "tem direito ao benefício, porque a carência nunca é exigida para benefícios por incapacidade.",
+"B": "tem direito ao benefício somente depois de completar seis contribuições mensais.",
+"C": "não tem direito ao benefício, porque não completou a carência de doze contribuições mensais.",
+"D": "não tem direito ao benefício, porque a dispensa de carência se restringe ao acidente de trabalho.",
+"E": "tem direito ao benefício, porque o acidente de qualquer natureza dispensa a carência."
+},
+"gabarito": "E",
+"comentario": "Correta a E. A carência do auxílio por incapacidade temporária é de 12 contribuições (art. 25, I), mas é dispensada em caso de acidente de qualquer natureza ou causa, de doença profissional ou do trabalho e de doenças especificadas em lista (art. 26, II). O acidente não precisa ter relação com o trabalho.",
+"fonte": "Lei nº 8.213/1991, arts. 25, I, e 26, II"
+},
+{
+"uid": "01cf02423edf1d9c",
+"materia": "Direito Tributário e Previdenciário",
+"assunto": "Decadência das contribuições previdenciárias",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "média",
+"enunciado": "Os arts. 45 e 46 da Lei nº 8.212/1991 previam prazo de dez anos para constituir e cobrar créditos da seguridade social. Sobre esses prazos, é correto afirmar que",
+"alternativas": {
+"A": "são constitucionais, porque as contribuições previdenciárias não têm natureza tributária.",
+"B": "são inconstitucionais apenas quanto à decadência, e permanece válido o prazo de dez anos para a cobrança.",
+"C": "são constitucionais, porque a seguridade social tem regime de custeio próprio.",
+"D": "são inconstitucionais, porque a matéria é reservada a lei complementar, e valem os prazos do CTN.",
+"E": "são inconstitucionais, porque a Constituição fixa diretamente o prazo de cinco anos para as contribuições."
+},
+"gabarito": "D",
+"comentario": "Correta a D. Súmula Vinculante 8: são inconstitucionais os arts. 45 e 46 da Lei nº 8.212/1991. As contribuições são tributos, e o art. 146, III, b, da CF reserva a lei complementar as normas gerais sobre prescrição e decadência. Aplicam-se os arts. 173 e 174 do CTN. O prazo está no Código, não na Constituição.",
+"fonte": "CF, art. 146, III, b; STF, Súmula Vinculante 8"
+},
+{
+"uid": "62cc811a5cfcc606",
+"materia": "Direito Tributário e Previdenciário",
+"assunto": "Cessão de mão de obra – retenção",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Uma empresa contratou serviços de vigilância, executados mediante cessão de mão de obra. A contratada não está sujeita a nenhum regime especial de contribuição. Em relação à contribuição previdenciária, a empresa contratante deve",
+"alternativas": {
+"A": "reter 20% do valor bruto da nota fiscal ou fatura e recolher a importância em nome próprio.",
+"B": "reter 11% do valor bruto da nota fiscal ou fatura e recolher a importância em nome da empresa cedente da mão de obra.",
+"C": "fiscalizar o recolhimento pela contratada, sem reter valores, com responsabilidade solidária em caso de inadimplência.",
+"D": "recolher a contribuição patronal sobre os salários dos trabalhadores cedidos, que passam a ser seus empregados para fins previdenciários.",
+"E": "reter 11% da remuneração dos trabalhadores cedidos e recolher a importância em nome de cada um deles."
+},
+"gabarito": "B",
+"comentario": "Correta a B. O art. 31 da Lei nº 8.212/1991, na redação da Lei nº 11.933/2009, manda o contratante reter 11% do valor bruto da nota fiscal ou fatura e recolher em nome da cedente, que pode compensar o valor. Desde a Lei nº 9.711/1998, essa retenção substituiu a antiga solidariedade nos serviços por cessão de mão de obra.",
+"fonte": "Lei nº 8.212/1991, art. 31"
+},
+{
+"uid": "9706e25aebc977c8",
+"materia": "Direito Tributário e Previdenciário",
+"assunto": "Financiamento da seguridade social – anterioridade",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Duas leis federais foram publicadas em 10 de agosto de 2026. A primeira aumentou a alíquota de uma contribuição para a seguridade social. A segunda antecipou o prazo de recolhimento da mesma contribuição. Quanto ao momento a partir do qual podem ser exigidas,",
+"alternativas": {
+"A": "a primeira pode ser exigida de imediato e a segunda observa noventa dias da publicação.",
+"B": "ambas observam noventa dias da publicação, ainda em 2026.",
+"C": "a primeira observa noventa dias da publicação e a segunda não se sujeita a prazo.",
+"D": "ambas só podem ser exigidas a partir de 1º de janeiro de 2027.",
+"E": "a primeira só pode ser exigida em 2027 e a segunda observa noventa dias da publicação."
+},
+"gabarito": "C",
+"comentario": "Correta a C. As contribuições para a seguridade social seguem só a anterioridade nonagesimal (art. 195, § 6º, da CF) e podem ser exigidas no mesmo exercício. A mudança do prazo de recolhimento não institui nem modifica a contribuição, e a Súmula Vinculante 50 afasta a anterioridade nesse caso.",
+"fonte": "CF, art. 195, § 6º; STF, Súmula Vinculante 50"
+},
+{
+"uid": "ef2cfcc772451465",
+"materia": "Direito Tributário e Previdenciário",
+"assunto": "Dependentes",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "média",
+"enunciado": "Um segurado do Regime Geral faleceu e deixou companheira, um filho de 12 anos e a mãe, que comprovadamente dependia dele economicamente. De acordo com a Lei nº 8.213/1991, têm direito à pensão por morte",
+"alternativas": {
+"A": "a companheira e o filho, porque dependentes da primeira classe excluem a mãe.",
+"B": "apenas o filho, porque o descendente menor tem preferência sobre os demais dependentes.",
+"C": "a companheira, com exclusão do filho, que só a sucede quando cessar a cota dela.",
+"D": "a companheira, o filho e a mãe, em partes iguais, porque a dependência econômica da mãe foi comprovada.",
+"E": "a companheira e o filho, desde que ambos comprovem dependência econômica."
+},
+"gabarito": "A",
+"comentario": "Correta a A. Companheira e filho menor de 21 anos são da primeira classe (art. 16, I) e têm dependência econômica presumida (§ 4º). Os pais são da segunda classe e precisam comprová-la, mas a existência de dependente de uma classe exclui os das seguintes (§ 1º). Na mesma classe, concorrem em igualdade (art. 77).",
+"fonte": "Lei nº 8.213/1991, arts. 16, I e §§ 1º e 4º, e 77"
+},
+{
+"uid": "ccf62682a5fad9c8",
+"materia": "Legislação Tributária",
+"assunto": "IRPF – redução mensal do imposto",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Desde janeiro de 2026, o imposto mensal sobre a renda das pessoas físicas sofre redução. Para rendimentos tributáveis de R$ 5.000,01 a R$ 7.350,00, a redução equivale a R$ 978,62 menos o produto de 0,133145 pelos rendimentos tributáveis sujeitos à incidência mensal. Um empregado recebeu R$ 6.000,00 de rendimentos tributáveis no mês, e o imposto calculado pela tabela é superior à redução. O valor da redução é de",
+"alternativas": {
+"A": "R$ 0,00",
+"B": "R$ 312,89",
+"C": "R$ 179,75",
+"D": "R$ 180,00",
+"E": "R$ 798,87"
+},
+"gabarito": "C",
+"comentario": "Correta a C. 978,62 − 0,133145 × 6.000 = 978,62 − 798,87 = R$ 179,75. O valor de R$ 312,89 é o teto da redução para quem recebe até R$ 5.000,00, faixa em que o imposto é zerado. Acima de R$ 7.350,00 não há redução.",
+"fonte": "Lei nº 9.250/1995, art. 3º-A (incluído pela Lei nº 15.270/2025)"
+},
+{
+"uid": "ad3a09ec00701fdc",
+"materia": "Legislação Tributária",
+"assunto": "IRPF – lucros e dividendos",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Em agosto de 2026, uma pessoa jurídica pagou R$ 80.000,00 de lucros, apurados em 2026, a um único sócio, pessoa física residente no Brasil. Não houve outros pagamentos no mês. A retenção do imposto sobre a renda na fonte é de",
+"alternativas": {
+"A": "zero, porque lucros e dividendos pagos a residentes no País são isentos.",
+"B": "R$ 8.000,00, porque a alíquota de 10% incide sobre o total pago quando este ultrapassa R$ 50.000,00 no mês.",
+"C": "R$ 12.000,00, porque a alíquota aplicável aos lucros distribuídos é de 15%.",
+"D": "R$ 3.000,00, porque a alíquota de 10% incide apenas sobre o que exceder R$ 50.000,00 no mês.",
+"E": "zero, porque a tributação só ocorre na declaração anual, se os rendimentos ultrapassarem R$ 600.000,00."
+},
+"gabarito": "B",
+"comentario": "Correta a B. A Lei nº 15.270/2025 sujeita à retenção de 10% o total de lucros e dividendos pagos no mês por uma mesma pessoa jurídica a uma mesma pessoa física residente, quando superior a R$ 50.000,00. A base é o total, sem deduções, e não o excedente. Lucros de resultados até 2025, aprovados até 31/12/2025 e pagos nos termos da aprovação, ficam fora.",
+"fonte": "Lei nº 9.250/1995, art. 6º-A (incluído pela Lei nº 15.270/2025)"
+},
+{
+"uid": "870cc4c1363c64ac",
+"materia": "Legislação Tributária",
+"assunto": "IRPF – tributação mínima de altas rendas",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Na tributação mínima anual das pessoas físicas, para rendimentos superiores a R$ 600.000,00 e inferiores a R$ 1.200.000,00, a alíquota percentual cresce linearmente de zero a 10%. Para um contribuinte com rendimentos de R$ 900.000,00 na base dessa tributação, a alíquota é de",
+"alternativas": {
+"A": "5%, e do valor apurado se deduz, entre outros, o imposto devido na declaração de ajuste.",
+"B": "3%, e o valor apurado se soma ao imposto devido na declaração de ajuste, sem deduções.",
+"C": "5%, e o valor apurado se soma ao imposto devido na declaração de ajuste, sem deduções.",
+"D": "10%, e do valor apurado se deduz, entre outros, o imposto devido na declaração de ajuste.",
+"E": "7,5%, e do valor apurado se deduz, entre outros, o imposto devido na declaração de ajuste."
+},
+"gabarito": "A",
+"comentario": "Correta a A. A alíquota é (rendimentos ÷ 60.000) − 10 = 900.000 ÷ 60.000 − 10 = 5%. Trata-se de um mínimo: deduzem-se o imposto devido na declaração, o retido na fonte sobre rendimentos incluídos na base e a antecipação sobre dividendos, entre outros. Só há pagamento se sobrar diferença.",
+"fonte": "Lei nº 9.250/1995, art. 16-A (incluído pela Lei nº 15.270/2025)"
+},
+{
+"uid": "751a94fda7d86e13",
+"materia": "Legislação Tributária",
+"assunto": "IRPF – recolhimento mensal obrigatório",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "média",
+"enunciado": "Uma médica autônoma, residente no Brasil, recebeu em um mês: R$ 9.000,00 de pacientes pessoas físicas; R$ 7.000,00 de um hospital, pessoa jurídica; e R$ 4.000,00 de aluguel pago por pessoa física. Sujeitam-se ao recolhimento mensal obrigatório (carnê-leão) os rendimentos de",
+"alternativas": {
+"A": "R$ 7.000,00, pois são pagos por pessoa jurídica.",
+"B": "R$ 20.000,00, pois todos são rendimentos do trabalho e do capital.",
+"C": "R$ 16.000,00, pois o aluguel tem tributação exclusiva.",
+"D": "R$ 9.000,00, pois o carnê-leão alcança apenas o trabalho não assalariado.",
+"E": "R$ 13.000,00, pagos por pessoas físicas."
+},
+"gabarito": "E",
+"comentario": "Correta a E. O carnê-leão alcança rendimentos recebidos de outras pessoas físicas, ou de fontes no exterior, sem retenção no Brasil: honorários (9.000) e aluguel (4.000). O que o hospital pagou sofre retenção na fonte pela pessoa jurídica.",
+"fonte": "Lei nº 7.713/1988, art. 8º; Decreto nº 9.580/2018 (RIR), art. 118"
+},
+{
+"uid": "4b60cb7f7d4b75bf",
+"materia": "Legislação Tributária",
+"assunto": "IRPJ – obrigatoriedade do lucro real",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "média",
+"enunciado": "Está obrigada à apuração do IRPJ pelo lucro real a pessoa jurídica que",
+"alternativas": {
+"A": "apurou prejuízo contábil no trimestre anterior, qualquer que seja a atividade.",
+"B": "teve rendimentos ou ganhos de capital oriundos do exterior, qualquer que seja a receita.",
+"C": "presta serviços de natureza intelectual, com receita bruta de R$ 10 milhões.",
+"D": "teve, no ano-calendário anterior, receita bruta de R$ 60 milhões, sem outra condição especial.",
+"E": "tem sócio pessoa jurídica domiciliado no País, qualquer que seja a receita bruta anual."
+},
+"gabarito": "B",
+"comentario": "Correta a B. O art. 14 da Lei nº 9.718/1998 obriga ao lucro real, entre outras, a empresa com receita total superior a R$ 78 milhões no ano anterior, as instituições financeiras, as que tiverem lucros, rendimentos ou ganhos de capital do exterior, as que usufruam de benefícios de isenção ou redução do imposto e as de factoring. As demais situações não obrigam.",
+"fonte": "Lei nº 9.718/1998, art. 14, I a III"
+},
+{
+"uid": "8648a3a71ee8ec79",
+"materia": "Legislação Tributária",
+"assunto": "IRPJ – lucro presumido",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Uma empresa tributada pelo lucro presumido, com receita bruta anual inferior a R$ 5 milhões, teve no trimestre: R$ 600.000 de receita com revenda de mercadorias, R$ 300.000 de receita com prestação de serviços em geral e R$ 20.000 de ganho de capital. Os percentuais de presunção são de 8% e 32%, respectivamente. O IRPJ devido no trimestre, com o adicional, é de",
+"alternativas": {
+"A": "R$ 24.600",
+"B": "R$ 39.000",
+"C": "R$ 30.000",
+"D": "R$ 35.000",
+"E": "R$ 41.000"
+},
+"gabarito": "D",
+"comentario": "Correta a D. Base: 8% × 600.000 + 32% × 300.000 + 20.000 = 48.000 + 96.000 + 20.000 = R$ 164.000. O ganho de capital entra integralmente, sem percentual de presunção. Imposto: 15% × 164.000 = 24.600. Adicional: 10% × (164.000 − 60.000) = 10.400. Total: R$ 35.000. O limite do adicional é de R$ 20.000 por mês, ou seja, R$ 60.000 no trimestre.",
+"fonte": "Lei nº 9.249/1995, arts. 3º, § 1º, e 15; Lei nº 9.430/1996, art. 25"
+},
+{
+"uid": "eb284e79d3fb0fb1",
+"materia": "Legislação Tributária",
+"assunto": "IRPJ – lucro arbitrado",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "média",
+"enunciado": "Durante a fiscalização, verificou-se que uma empresa optante pelo lucro presumido, intimada mais de uma vez, não apresentou os livros comerciais e fiscais nem o livro Caixa. A autoridade fiscal deve",
+"alternativas": {
+"A": "arbitrar o lucro, método de apuração da base de cálculo que não tem caráter de penalidade.",
+"B": "excluir a empresa do lucro presumido e enquadrá-la no Simples Nacional.",
+"C": "apurar o imposto pelo lucro real, com base nos extratos bancários.",
+"D": "manter o lucro presumido e aplicar apenas multa por descumprimento de obrigação acessória.",
+"E": "arbitrar o lucro, como penalidade pela omissão, sem aplicar multa de ofício."
+},
+"gabarito": "A",
+"comentario": "Correta a A. A falta de apresentação da escrituração exigida, ou do livro Caixa no lucro presumido, é hipótese de arbitramento. O arbitramento é uma forma de determinar a base de cálculo quando não há elementos confiáveis; não é sanção e, por isso, não afasta a multa de ofício.",
+"fonte": "Lei nº 8.981/1995, art. 47, III; Decreto nº 9.580/2018 (RIR), art. 603"
+},
+{
+"uid": "0c9f3e86d9c7ec22",
+"materia": "Legislação Tributária",
+"assunto": "CSLL – compensação da base negativa",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Uma empresa comercial, tributada pelo lucro real, apurou no período resultado ajustado de R$ 1.000.000, antes da compensação de base de cálculo negativa da CSLL. O saldo de bases negativas de períodos anteriores é de R$ 500.000. A alíquota aplicável é de 9%. O menor valor de CSLL devido no período é de",
+"alternativas": {
+"A": "R$ 63.000",
+"B": "R$ 105.000",
+"C": "R$ 76.500",
+"D": "R$ 45.000",
+"E": "R$ 90.000"
+},
+"gabarito": "A",
+"comentario": "Correta a A. A compensação está limitada a 30% do resultado ajustado: 30% × 1.000.000 = 300.000, embora o saldo seja maior. Base: 700.000. CSLL: 9% × 700.000 = R$ 63.000. O saldo de R$ 200.000 pode ser usado depois, sem prazo. Compensar os R$ 500.000 inteiros é o erro comum.",
+"fonte": "Lei nº 9.065/1995, art. 16; Lei nº 7.689/1988, art. 3º"
+},
+{
+"uid": "d7c329aa04eb29a3",
+"materia": "Legislação Tributária",
+"assunto": "PIS/Pasep e COFINS – regime não cumulativo",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "média",
+"enunciado": "Em um mês de 2026, uma empresa sujeita ao regime não cumulativo teve receita de R$ 1.000.000 com venda de mercadorias e comprou, de pessoas jurídicas contribuintes no País, R$ 600.000 em mercadorias para revenda, valores já sem ICMS. As alíquotas são de 1,65% para o PIS/Pasep e de 7,6% para a COFINS, e não há outros créditos. O total das duas contribuições a pagar é de",
+"alternativas": {
+"A": "R$ 14.600",
+"B": "R$ 36.500",
+"C": "R$ 92.500",
+"D": "R$ 37.000",
+"E": "R$ 55.500"
+},
+"gabarito": "D",
+"comentario": "Correta a D. Débitos: 9,25% × 1.000.000 = 92.500. Créditos: 9,25% × 600.000 = 55.500. A pagar: R$ 37.000. A alíquota de 3,65% é a do regime cumulativo, que não admite créditos.",
+"fonte": "Leis nº 10.637/2002 e nº 10.833/2003, arts. 1º a 3º"
+},
+{
+"uid": "0abfeffc46fb7afb",
+"materia": "Legislação Tributária",
+"assunto": "PIS/Pasep e COFINS – base de cálculo",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Quanto ao ICMS na apuração do PIS/Pasep e da COFINS no regime não cumulativo, relativa a fatos geradores de 2026, é correto afirmar que o ICMS",
+"alternativas": {
+"A": "integra a base de cálculo dos débitos, porque compõe o preço da mercadoria e, portanto, o faturamento.",
+"B": "efetivamente recolhido ao Estado é excluído da base de cálculo dos débitos, e o ICMS incidente na aquisição gera crédito dessas contribuições.",
+"C": "destacado na nota fiscal é excluído da base de cálculo dos débitos, e o ICMS incidente na aquisição gera crédito dessas contribuições.",
+"D": "destacado na nota fiscal é excluído da base de cálculo dos débitos somente para quem ajuizou ação até o julgamento do tema pelo Supremo Tribunal Federal.",
+"E": "destacado na nota fiscal é excluído da base de cálculo dos débitos, e o ICMS incidente na aquisição não gera crédito dessas contribuições."
+},
+"gabarito": "E",
+"comentario": "Correta a E. No Tema 69, o STF decidiu que o ICMS não compõe a base das contribuições e esclareceu, nos embargos, que é o ICMS destacado. A Lei nº 14.592/2023 positivou a exclusão e também retirou do crédito o ICMS incidente na aquisição. A data da ação só importa para a modulação do passado.",
+"fonte": "Leis nº 10.637/2002 e nº 10.833/2003, arts. 1º, § 3º, e 3º, § 2º (Lei nº 14.592/2023); STF, Tema 69"
+},
+{
+"uid": "1a8465be0adb3b73",
+"materia": "Legislação Tributária",
+"assunto": "IPI – fato gerador e equiparação",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Uma empresa importou produtos industrializados prontos, pagou o IPI no desembaraço aduaneiro e os revendeu no mercado interno sem qualquer modificação. De acordo com a jurisprudência do Superior Tribunal de Justiça e do Supremo Tribunal Federal, na revenda",
+"alternativas": {
+"A": "não incide IPI, porque a nova cobrança configuraria bitributação.",
+"B": "não incide IPI, porque a ausência de industrialização no País afasta o fato gerador.",
+"C": "incide IPI, com direito a crédito do imposto pago no desembaraço.",
+"D": "incide IPI, vedado o crédito do imposto pago no desembaraço aduaneiro.",
+"E": "incide IPI somente se o importador também for fabricante de produto similar."
+},
+"gabarito": "C",
+"comentario": "Correta a C. O STJ (Tema 912) e o STF (Tema 906) reconheceram a incidência na saída do estabelecimento importador, equiparado a industrial pelo art. 4º, I, da Lei nº 4.502/1964. São fatos geradores distintos: o desembaraço e a saída. A não cumulatividade assegura o crédito do que foi pago no desembaraço.",
+"fonte": "CTN, arts. 46, 49 e 51; STJ, Tema 912; STF, Tema 906"
+},
+{
+"uid": "f81531fcca6567ba",
+"materia": "Legislação Tributária",
+"assunto": "IOF – operações de mútuo",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "média",
+"enunciado": "Uma indústria emprestou dinheiro a uma empresa coligada, com prazo de seis meses, sem a participação de instituição financeira. Quanto ao IOF, a operação",
+"alternativas": {
+"A": "sujeita-se ao imposto, e a mutuária é responsável pela cobrança e pelo recolhimento.",
+"B": "não se sujeita ao imposto, porque as empresas pertencem ao mesmo grupo econômico.",
+"C": "sujeita-se ao imposto, e a mutuante é responsável pela cobrança e pelo recolhimento.",
+"D": "sujeita-se ao imposto somente se houver cobrança de juros acima da taxa de mercado.",
+"E": "não se sujeita ao imposto, que incide apenas sobre operações realizadas por instituições financeiras."
+},
+"gabarito": "C",
+"comentario": "Correta a C. O art. 13 da Lei nº 9.779/1999 sujeita ao IOF os mútuos de recursos financeiros entre pessoas jurídicas ou entre pessoa jurídica e pessoa física, segundo as normas aplicáveis às instituições financeiras. O responsável é a pessoa jurídica que concede o crédito (§ 2º). O STF confirmou a constitucionalidade no Tema 104.",
+"fonte": "Lei nº 9.779/1999, art. 13; STF, Tema 104"
+},
+{
+"uid": "3933ea9100b822f9",
+"materia": "Legislação Tributária",
+"assunto": "ITR – imunidade e fiscalização",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Um agricultor possui um único imóvel, rural, com 90 hectares, localizado em município do Acre, na Amazônia Ocidental, e o explora sozinho com a família. O município firmou convênio com a União para fiscalizar e cobrar o ITR. Nessas condições, o imóvel",
+"alternativas": {
+"A": "é imune ao ITR, por ser pequena gleba rural explorada por proprietário que não possui outro imóvel.",
+"B": "é tributado pelo ITR, com a totalidade da arrecadação destinada ao município conveniado.",
+"C": "é imune ao ITR, porque o convênio com o município afasta a incidência do imposto federal.",
+"D": "é tributado pelo ITR, porque a imunidade se restringe a glebas de até 30 hectares em todo o País.",
+"E": "é isento do ITR somente se o município, que passou a ter a competência tributária, editar lei nesse sentido."
+},
+"gabarito": "A",
+"comentario": "Correta a A. A CF (art. 153, § 4º, II) imuniza as pequenas glebas rurais, definidas em lei, quando exploradas pelo proprietário que não possua outro imóvel. O limite da Lei nº 9.393/1996 é de 100 hectares na Amazônia Ocidental e no Pantanal, de 50 no Polígono das Secas e na Amazônia Oriental e de 30 nos demais municípios. O convênio transfere fiscalização e cobrança, não a competência para legislar.",
+"fonte": "CF, art. 153, § 4º, II e III; Lei nº 9.393/1996, art. 2º"
+},
+{
+"uid": "2d510964869f6f95",
+"materia": "Legislação Tributária",
+"assunto": "IRPJ – preços de transferência",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Uma empresa brasileira vende produtos a sua controladora no exterior por preço inferior ao que empresas independentes praticariam em condições comparáveis. De acordo com a Lei nº 14.596/2023, para apurar a base de cálculo do IRPJ e da CSLL,",
+"alternativas": {
+"A": "desconsidera-se a venda, que passa a ser tratada como distribuição disfarçada de lucros sujeita a multa.",
+"B": "ajusta-se o resultado aos termos que seriam estabelecidos entre partes não relacionadas em transações comparáveis.",
+"C": "mantém-se o preço contratado, porque a operação foi registrada em contrato e tem substância econômica.",
+"D": "adota-se o maior preço já praticado pela empresa com qualquer cliente, no mercado interno ou externo.",
+"E": "aplicam-se margens fixas de lucro definidas em lei para cada setor econômico, sem análise de comparabilidade."
+},
+"gabarito": "B",
+"comentario": "Correta a B. A lei adotou o princípio arm's length, alinhado à OCDE: termos e condições da transação controlada devem ser os que partes não relacionadas estabeleceriam em transações comparáveis (art. 2º). O antigo sistema de margens fixas da Lei nº 9.430/1996 foi substituído pela análise de comparabilidade e pelo método mais apropriado. Se a base foi reduzida, faz-se o ajuste.",
+"fonte": "Lei nº 14.596/2023, arts. 2º, 9º a 11 e 17"
+},
+{
+"uid": "eeb6bf044290f190",
+"materia": "Legislação Tributária",
+"assunto": "CIDE-Combustíveis",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Quanto à contribuição de intervenção no domínio econômico incidente sobre combustíveis, a Constituição estabelece que a alíquota",
+"alternativas": {
+"A": "pode ser reduzida e restabelecida por ato do Poder Executivo, observada a anterioridade anual.",
+"B": "pode ser majorada livremente por ato do Poder Executivo, acima do limite previsto em lei.",
+"C": "deve ser uniforme para todos os produtos, vedada a diferenciação por uso.",
+"D": "só pode ser reduzida ou restabelecida por lei complementar, observada a anterioridade anual.",
+"E": "pode ser reduzida e restabelecida por ato do Poder Executivo, sem observância da anterioridade anual."
+},
+"gabarito": "E",
+"comentario": "Correta a E. O art. 177, § 4º, I, permite alíquota diferenciada por produto ou uso e admite que ato do Executivo a reduza e a restabeleça, afastado o art. 150, III, b (anterioridade anual). O restabelecimento só pode ir até o patamar fixado em lei.",
+"fonte": "CF, art. 177, § 4º, I"
+},
+{
+"uid": "9197e156c6ab74bd",
+"materia": "Legislação Tributária",
+"assunto": "CBS – hipóteses de incidência",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Conforme a Lei Complementar nº 214/2025, considere as operações:\n\nI. Fornecimento gratuito, por contribuinte a sócio que é seu administrador, para uso pessoal, de bem cuja aquisição permitiu a apropriação de crédito.\nII. Transferência de mercadorias entre estabelecimentos do mesmo contribuinte, com emissão do documento fiscal eletrônico.\nIII. Salário pago a empregado pelo serviço prestado.\n\nHá incidência da Contribuição Social sobre Bens e Serviços (CBS)",
+"alternativas": {
+"A": "apenas em II e III.",
+"B": "apenas em I e II.",
+"C": "apenas em II.",
+"D": "apenas em I.",
+"E": "em I, II e III."
+},
+"gabarito": "D",
+"comentario": "Correta a D. A regra é a incidência sobre operações onerosas (art. 4º), mas o art. 5º alcança o fornecimento não oneroso ou abaixo do valor de mercado a partes relacionadas e a pessoas como sócios e administradores. O art. 6º afasta a incidência na transferência entre estabelecimentos do mesmo contribuinte e no serviço prestado por empregado em razão do vínculo.",
+"fonte": "Lei Complementar nº 214/2025, arts. 4º a 6º"
+},
+{
+"uid": "e216d753f245d69f",
+"materia": "Legislação Tributária",
+"assunto": "CBS – extinção dos débitos",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Sobre o recolhimento da Contribuição Social sobre Bens e Serviços (CBS) na liquidação financeira da operação (split payment), previsto na Lei Complementar nº 214/2025, é correto afirmar que",
+"alternativas": {
+"A": "o recolhimento é feito integralmente na primeira parcela, quando o pagamento for parcelado.",
+"B": "o prestador de serviço de pagamento assume a condição de contribuinte da CBS incidente na operação.",
+"C": "o prestador de serviço de pagamento segrega e recolhe o tributo, sem se tornar responsável por ele.",
+"D": "o fornecedor fica dispensado do saldo que não tiver sido recolhido pelo prestador de serviço de pagamento.",
+"E": "é a única modalidade de extinção do débito admitida para operações entre contribuintes."
+},
+"gabarito": "C",
+"comentario": "Correta a C. O art. 27 lista cinco modalidades: compensação com créditos, pagamento pelo contribuinte, recolhimento na liquidação financeira, recolhimento pelo adquirente e pagamento pelo responsável. No split payment, o prestador de pagamento apenas segrega e recolhe; no parcelado, o recolhimento é proporcional a cada parcela; e o fornecedor continua responsável pelo saldo (art. 34).",
+"fonte": "Lei Complementar nº 214/2025, arts. 27 e 31 a 34"
+},
+{
+"uid": "db516a127ef590c2",
+"materia": "Legislação Tributária",
+"assunto": "CBS – não cumulatividade",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Uma empresa do regime regular apropriou créditos da Contribuição Social sobre Bens e Serviços (CBS) nas aquisições e, em seguida, realizou saídas internas de duas naturezas: parte sujeita a alíquota zero e parte isenta. Quanto aos créditos relativos às aquisições, a Lei Complementar nº 214/2025 determina que",
+"alternativas": {
+"A": "sejam anulados, proporcionalmente, os vinculados às duas espécies de saída.",
+"B": "sejam convertidos em crédito presumido, a ser transferido ao adquirente.",
+"C": "sejam mantidos os vinculados às saídas isentas e anulados, proporcionalmente, os vinculados às saídas com alíquota zero.",
+"D": "sejam mantidos os vinculados às saídas com alíquota zero e anulados, proporcionalmente, os vinculados às saídas isentas.",
+"E": "sejam mantidos os vinculados às duas espécies de saída, por força da não cumulatividade plena."
+},
+"gabarito": "D",
+"comentario": "Correta a D. Pelo art. 51, a imunidade e a isenção acarretam a anulação dos créditos das operações anteriores, na proporção das saídas, ressalvadas as exportações e outras exceções. Pelo art. 52, na alíquota zero os créditos são mantidos. Em nenhum dos casos o adquirente se credita (art. 49).",
+"fonte": "Lei Complementar nº 214/2025, arts. 49, 51 e 52"
+},
+{
+"uid": "2124ab131c085515",
+"materia": "Legislação Tributária",
+"assunto": "CBS – ressarcimento",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Contribuinte habilitado em programa de conformidade da administração tributária pediu ressarcimento do saldo a recuperar da Contribuição Social sobre Bens e Serviços (CBS), formado por créditos da aquisição de bens do ativo imobilizado. Não há procedimento de fiscalização. De acordo com a Lei Complementar nº 214/2025, o prazo máximo para a apreciação do pedido é de",
+"alternativas": {
+"A": "30 dias, e a falta de manifestação no prazo acarreta o indeferimento tácito do pedido.",
+"B": "360 dias, e a falta de manifestação no prazo acarreta o ressarcimento nos 15 dias seguintes.",
+"C": "180 dias, e a falta de manifestação no prazo acarreta o indeferimento tácito do pedido.",
+"D": "60 dias, e a falta de manifestação no prazo acarreta o ressarcimento nos 15 dias seguintes.",
+"E": "30 dias, e a falta de manifestação no prazo acarreta o ressarcimento nos 15 dias seguintes."
+},
+"gabarito": "E",
+"comentario": "Correta a E. Para pedidos que se enquadram no art. 40, como os de créditos de ativo imobilizado, o prazo é de 30 dias se o contribuinte participa de programa de conformidade e de 60 dias se não participa. Nos demais casos, é de 180 dias (art. 39). Sem manifestação, o crédito é ressarcido nos 15 dias seguintes. O limite de 360 dias refere-se à fiscalização, quando instaurada.",
+"fonte": "Lei Complementar nº 214/2025, arts. 39 e 40"
+},
+{
+"uid": "d74de5a6e1d5c702",
+"materia": "Legislação Tributária",
+"assunto": "Imposto Seletivo",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Sobre o imposto incidente sobre bens e serviços prejudiciais à saúde ou ao meio ambiente (Imposto Seletivo), a Constituição da República dispõe que ele",
+"alternativas": {
+"A": "alcança as exportações e as operações com energia elétrica, em razão da finalidade extrafiscal.",
+"B": "incide uma única vez, não integra a sua própria base de cálculo e não alcança as exportações.",
+"C": "é não cumulativo, com compensação do que for devido em cada operação com o montante cobrado nas anteriores.",
+"D": "tem alíquotas fixadas por resolução do Senado Federal, com base em proposta do Poder Executivo.",
+"E": "incide uma única vez sobre o bem ou serviço e não pode ter o mesmo fato gerador de outros tributos."
+},
+"gabarito": "B",
+"comentario": "Correta a B. O art. 153, § 6º, da CF prevê que o imposto não incide sobre exportações nem sobre energia elétrica e telecomunicações, incide uma única vez, não integra a própria base, integra a base do ICMS, do ISS, do IBS e da CBS, pode ter o mesmo fato gerador e a mesma base de outros tributos e tem alíquotas fixadas em lei ordinária.",
+"fonte": "CF, art. 153, VIII e § 6º (EC nº 132/2023)"
+},
+{
+"uid": "114385c7b24b02de",
+"materia": "Legislação Tributária",
+"assunto": "Simples Nacional – exclusão por excesso de receita",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Empresa de pequeno porte optante pelo Simples Nacional, em atividade desde 2020, ultrapassou em setembro de 2026 o limite de receita bruta anual de R$ 4,8 milhões e encerrou o mês com excesso de 25% sobre esse limite. Não houve outra causa de exclusão. Os efeitos da exclusão ocorrem a partir de",
+"alternativas": {
+"A": "janeiro de 2026, com efeito retroativo ao início do ano-calendário.",
+"B": "setembro de 2026, mês em que o limite foi ultrapassado.",
+"C": "janeiro de 2027, porque o excesso de receita só produz efeitos no ano-calendário seguinte.",
+"D": "janeiro de 2027, desde que a exclusão seja declarada de ofício pela Receita Federal.",
+"E": "outubro de 2026, mês seguinte àquele em que o excesso ultrapassou 20% do limite."
+},
+"gabarito": "E",
+"comentario": "Correta a E. Se o excesso não supera 20% do limite, os efeitos começam no ano-calendário seguinte. Se supera, começam no mês subsequente ao do excesso (art. 3º, §§ 9º e 9º-A, e art. 31 da LC nº 123/2006). A retroação ao início só se aplica a empresa em início de atividade, no ano da abertura.",
+"fonte": "Lei Complementar nº 123/2006, arts. 3º, §§ 9º e 9º-A, e 31"
+},
+{
+"uid": "3a0072d42911ab7d",
+"materia": "Legislação Tributária",
+"assunto": "Simples Nacional – abrangência",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "média",
+"enunciado": "Uma microempresa optante pelo Simples Nacional importou mercadorias para revenda. O recolhimento mensal pelo documento único de arrecadação NÃO abrange",
+"alternativas": {
+"A": "o Imposto de Importação, devido conforme a legislação aplicável às demais pessoas jurídicas.",
+"B": "a Contribuição Patronal Previdenciária relativa à atividade de comércio.",
+"C": "o ICMS devido pela microempresa na revenda interna das mercadorias, dentro do sublimite.",
+"D": "a Contribuição Social sobre o Lucro Líquido apurada sobre a receita de revenda.",
+"E": "o Imposto sobre a Renda da Pessoa Jurídica apurado sobre a receita de revenda."
+},
+"gabarito": "A",
+"comentario": "Correta a A. O art. 13 da LC nº 123/2006 inclui no recolhimento único o IRPJ, a CSLL, a contribuição patronal (com exceção de certas atividades de serviços), o ICMS e outros. O § 1º mantém fora, entre outros, o Imposto de Importação, o de Exportação, o ITR, o IOF e os tributos devidos na importação.",
+"fonte": "Lei Complementar nº 123/2006, art. 13, caput e § 1º"
+},
+{
+"uid": "4568dc1617e44ded",
+"materia": "Legislação Aduaneira",
+"assunto": "Território aduaneiro",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "média",
+"enunciado": "Para fins de controle aduaneiro, o Regulamento Aduaneiro divide o território aduaneiro em zona primária e zona secundária. Integra a zona primária",
+"alternativas": {
+"A": "as águas territoriais, em toda a sua extensão.",
+"B": "o estabelecimento industrial habilitado a regime aduaneiro especial.",
+"C": "a área terrestre ou aquática nos portos alfandegados.",
+"D": "o recinto alfandegado de porto seco localizado no interior do País.",
+"E": "o espaço aéreo correspondente ao território nacional."
+},
+"gabarito": "C",
+"comentario": "Correta a C. A zona primária compreende a área nos portos alfandegados, a área terrestre nos aeroportos alfandegados e a área terrestre adjacente aos pontos de fronteira alfandegados. A secundária é a parte restante do território aduaneiro, nela incluídas as águas territoriais e o espaço aéreo. O porto seco fica na zona secundária.",
+"fonte": "Decreto nº 6.759/2009 (Regulamento Aduaneiro), arts. 2º e 3º"
+},
+{
+"uid": "e393104fe4d4a752",
+"materia": "Legislação Aduaneira",
+"assunto": "Despacho de importação – canais de conferência",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "média",
+"enunciado": "Uma declaração de importação foi selecionada para o canal amarelo. Nesse caso, o procedimento consiste em",
+"alternativas": {
+"A": "exame documental e verificação física da mercadoria, antes do desembaraço.",
+"B": "exame documental e, se nada irregular for constatado, desembaraço sem verificação física.",
+"C": "exame documental, verificação física e procedimento especial para apurar elementos indiciários de fraude.",
+"D": "desembaraço automático da mercadoria, dispensados o exame documental e a verificação física.",
+"E": "verificação física da mercadoria, dispensado o exame documental."
+},
+"gabarito": "B",
+"comentario": "Correta a B. No verde, o desembaraço é automático. No amarelo, há exame documental, e o desembaraço ocorre sem verificação da mercadoria se nada irregular for encontrado. No vermelho, há exame documental e verificação física. No cinza, acrescenta-se procedimento de controle para apurar indícios de fraude.",
+"fonte": "Instrução Normativa SRF nº 680/2006, art. 21"
+},
+{
+"uid": "daccebfdca43fba9",
+"materia": "Legislação Aduaneira",
+"assunto": "Valor aduaneiro",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Uma empresa importou mercadoria por via marítima. O valor da transação, na condição FOB, foi de US$ 100.000. Houve ainda gastos equivalentes a US$ 12.000 de frete internacional, US$ 1.000 de seguro internacional, US$ 3.000 de capatazia no porto brasileiro de destino, destacados do custo de transporte, e US$ 5.000 de frete do porto até a fábrica. Conforme o Regulamento Aduaneiro, com a redação atual, o valor aduaneiro é de",
+"alternativas": {
+"A": "US$ 112.000",
+"B": "US$ 121.000",
+"C": "US$ 113.000",
+"D": "US$ 100.000",
+"E": "US$ 116.000"
+},
+"gabarito": "C",
+"comentario": "Correta a C. Integram o valor aduaneiro o transporte e o seguro até o porto alfandegado de descarga: 100.000 + 12.000 + 1.000 = US$ 113.000. O transporte interno posterior à importação fica fora. Quanto à capatazia, o STJ decidira que ela integrava o valor (Tema 1014), mas o Decreto nº 11.090/2022 excluiu os gastos incorridos no território nacional e destacados do custo de transporte.",
+"fonte": "Acordo de Valoração Aduaneira, arts. 1 e 8; Decreto nº 6.759/2009, art. 77 (redação do Decreto nº 11.090/2022)"
+},
+{
+"uid": "19c978236e31ade4",
+"materia": "Legislação Aduaneira",
+"assunto": "Tributos na importação – cálculo",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "média",
+"enunciado": "Uma mercadoria tem valor aduaneiro de R$ 200.000. As alíquotas são de 14% para o Imposto de Importação e de 10% para o IPI vinculado à importação. A soma dos dois impostos é de",
+"alternativas": {
+"A": "R$ 46.000",
+"B": "R$ 48.000",
+"C": "R$ 22.800",
+"D": "R$ 50.800",
+"E": "R$ 54.720"
+},
+"gabarito": "D",
+"comentario": "Correta a D. II: 14% × 200.000 = 28.000. A base do IPI na importação é o valor aduaneiro acrescido do II e dos encargos cambiais: 10% × 228.000 = 22.800. Total: R$ 50.800. Aplicar as duas alíquotas sobre a mesma base (48.000) é o erro mais comum.",
+"fonte": "CTN, arts. 20 e 47, I; Decreto nº 6.759/2009, arts. 75 e 239"
+},
+{
+"uid": "5a7219597b36ba9f",
+"materia": "Legislação Aduaneira",
+"assunto": "Imposto de Importação – fato gerador",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Uma mercadoria estrangeira entrou no território aduaneiro em 10 de março. A declaração de importação para consumo foi registrada em 25 de março, e o desembaraço ocorreu em 30 de março. Para o cálculo do Imposto de Importação, considera-se ocorrido o fato gerador em",
+"alternativas": {
+"A": "10 de março, data em que se fixa a alíquota, ainda que o pagamento ocorra depois.",
+"B": "10 de março, data da entrada da mercadoria no território aduaneiro.",
+"C": "30 de março, data do desembaraço aduaneiro.",
+"D": "25 de março, data do registro da declaração de importação.",
+"E": "30 de março, data em que a mercadoria é entregue ao importador."
+},
+"gabarito": "D",
+"comentario": "Correta a D. O fato gerador é a entrada no território aduaneiro (aspecto material), mas, para o cálculo do imposto, considera-se ocorrido na data do registro da declaração de importação da mercadoria submetida a despacho para consumo (aspecto temporal). A alíquota e o câmbio são os dessa data. O desembaraço é o fato gerador do IPI vinculado.",
+"fonte": "Decreto-Lei nº 37/1966, art. 23; Decreto nº 6.759/2009, arts. 72 e 73"
+},
+{
+"uid": "32bd3fb80776fc4c",
+"materia": "Legislação Aduaneira",
+"assunto": "Bagagem – Regime de Tributação Especial",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "média",
+"enunciado": "Um viajante residente no Brasil chegou do exterior por via aérea com bagagem acompanhada que inclui bens tributáveis no valor global de US$ 1.600,00. O limite de isenção para a via aérea é de US$ 1.000,00, e as quantidades respeitam os limites. Pelo Regime de Tributação Especial, o imposto de importação devido, em dólares, é de",
+"alternativas": {
+"A": "US$ 300",
+"B": "US$ 880",
+"C": "US$ 960",
+"D": "US$ 800",
+"E": "US$ 600"
+},
+"gabarito": "A",
+"comentario": "Correta a A. O RTE cobra só o Imposto de Importação, à alíquota de 50% sobre o que exceder o limite de isenção: 50% × (1.600 − 1.000) = US$ 300. Há isenção dos demais tributos sobre a bagagem.",
+"fonte": "Decreto nº 6.759/2009, arts. 101, 102 e 157"
+},
+{
+"uid": "415d385bec99bd75",
+"materia": "Legislação Aduaneira",
+"assunto": "Admissão temporária para utilização econômica",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Uma empresa submeteu equipamento estrangeiro ao regime de admissão temporária para utilização econômica, por 18 meses. Os tributos federais que seriam devidos na importação definitiva somam R$ 400.000. Sem considerar hipóteses de dispensa ou de suspensão total, os tributos devidos pelo período de permanência são de",
+"alternativas": {
+"A": "R$ 300.000",
+"B": "R$ 0",
+"C": "R$ 72.000",
+"D": "R$ 400.000",
+"E": "R$ 36.000"
+},
+"gabarito": "C",
+"comentario": "Correta a C. Na utilização econômica, os tributos são pagos proporcionalmente ao tempo de permanência, à razão de 1% ao mês, ou fração, sobre o montante originalmente devido: 18 × 1% × 400.000 = R$ 72.000. O restante fica com o pagamento suspenso.",
+"fonte": "Lei nº 9.430/1996, art. 79; Decreto nº 6.759/2009, art. 373"
+},
+{
+"uid": "8088a0b96bbfacfd",
+"materia": "Legislação Aduaneira",
+"assunto": "Trânsito aduaneiro",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "média",
+"enunciado": "Mercadoria importada descarregada em Santos seguirá, sob controle aduaneiro, até um porto seco em Goiás, onde será submetida a despacho para consumo. Durante o transporte, com base no regime de trânsito aduaneiro,",
+"alternativas": {
+"A": "a mercadoria é considerada nacionalizada, o que dispensa novo despacho no destino.",
+"B": "a mercadoria fica isenta dos tributos, que só voltam a ser exigidos se houver desvio de rota.",
+"C": "os tributos são recolhidos em Santos e devolvidos se a mercadoria não for nacionalizada em Goiás.",
+"D": "o pagamento dos tributos fica suspenso, e a responsabilidade pela mercadoria é exclusiva da fiscalização aduaneira.",
+"E": "o pagamento dos tributos fica suspenso, e o transportador responde pela chegada da mercadoria ao destino."
+},
+"gabarito": "E",
+"comentario": "Correta a E. O trânsito permite o transporte de mercadoria, sob controle aduaneiro, de um ponto a outro do território aduaneiro, com suspensão do pagamento de tributos. As obrigações são constituídas em termo de responsabilidade, e o transportador e o beneficiário respondem pelo cumprimento. O despacho para consumo ocorre no destino.",
+"fonte": "Decreto nº 6.759/2009, arts. 315 a 319 e 337 a 340"
+},
+{
+"uid": "62cace951a773991",
+"materia": "Legislação Aduaneira",
+"assunto": "Entreposto aduaneiro",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Quanto ao regime especial de entreposto aduaneiro na importação, é correto afirmar que a mercadoria",
+"alternativas": {
+"A": "pode permanecer armazenada por até um ano, prorrogável, em regra, até dois anos.",
+"B": "deve ser submetida a despacho para consumo em até noventa dias, sem possibilidade de prorrogação.",
+"C": "pode permanecer armazenada por tempo indeterminado, desde que os tributos sejam pagos na admissão.",
+"D": "deve ter cobertura cambial, vedada a admissão de mercadoria consignada.",
+"E": "não pode ser reexportada, porque o regime se destina exclusivamente ao mercado interno."
+},
+"gabarito": "A",
+"comentario": "Correta a A. O regime permite armazenar mercadoria estrangeira em recinto alfandegado de uso público com suspensão do pagamento dos tributos. O prazo é de até um ano, prorrogável por período não superior, no total, a dois anos e, em situações especiais, a três. Admite mercadoria sem cobertura cambial, e o despacho para consumo e a reexportação estão entre as formas de extinção.",
+"fonte": "Decreto nº 6.759/2009, arts. 404, 408 e 409"
+},
+{
+"uid": "1fbd6986844fb1b8",
+"materia": "Legislação Aduaneira",
+"assunto": "Drawback",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Uma indústria importou insumos com pagamento dos tributos, usou-os na fabricação de produto já exportado e agora quer importar insumos equivalentes, em quantidade e qualidade, para repor o estoque, sem pagar os tributos. A modalidade de drawback adequada é",
+"alternativas": {
+"A": "a isenção, que desonera a reposição de mercadoria empregada em produto já exportado.",
+"B": "a suspensão, que desonera a importação de mercadoria a ser empregada em produto a exportar.",
+"C": "a restituição, que devolve os tributos pagos na reposição dos insumos.",
+"D": "a suspensão, que se aplica mesmo depois da exportação do produto final.",
+"E": "o Recof, que isenta os insumos de produtos exportados."
+},
+"gabarito": "A",
+"comentario": "Correta a A. Na suspensão, o benefício vem antes: importa-se para industrializar e exportar. Na isenção, a exportação já ocorreu e repõe-se a mercadoria equivalente. Na restituição, devolvem-se os tributos pagos na importação de mercadoria exportada após beneficiamento. O Recof é outro regime, com controle informatizado e suspensão de tributos.",
+"fonte": "Decreto nº 6.759/2009, art. 383; Decreto-Lei nº 37/1966, art. 78"
+},
+{
+"uid": "e727600808faff41",
+"materia": "Legislação Aduaneira",
+"assunto": "Zona Franca de Manaus",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "média",
+"enunciado": "A entrada de mercadorias estrangeiras na Zona Franca de Manaus, destinadas a consumo interno ou industrialização na área, é beneficiada com isenção do Imposto de Importação e do IPI. Estão excluídos desse benefício, entre outros,",
+"alternativas": {
+"A": "máquinas para a indústria pesqueira, fumo e bebidas alcoólicas.",
+"B": "insumos para industrialização, automóveis de passageiros e fumo.",
+"C": "bens destinados à agropecuária, armas e munições.",
+"D": "bens destinados a estocagem para reexportação e bebidas alcoólicas.",
+"E": "armas e munições, fumo, bebidas alcoólicas e automóveis de passageiros."
+},
+"gabarito": "E",
+"comentario": "Correta a E. O art. 3º, § 1º, do Decreto-Lei nº 288/1967 exclui da isenção armas e munições, fumo, bebidas alcoólicas, automóveis de passageiros e produtos de perfumaria ou toucador, com ressalvas. Industrialização, pesca, agropecuária e estocagem para reexportação são destinações beneficiadas pelo caput.",
+"fonte": "Decreto-Lei nº 288/1967, art. 3º, caput e § 1º; Decreto nº 6.759/2009, art. 505"
+},
+{
+"uid": "f30ccde6cd84c21b",
+"materia": "Legislação Aduaneira",
+"assunto": "Abandono de mercadoria",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "média",
+"enunciado": "Mercadoria importada foi descarregada e depositada em recinto alfandegado de zona primária. O importador não registrou declaração nem adotou outra providência. A mercadoria é considerada abandonada pelo decurso do prazo de",
+"alternativas": {
+"A": "sessenta dias da descarga, o que configura dano ao Erário, punível com perdimento.",
+"B": "trinta dias da descarga, o que configura infração punível somente com multa.",
+"C": "cento e vinte dias da entrada no território aduaneiro, o que autoriza a devolução imediata ao exportador.",
+"D": "noventa dias da descarga, o que configura dano ao Erário, punível com perdimento.",
+"E": "noventa dias da descarga, o que transfere a propriedade ao depositário do recinto."
+},
+"gabarito": "D",
+"comentario": "Correta a D. O art. 642, I, a, do Regulamento Aduaneiro fixa noventa dias da descarga sem que tenha sido iniciado o despacho. O abandono pelo decurso do prazo é hipótese de dano ao Erário, sujeita à pena de perdimento (art. 23, II, do Decreto-Lei nº 1.455/1976), aplicada em processo próprio.",
+"fonte": "Decreto-Lei nº 1.455/1976, art. 23, II e § 1º; Decreto nº 6.759/2009, arts. 642 e 689, XXI"
+},
+{
+"uid": "8543c3eb40ededad",
+"materia": "Legislação Aduaneira",
+"assunto": "Interposição fraudulenta",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Em procedimento de fiscalização, apurou-se que uma importadora ocultou, mediante simulação, o real adquirente das mercadorias. Os bens já haviam sido vendidos e consumidos. A consequência prevista na legislação é",
+"alternativas": {
+"A": "a extinção da punibilidade, porque o perdimento recai sobre mercadoria que não existe mais.",
+"B": "a conversão da pena de perdimento em multa equivalente ao valor aduaneiro da mercadoria.",
+"C": "somente a cobrança dos tributos que deixaram de ser recolhidos, com juros de mora.",
+"D": "somente a declaração de inaptidão do CNPJ do real adquirente.",
+"E": "a aplicação exclusiva de multa de 10% do valor da operação ao real adquirente."
+},
+"gabarito": "B",
+"comentario": "Correta a B. A ocultação do real adquirente, mediante fraude ou simulação, é dano ao Erário (art. 23, V, do Decreto-Lei nº 1.455/1976), punível com perdimento. Se a mercadoria não for localizada, tiver sido consumida ou revendida, a pena é convertida em multa equivalente ao valor aduaneiro (§ 3º). A multa de 10% da Lei nº 11.488/2007 recai sobre quem cede o nome, não sobre o adquirente oculto.",
+"fonte": "Decreto-Lei nº 1.455/1976, art. 23, V e §§ 1º e 3º; Lei nº 11.488/2007, art. 33"
+},
+{
+"uid": "4ee41f9ddc865338",
+"materia": "Legislação Aduaneira",
+"assunto": "Denúncia espontânea em matéria aduaneira",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Depois do registro da declaração de importação e antes do desembaraço, com o despacho em curso, o importador comunicou à fiscalização que informara classificação fiscal incorreta e recolheu a diferença de tributos com juros. Quanto à denúncia espontânea, é correto afirmar que ela",
+"alternativas": {
+"A": "não se configura, porque o instituto não se aplica a penalidades administrativas em matéria aduaneira.",
+"B": "não se configura, porque foi apresentada no curso do despacho aduaneiro.",
+"C": "não se configura, porque depende do pagamento prévio da multa de ofício reduzida.",
+"D": "configura-se, porque a comunicação foi anterior à lavratura do auto de infração.",
+"E": "configura-se, porque a diferença de tributos foi recolhida com juros."
+},
+"gabarito": "B",
+"comentario": "Correta a B. O art. 102, § 1º, do Decreto-Lei nº 37/1966 afasta a espontaneidade quando a denúncia é apresentada no curso do despacho aduaneiro, até o desembaraço da mercadoria, ou após o início de outro procedimento fiscal. Desde a Lei nº 12.350/2010, o instituto alcança penalidades tributárias e administrativas, exceto as aplicáveis a mercadoria sujeita a perdimento (§ 2º).",
+"fonte": "Decreto-Lei nº 37/1966, art. 102, §§ 1º e 2º; Decreto nº 6.759/2009, art. 683"
+},
+{
+"uid": "ec4274178218f3e4",
+"materia": "Legislação Aduaneira",
+"assunto": "Imposto de Exportação",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Quanto ao Imposto de Exportação, é correto afirmar que",
+"alternativas": {
+"A": "o contribuinte é o adquirente estrangeiro, representado no País pelo transportador.",
+"B": "a alíquota pode ser alterada pelo Executivo, nos limites da lei, sem anterioridade.",
+"C": "a alíquota só pode ser alterada por lei, com observância da anterioridade nonagesimal.",
+"D": "a base de cálculo é o valor aduaneiro da mercadoria no país importador.",
+"E": "o fato gerador, para efeito de cálculo, considera-se ocorrido na data do embarque da mercadoria."
+},
+"gabarito": "B",
+"comentario": "Correta a B. O art. 153, § 1º, da CF permite ao Executivo alterar a alíquota nas condições e limites da lei, e o art. 150, § 1º, afasta as duas anterioridades. Para o cálculo, considera-se ocorrido o fato gerador na data do registro da exportação no Siscomex. A base é o preço normal da mercadoria, e o contribuinte é o exportador.",
+"fonte": "CF, arts. 150, § 1º, e 153, II e § 1º; Decreto-Lei nº 1.578/1977; Decreto nº 6.759/2009, arts. 213 a 217"
+},
+{
+"uid": "fe8e57147f138694",
+"materia": "Legislação Aduaneira",
+"assunto": "Transporte de mercadoria sujeita a perdimento",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Um ônibus de transporte de passageiros foi abordado com grande volume de mercadorias estrangeiras sem documentação, em bagagens sem identificação dos proprietários. Quanto ao transportador, a legislação prevê a aplicação de",
+"alternativas": {
+"A": "advertência, porque a responsabilidade pelas mercadorias é exclusiva dos passageiros.",
+"B": "multa, sem retenção do veículo, para não prejudicar o serviço público de transporte.",
+"C": "suspensão da habilitação do motorista, por decisão da autoridade aduaneira.",
+"D": "multa, com retenção do veículo até o recolhimento ou o deferimento do recurso.",
+"E": "perdimento imediato do veículo, independentemente de processo administrativo."
+},
+"gabarito": "D",
+"comentario": "Correta a D. O art. 75 da Lei nº 10.833/2003 pune com multa o transportador que levar mercadoria sujeita a perdimento sem identificação do proprietário ou possuidor, ou quando as características ou a quantidade evidenciem a irregularidade. O veículo fica retido até o recolhimento da multa ou o deferimento do recurso (§ 1º). O perdimento do veículo tem hipóteses próprias e exige processo.",
+"fonte": "Lei nº 10.833/2003, art. 75; Decreto nº 6.759/2009, art. 731"
+},
+{
+"uid": "45f87d3d91e19d10",
+"materia": "Legislação Aduaneira",
+"assunto": "AFRMM",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Quanto ao Adicional ao Frete para a Renovação da Marinha Mercante (AFRMM), considera-se ocorrido o fato gerador",
+"alternativas": {
+"A": "na emissão do conhecimento de embarque pelo transportador.",
+"B": "no registro da declaração de importação da mercadoria transportada.",
+"C": "no embarque da mercadoria no porto estrangeiro de origem.",
+"D": "no desembaraço aduaneiro da mercadoria transportada.",
+"E": "no início efetivo do descarregamento em porto brasileiro."
+},
+"gabarito": "E",
+"comentario": "Correta a E. A Lei nº 10.893/2004 define como fato gerador o início efetivo da operação de descarregamento da embarcação em porto brasileiro (art. 4º). A base de cálculo é a remuneração do transporte aquaviário (art. 5º), e o contribuinte é o consignatário constante do conhecimento de embarque (art. 10).",
+"fonte": "Lei nº 10.893/2004, arts. 4º, 5º e 10"
+},
+{
+"uid": "c400ca98595f6856",
+"materia": "Legislação Aduaneira",
+"assunto": "Operador Econômico Autorizado",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "média",
+"enunciado": "Sobre o Programa Brasileiro de Operador Econômico Autorizado (OEA), é correto afirmar que",
+"alternativas": {
+"A": "a adesão é voluntária, e a certificação reconhece o operador que comprova baixo grau de risco.",
+"B": "a certificação garante imunidade à seleção para conferência física ou documental.",
+"C": "a certificação é restrita a importadores e exportadores, excluídos os demais intervenientes da cadeia.",
+"D": "a adesão é obrigatória para importadores habilitados sem limite de operações.",
+"E": "a certificação dispensa o operador da escrituração fiscal das operações de comércio exterior."
+},
+"gabarito": "A",
+"comentario": "Correta a A. O programa, inspirado no Marco SAFE da OMA, é de adesão voluntária e tem modalidades voltadas à segurança e à conformidade. Podem participar também transportadores, depositários, agentes de carga e outros intervenientes. O benefício é a redução do percentual de seleção e a prioridade no processamento, não a exclusão do controle.",
+"fonte": "Lei Complementar nº 225/2026, art. 18; normas da RFB sobre o Programa OEA; Marco SAFE da OMA"
+},
+{
+"uid": "85332b8d78e94f71",
+"materia": "Legislação Aduaneira",
+"assunto": "Acordo sobre a Facilitação do Comércio",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "O Acordo sobre a Facilitação do Comércio, da Organização Mundial do Comércio, contém disposição que permite retirar a mercadoria antes da determinação final dos tributos devidos, desde que cumpridos os demais requisitos. Para proteger a arrecadação, o acordo admite que o país membro",
+"alternativas": {
+"A": "aplique a medida somente às exportações de países em desenvolvimento.",
+"B": "retenha metade da mercadoria até a conclusão do despacho aduaneiro.",
+"C": "exija garantia, limitada ao necessário para assegurar o pagamento.",
+"D": "exija o pagamento em dobro dos tributos, com devolução posterior da diferença.",
+"E": "condicione a liberação à renúncia do importador ao direito de recorrer."
+},
+"gabarito": "C",
+"comentario": "Correta a C. O art. 7, parágrafo 3, trata da separação entre a liberação e a determinação final de direitos aduaneiros, tributos e encargos. O membro pode exigir garantia, que não deve exceder o necessário e deve ser liberada quando não for mais exigida. O acordo ainda assegura o direito de recurso (art. 4).",
+"fonte": "Acordo sobre a Facilitação do Comércio (Decreto nº 9.326/2018), arts. 4 e 7.3"
+},
+{
+"uid": "cdb1537e00a16529",
+"materia": "Legislação Aduaneira",
+"assunto": "CBS na importação",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Na importação de bens materiais, conforme a Lei Complementar nº 214/2025, a base de cálculo da Contribuição Social sobre Bens e Serviços (CBS) é o valor aduaneiro acrescido, entre outros, do",
+"alternativas": {
+"A": "montante da própria CBS, calculada por dentro, e do Imposto de Importação.",
+"B": "Imposto Seletivo e do ICMS, sem a inclusão do Imposto de Importação.",
+"C": "Imposto de Importação e do IPI, sem a inclusão do Imposto Seletivo.",
+"D": "Imposto de Importação, do IPI e do ICMS incidentes na operação.",
+"E": "Imposto de Importação e do Imposto Seletivo, sem a inclusão do IPI e do ICMS."
+},
+"gabarito": "E",
+"comentario": "Correta a E. O art. 69 manda somar ao valor aduaneiro o Imposto de Importação, o Imposto Seletivo e outros encargos incidentes até a liberação, como a taxa do Siscomex, o AFRMM e a CIDE-Combustíveis. O § 2º exclui da base o IPI, o ICMS e o ISS. A CBS não integra a sua própria base.",
+"fonte": "Lei Complementar nº 214/2025, art. 69"
+},
+{
+"uid": "42e874480f54ff58",
+"materia": "Legislação Aduaneira",
+"assunto": "Regime de Tributação Unificada",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "O Regime de Tributação Unificada (RTU), instituído pela Lei nº 11.898/2009, permite a importação simplificada de mercadorias",
+"alternativas": {
+"A": "procedentes do Paraguai, por via terrestre, realizada por qualquer pessoa jurídica tributada pelo lucro real.",
+"B": "procedentes do Paraguai, por via terrestre, realizada por microempresa previamente habilitada e optante pelo Simples Nacional.",
+"C": "procedentes do Paraguai, inclusive armas, bebidas e cigarros, realizada por microempresa habilitada.",
+"D": "procedentes de qualquer país do Mercosul, por qualquer via, realizada por pessoa física residente em cidade de fronteira.",
+"E": "de qualquer origem, por remessa postal internacional, realizada por pessoa física ou jurídica."
+},
+"gabarito": "B",
+"comentario": "Correta a B. O RTU aplica-se à importação de mercadorias procedentes do Paraguai, por via terrestre, com pagamento unificado de tributos federais. Só pode optar a microempresa habilitada e optante pelo Simples Nacional. Armas, munições, bebidas, inclusive alcoólicas, cigarros, veículos, medicamentos, pneus e bens usados estão excluídos.",
+"fonte": "Lei nº 11.898/2009, arts. 1º a 3º e 7º"
+},
+{
+"uid": "fbc07ef7f74b7ff2",
+"materia": "Legislação Aduaneira",
+"assunto": "Extravio de mercadoria",
+"bloco": "Conhecimentos Específicos",
+"dificuldade": "difícil",
+"enunciado": "Na descarga de um navio, constatou-se a falta de volumes que constavam do manifesto de carga. O transportador não apresentou excludente de responsabilidade. Quanto aos tributos relativos às mercadorias extraviadas,",
+"alternativas": {
+"A": "não são exigíveis, cabendo somente multa por divergência de manifesto.",
+"B": "não são exigíveis, porque a mercadoria não chegou a ser submetida a despacho.",
+"C": "são exigíveis do transportador, por se presumir a entrada da mercadoria manifestada.",
+"D": "são exigíveis do importador, porque é ele o contribuinte do imposto.",
+"E": "são exigíveis do depositário, mesmo que a falta seja apurada antes da entrega dos volumes a ele."
+},
+"gabarito": "C",
+"comentario": "Correta a C. Considera-se entrada no território aduaneiro a mercadoria que conste como importada e cujo extravio tenha sido apurado pela autoridade aduaneira (art. 1º, § 2º, do Decreto-Lei nº 37/1966). O transportador responde pelo extravio constatado até a conclusão da descarga, e o depositário, pelo ocorrido sob a sua custódia. As excludentes, como caso fortuito e força maior, devem ser provadas.",
+"fonte": "Decreto-Lei nº 37/1966, arts. 1º, § 2º, 41 e 60; Decreto nº 6.759/2009, arts. 72, § 1º, e 660 a 664"
+}
+]
+}

@@ -102,11 +102,35 @@ export const questaoDoBanco = (r) => ({
   remoto: true,
 });
 
+// ---------- bancos de questões prontos da plataforma ----------
+// Lotes inéditos publicados com o site (public/dados), gerados em ferramentas/. Só são baixados por quem
+// acompanha o concurso correspondente. Para publicar outro lote, basta acrescentar o arquivo à lista.
+const LOTES = [{ concurso: /receita federal/i, arquivos: ['/dados/questoes-rfb-1.json'] }];
+async function questoesDosLotes(concursos) {
+  const out = [];
+  for (const l of LOTES) {
+    const meus = concursos.filter((c) => l.concurso.test(`${c.nome} ${c.orgao}`)).map((c) => c.id);
+    if (!meus.length) continue;
+    for (const url of l.arquivos) {
+      try {
+        const r = await fetch(url);
+        if (!r.ok) continue;
+        const j = await r.json();
+        out.push(...j.questoes.map((q) => ({ anulada: false, espelho: '', cargos: null, fase: null, area: null, ano: null, ...q, concursos: meus, banca: j.banca, origem: j.origem, formato: j.formato, concursoRef: j.concursoRef, criadoPor: null, criadoEm: null, remoto: true, lote: j.lote })));
+      } catch {
+        /* sem o lote, o restante do banco continua funcionando */
+      }
+    }
+  }
+  return out;
+}
+
 // ---------- leitura ----------
 export async function carregarBanco() {
   if (!supabase) {
     const b = lerLocal();
-    return { concursos: b.concursos.map(concursoDoBanco), questoes: b.questoes.map(questaoDoBanco) };
+    const locais = b.concursos.map(concursoDoBanco);
+    return { concursos: locais, questoes: [...b.questoes.map(questaoDoBanco), ...(await questoesDosLotes(locais))] };
   }
   const { data: cs, error: e1 } = await supabase.from('concursos').select('*').order('criado_em');
   if (e1) throw e1;
@@ -117,7 +141,8 @@ export async function carregarBanco() {
     qs.push(...data);
     if (data.length < 1000) break;
   }
-  return { concursos: cs.map(concursoDoBanco), questoes: qs.map(questaoDoBanco) };
+  const concursos = cs.map(concursoDoBanco);
+  return { concursos, questoes: [...qs.map(questaoDoBanco), ...(await questoesDosLotes(concursos))] };
 }
 
 // ---------- concursos ----------

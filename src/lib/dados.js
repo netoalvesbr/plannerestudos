@@ -92,6 +92,8 @@ export function questoesDo(concursoId, cargo, fase, { unificado, area = null } =
     if (q.anulada) return false;
     const proprio = q.concursos.includes(concursoId);
     if (proprio) {
+      // lote pronto da plataforma: só as matérias do cargo escolhido
+      if (q.lote) return nomes.has(chave(q.materia));
       if (q.remoto) return (!fase || !q.fase || q.fase === fase) && (!area || !q.area || q.area === area);
       return nomes.has(chave(q.materia));
     }
