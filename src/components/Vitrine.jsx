@@ -2,6 +2,7 @@
 // Tudo aqui descreve o que a plataforma realmente faz: nada de depoimento, número de alunos
 // ou promessa de aprovação. Se um recurso sair do ar, tire a linha dele daqui também.
 
+import InstalarApp from './InstalarApp.jsx';
 import Rodape from './Rodape.jsx';
 import { CONTATO, DIAS_TESTE, PLANO_PERIODO, PLANO_PRECO } from '../data/config.js';
 
@@ -109,6 +110,7 @@ export default function Vitrine({ aoCriarConta, aoEntrar }) {
               Testar grátis por {PLANO.diasTeste} dias
             </button>
             <button className="vt-btn vt-btn-contorno vt-btn-grande" onClick={aoEntrar}>Já tenho conta</button>
+            <InstalarApp className="vt-btn vt-btn-contorno vt-btn-grande" />
           </div>
           <p className="vt-nota">Sem cartão de crédito para testar · cancele quando quiser</p>
         </section>
