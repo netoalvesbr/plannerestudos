@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1f3b">
+<meta name="robots" content="noindex">
+<title>Sem conexão · EstudaAí</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b1f3b;color:#f5f7fa;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;box-sizing:border-box}
+  h1{font-size:22px;margin:24px 0 8px}
+  p{max-width:320px;margin:0 0 24px;line-height:1.5;color:#c9d1da}
+  button{background:#00c6d7;color:#0b1f3b;border:0;border-radius:12px;padding:12px 28px;min-height:48px;font-size:16px;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+  <img src="/app/icone-192.png" alt="EstudaAí" width="88" height="88">
+  <h1>Sem conexão com a internet</h1>
+  <p>O EstudaAí precisa de internet para abrir suas questões e seu cronograma. Quando a conexão voltar, a tela abre sozinha.</p>
+  <button type="button" onclick="location.reload()">Tentar de novo</button>
+</main>
+<script>
+  // só recarrega depois de confirmar que o site responde (o aviso "online" do aparelho às vezes chega antes da hora)
+  function conferir() {
+    fetch('/robots.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (r.ok) location.reload(); }).catch(function () {});
+  }
+  addEventListener('online', conferir);
+  setInterval(conferir, 5000);
+</script>
+</body>
+</html>

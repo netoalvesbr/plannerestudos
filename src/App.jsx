@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { getConcurso, registrarConcursos, TODOS } from './data/concursos.js';
+import InstalarApp from './components/InstalarApp.jsx';
 import { POR_UID, questoesDo, registrarQuestoesRemotas } from './lib/dados.js';
 import * as remoto from './lib/remoto.js';
 import NovoConcurso from './components/NovoConcurso.jsx';
@@ -568,6 +569,7 @@ export default function App() {
       )}
       <NovaVersao />
       {!semTopo && <AvisoTeste plano={plano} />}
+      {!semTopo && ['dashboard', 'concursos'].includes(tela.nome) && <InstalarApp faixa className="btn pri peq" />}
       {somenteLocal && !semTopo && naInicio && <p className="aviso">Respostas salvas apenas neste aparelho.</p>}
       {avisoBanco && !semTopo && <p className="aviso">{avisoBanco}</p>}
       {tela.nome === 'questoes' && tela.msg && <p className="aviso" role="status" style={{ background: 'var(--ok-bg)', color: 'var(--ok)' }}>{tela.msg}</p>}

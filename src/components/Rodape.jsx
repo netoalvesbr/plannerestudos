@@ -2,12 +2,13 @@
 // Serve para duas coisas: deixar à mão as páginas que todo site de estudo precisa ter
 // (privacidade, termos, contato, opiniões) e dizer quem mantém o EstudaAí.
 // Se você criar uma página nova em public/, acrescente o link aqui também.
+import InstalarApp from './InstalarApp.jsx';
 import { CONTATO, NOME_PLATAFORMA } from '../data/config.js';
 
 const ANO = new Date().getFullYear();
 
 const colTitulo = { fontSize: '0.78rem', letterSpacing: '0.04em', textTransform: 'uppercase', color: 'var(--sub)', fontWeight: 700, margin: '0 0 8px' };
-const listaEstilo = { listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 6 };
+const listaEstilo = { listStyle: 'none', margin: 0, padding: 0, display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 6 };
 const linkBotao = { background: 'none', border: 0, padding: 0, textAlign: 'left', color: 'var(--pri)', textDecoration: 'underline', cursor: 'pointer', font: 'inherit', minHeight: 0 };
 
 export default function Rodape({ ir = null, aoCriarConta = null, compacto = false }) {
@@ -72,7 +73,7 @@ export default function Rodape({ ir = null, aoCriarConta = null, compacto = fals
           <div>
             <h2 style={colTitulo}>Contato</h2>
             <ul style={listaEstilo}>
-              <li><a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a></li>
+              <li style={{ overflowWrap: 'anywhere' }}><a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a></li>
               {zap && <li><a href={zap} target="_blank" rel="noreferrer">WhatsApp</a></li>}
               <li className="sub peq" style={{ color: 'var(--sub)' }}>Resposta em {CONTATO.prazoResposta}</li>
               {aoCriarConta && (
@@ -83,6 +84,7 @@ export default function Rodape({ ir = null, aoCriarConta = null, compacto = fals
         </div>
       )}
 
+      {ir && <div style={{ marginBottom: 14 }}><InstalarApp /></div>}
       <div className="sub peq" style={{ display: 'grid', gap: 6, paddingBottom: 16 }}>
         <p style={{ margin: 0 }}>
           © {ANO} {NOME_PLATAFORMA} · Mantido por {CONTATO.responsavel}, {CONTATO.cidade}.
