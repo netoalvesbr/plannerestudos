@@ -568,7 +568,9 @@ mark { background: #ffe082; color: #000; border-radius: 2px; }
 .vt-titulo { text-align: center; font-size: clamp(1.35rem, 3vw, 1.75rem); margin: 0 0 20px; }
 
 .vt-card { background: var(--card); border: 1px solid var(--borda); border-radius: var(--raio); box-shadow: var(--sombra); padding: 18px; }
-.vt-card h3 { margin: 12px 0 6px; font-size: 1.02rem; }
+.vt-grupo + .vt-grupo { margin-top: 28px; }
+.vt-grupo > h3 { margin: 0 0 12px; font-size: 1.15rem; padding-left: 10px; border-left: 4px solid var(--vt-ciano); }
+.vt-card h3, .vt-card h4 { margin: 12px 0 6px; font-size: 1.02rem; }
 .vt-card p.sub { margin: 0; }
 .vt-recursos { display: grid; gap: 14px; grid-template-columns: repeat(4, 1fr); }
 .vt-recurso { border-top: 3px solid var(--vt-ciano); transition: transform .15s, box-shadow .15s; }
