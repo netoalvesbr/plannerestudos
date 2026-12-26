@@ -8,7 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { disciplinasDo } from '../lib/dados.js';
 import {
   atualizarLeitura, baixarAudioLeitura, espacoDasLeituras, excluirLeitura, leiturasComAudio, linkAudioLeitura,
-  minhasLeituras, retirarAudioLeitura, salvarLeitura,
+  minhasLeituras, resumoLeiturasAnteriores, retirarAudioLeitura, salvarLeitura,
 } from '../lib/remoto.js';
 import { getModo } from '../lib/store.js';
 import * as sessao from '../lib/sessaoLeitura.js';
@@ -30,6 +30,22 @@ const nomeDoAudio = (quando, assunto, ext) => {
   const p = (n) => String(n).padStart(2, '0');
   return `leitura-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}-${p(d.getHours())}h${p(d.getMinutes())}-${limparNomeArq(assunto)}.${ext || 'webm'}`;
 };
+
+// Quanto o texto das leituras ocupa. As da lista são medidas de verdade; as mais antigas, que
+// não são baixadas, entram pela média de bytes por palavra das que estão na lista.
+const NA_LISTA = 30;
+const bytesDoTexto = (t) => new TextEncoder().encode(t || '').length;
+function espacoDosTextos(lista, anteriores) {
+  const bytes = lista.reduce((a, l) => a + bytesDoTexto(l.texto), 0);
+  const palavras = lista.reduce((a, l) => a + (l.palavras || 0), 0);
+  const media = palavras ? bytes / palavras : 6;
+  return { quantidade: lista.length + anteriores.quantidade, bytes: bytes + anteriores.palavras * media };
+}
+const textoMB = (bytes) => {
+  const mb = bytes / 1048576;
+  return mb < 0.01 ? 'menos de 0,01 MB' : `${mb.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} MB`;
+};
+
 function salvarNoAparelho(blob, nome) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -108,6 +124,7 @@ export default function LeituraVoz({ ctx }) {
   const [urlsHist, setUrlsHist] = useState({});
   const [espaco, setEspaco] = useState(0);
   const [leituras, setLeituras] = useState([]);
+  const [anteriores, setAnteriores] = useState(null); // leituras fora da lista: { quantidade, palavras }
   const [aberta, setAberta] = useState(null);
   const [editando, setEditando] = useState(null); // { id, texto }
   const [salvandoTexto, setSalvandoTexto] = useState(false);
@@ -123,11 +140,16 @@ export default function LeituraVoz({ ctx }) {
   const comConta = getModo() === 'conta';
 
   const carregarHistorico = useCallback(() => {
-    minhasLeituras({ limite: 30 }).then(setLeituras).catch(() => setLeituras([]));
+    minhasLeituras({ limite: NA_LISTA }).then(setLeituras).catch(() => setLeituras([]));
+    resumoLeiturasAnteriores(NA_LISTA).then(setAnteriores).catch(() => setAnteriores(null));
     espacoDasLeituras().then(setEspaco).catch(() => setEspaco(0));
     leiturasComAudio().then(setNaNuvem).catch(() => setNaNuvem([]));
   }, []);
   useEffect(carregarHistorico, [carregarHistorico]);
+  const ocupado = useMemo(
+    () => (leituras.length && anteriores ? espacoDosTextos(leituras, anteriores) : null),
+    [leituras, anteriores],
+  );
 
   useEffect(() => {
     if (!st.ativa && st.fase === 'parado') setRecuperavel(sessao.rascunho());
@@ -854,6 +876,12 @@ export default function LeituraVoz({ ctx }) {
         <h3 style={{ marginBottom: 8 }}>Leituras anteriores</h3>
         {espaco > 0 && <span className="sub peq">{emMB(espaco)} MB de áudio ainda na nuvem</span>}
       </div>
+      {ocupado && (
+        <p className="sub peq" style={{ margin: '0 0 10px' }}>
+          💾 {ocupado.quantidade === 1 ? '1 leitura guardada, acumulando' : `${ocupado.quantidade} leituras guardadas, acumulando`}{' '}
+          <b>{textoMB(ocupado.bytes)}</b> de texto {comConta ? 'no servidor' : 'neste aparelho'}.
+        </p>
+      )}
       {naNuvem.length > 0 && (
         <div className="card" style={{ borderLeft: '4px solid var(--pri)' }}>
           <p style={{ margin: '0 0 6px' }}>

@@ -788,6 +788,26 @@ export async function espacoDasLeituras() {
   return (data || []).reduce((a, l) => a + (l.audio_bytes || 0), 0);
 }
 
+/**
+ * Leituras além das `pular` mais recentes: quantas são e quantas palavras somam.
+ * Serve para a tela calcular o espaço ocupado sem baixar de novo o texto de todas elas.
+ */
+export async function resumoLeiturasAnteriores(pular = 0) {
+  const total = { quantidade: 0, palavras: 0 };
+  if (!supabase) {
+    leitLocal().slice(pular).forEach((l) => { total.quantidade += 1; total.palavras += l.palavras || 0; });
+    return total;
+  }
+  const LOTE = 1000; // o Supabase devolve no máximo 1.000 linhas por consulta
+  for (let de = pular; ; de += LOTE) {
+    const { data, error } = await supabase.from('leituras').select('palavras')
+      .order('criado_em', { ascending: false }).order('id').range(de, de + LOTE - 1);
+    if (error) throw new Error(error.message);
+    (data || []).forEach((l) => { total.quantidade += 1; total.palavras += l.palavras || 0; });
+    if ((data || []).length < LOTE) return total;
+  }
+}
+
 // ---------- fotos das páginas de sumário (📑 Sumário do livro, na leitura em voz alta) ----------
 // A lista de itens fica nas preferências (pequena, vai junto com a conta). As fotos das páginas
 // do sumário são maiores: com conta vão para o balde privado "sumarios" (014_sumarios.sql);
