@@ -4,7 +4,7 @@
 import { getConcurso } from '../data/concursos.js';
 import { disciplinasDo } from './dados.js';
 import { gerarCronograma, gerarRevisoes } from './cronograma.js';
-import { discsDoCombinado, itensNaOrdem, segmentosSequenciais } from '../components/Cronograma.jsx';
+import { comOrigem, discsDoCombinado, itensNaOrdem, segmentosSequenciais } from '../components/Cronograma.jsx';
 import { verticalizadoDe } from '../components/EditalVerticalizado.jsx';
 
 export function sessoesDoCronograma(k, v, prefs) {
@@ -50,6 +50,7 @@ export function sessoesDoCronograma(k, v, prefs) {
     titulo = c.sigla + (f ? ` – ${f.nome}` : '') + (a ? ` – ${a.nome}` : '');
     abrir = { cid, fase, area };
   }
-  const sessoes = gerarCronograma(cfg, discs, { discursiva });
+  const geradas = gerarCronograma(cfg, discs, { discursiva });
+  const sessoes = k.startsWith('mix|') ? comOrigem(geradas, discs) : geradas;
   return { k, titulo, abrir, sessoes, revisoes: gerarRevisoes(sessoes, cfg), feitos: v.feitos || {} };
 }
