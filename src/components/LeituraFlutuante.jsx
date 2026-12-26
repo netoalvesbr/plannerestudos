@@ -17,6 +17,7 @@ const ROTULO = {
   lendo: ['🎙️ Ouvindo', 'var(--ok-bg)'],
   pausa: ['⏸ Em pausa (silêncio)', 'var(--alerta-bg)'],
   manual: ['⏸ Pausado por você', 'var(--alerta-bg)'],
+  encerrando: ['⏳ Terminando…', 'var(--alerta-bg)'],
   revisando: ['⏹ Terminada — falta guardar', 'var(--pri-claro)'],
 };
 
@@ -69,7 +70,7 @@ export default function LeituraFlutuante({ aoAbrirTela }) {
       <div className="linha" style={{ gap: 6, justifyContent: 'center' }}>
         {st.fase === 'manual' && <button className="btn peq pri" onClick={sessao.retomarManual}>▶️ Retomar</button>}
         {(st.fase === 'lendo' || st.fase === 'pausa') && <button className="btn peq" onClick={sessao.pausarManual}>⏸ Pausar</button>}
-        {st.ativa && <button className="btn peq" onClick={() => sessao.encerrar()}>⏹ Terminar</button>}
+        {st.ativa && st.fase !== 'encerrando' && <button className="btn peq" onClick={() => sessao.encerrar()}>⏹ Terminar</button>}
         <button className="btn peq" onClick={aoAbrirTela}>Abrir</button>
       </div>
 

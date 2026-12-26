@@ -175,7 +175,7 @@ export default function LeituraVoz({ ctx }) {
   };
 
   // ----- começar -----
-  const comecar = async (obraDireta) => {
+  const comecar = async () => {
     setErro(null);
     setAviso(null);
     if (!suporte.ok) return;
@@ -184,8 +184,8 @@ export default function LeituraVoz({ ctx }) {
       return;
     }
     // livro digitado na hora: entra na lista da pessoa para a próxima vez
-    let obraEscolhida = obraDireta || obra;
-    if (!obraDireta && novaObra) {
+    let obraEscolhida = obra;
+    if (novaObra) {
       if (!novaObra.titulo.trim()) {
         setErro('Escreva o nome do livro ou escolha um da lista.');
         return;
@@ -610,27 +610,29 @@ export default function LeituraVoz({ ctx }) {
 
       {!ativo && !revisando && obras.length > 0 && (
         <div className="card">
-          <h3 style={{ marginTop: 0 }}>📚 Começar agora</h3>
+          <h3 style={{ marginTop: 0 }}>📚 Escolha o material</h3>
           <p className="sub peq" style={{ marginTop: 0 }}>
-            Clique no material que você vai ler e a leitura começa na hora, com a matéria
-            escolhida acima{materia ? ` (${materia})` : ''}.
+            Clique no material que você vai ler. O microfone só liga quando você clicar em
+            <b> Começar a ler</b>.
           </p>
           <div className="filtros">
             {obras.map((o) => {
               const t = TIPOS_OBRA[o.tipo] || TIPOS_OBRA.outro;
+              const escolhido = !novaObra && obra === o.titulo;
               return (
                 <button
                   key={o.id}
                   type="button"
                   className="btn"
-                  onClick={() => { setObra(o.titulo); setNovaObra(null); comecar(o.titulo); }}
+                  onClick={() => { setObra(o.titulo); setNovaObra(null); }}
+                  aria-pressed={escolhido}
                   style={{
                     textAlign: 'left', display: 'block', width: '100%', height: 'auto', padding: '10px 12px',
-                    ...(obra === o.titulo ? { borderColor: 'var(--pri)', borderWidth: 2 } : null),
+                    ...(escolhido ? { borderColor: 'var(--pri)', borderWidth: 2 } : null),
                   }}
-                  title={`Ler ${o.titulo} em voz alta agora`}
+                  title={`Escolher ${o.titulo}`}
                 >
-                  <b>🎙️ {t.icone} {o.titulo}</b>
+                  <b>{escolhido ? '✓ ' : ''}{t.icone} {o.titulo}</b>
                   <span className="sub peq" style={{ display: 'block' }}>
                     {o.autor || t.rotulo}{o.origem === 'minha' ? ' · seu cadastro' : ''}
                   </span>
@@ -638,6 +640,14 @@ export default function LeituraVoz({ ctx }) {
               );
             })}
           </div>
+          {obra && !novaObra && (
+            <div style={{ borderTop: '1px solid var(--borda)', marginTop: 12, paddingTop: 12 }}>
+              <p style={{ margin: '0 0 8px' }} role="status">
+                Você vai ler <b>{obra}</b>{materia ? <> em <b>{materia}</b></> : ' — falta escolher a matéria, no alto da tela'}.
+              </p>
+              <button className="btn pri" disabled={!materia} onClick={comecar}>🎙️ Começar a ler</button>
+            </div>
+          )}
         </div>
       )}
 
@@ -668,15 +678,23 @@ export default function LeituraVoz({ ctx }) {
               {lendo && `🎙️ Ouvindo — cronômetro${st.cfg.gravar ? ' e gravação' : ''} andando`}
               {emPausa && `⏸ Em pausa (silêncio) — cronômetro${st.cfg.gravar ? ' e gravação' : ''} parados`}
               {pausadoNaMao && '⏸ Pausado por você'}
+              {st.fase === 'encerrando' && '⏳ Terminando — escrevendo as últimas palavras'}
             </span>
             <span className="sub peq">{st.pausas.length} pausa{st.pausas.length === 1 ? '' : 's'}</span>
           </div>
           <p style={{ fontSize: '2.6rem', fontWeight: 800, margin: '10px 0 2px', fontVariantNumeric: 'tabular-nums' }}>{fmtTempo(st.segLidos)}</p>
           <p className="sub peq" style={{ marginTop: 0 }}>tempo de leitura (sem as pausas)</p>
           <p className="sub peq" style={{ marginTop: 6, marginBottom: 0 }}>
-            Errou e quer refazer? Diga <b>“errei”</b> para apagar o último trecho, ou
-            <b> “errei, reescreva o inciso onze”</b> para apagar daquele ponto em diante — e leia de novo.
+            Errou? Diga <b>“errei”</b> ou <b>“errei, perdão”</b> e leia de novo de onde quiser: a plataforma
+            acha o ponto e troca. Também valem <b>“apaga a última palavra”</b>, <b>“apaga a última frase”</b> e
+            <b> “errei, reescreva o inciso onze”</b>.
           </p>
+          {emPausa && !st.trechos.length && (
+            <p className="aviso" role="status" style={{ marginBottom: 0 }}>
+              ⚠ Ainda não ouvi nenhuma palavra. Confira se o microfone certo está ligado e se há internet.
+              {st.cfg?.gravar && ' No celular, a gravação do áudio pode ocupar o microfone: termine, desmarque “Gravar o áudio da leitura” e tente de novo.'}
+            </p>
+          )}
           <div className="filtros" style={{ marginTop: 10 }}>
             <div><b>{fmtTempo(st.segTotais)}</b><div className="sub peq">na sessão</div></div>
             <div><b>{fmtTempo(segPausado)}</b><div className="sub peq">parado</div></div>
@@ -690,7 +708,14 @@ export default function LeituraVoz({ ctx }) {
           </div>
           {st.ultimoComando && (
             <div className="aviso" role="status" style={{ marginTop: 8 }}>
-              ✓ Apaguei {st.ultimoComando.descricao}. Pode ler de novo a partir dali.
+              {st.ultimoComando.ouvido
+                ? '✓ Entendi a correção e troquei a palavra.'
+                : st.ultimoComando.apagado
+                  ? `✓ Apaguei ${st.ultimoComando.descricao}. Pode ler de novo a partir dali.`
+                  : 'Ouvi o “errei”, mas ainda não havia texto para apagar.'}
+              {st.ultimoComando.ouvido && (
+                <div className="sub peq" style={{ marginTop: 2 }}>Ouvi: “{st.ultimoComando.ouvido.slice(-120)}”</div>
+              )}
               {st.ultimoComando.apagado && (
                 <div className="sub peq" style={{ marginTop: 2 }}>
                   Saiu do texto: “{st.ultimoComando.apagado.slice(0, 120)}
@@ -718,10 +743,10 @@ export default function LeituraVoz({ ctx }) {
       )}
 
       <div className="linha" style={{ marginBottom: 14 }}>
-        {!ativo && !revisando && <button className="btn pri" onClick={() => comecar()}>🎙️ Começar a ler</button>}
+        {!ativo && !revisando && <button className="btn pri" onClick={comecar}>🎙️ Começar a ler</button>}
         {(lendo || emPausa) && <button className="btn" onClick={sessao.pausarManual}>⏸ Pausar</button>}
         {pausadoNaMao && <button className="btn pri" onClick={sessao.retomarManual}>▶️ Retomar</button>}
-        {ativo && <button className="btn" onClick={() => sessao.encerrar()}>⏹ Terminar e guardar</button>}
+        {ativo && st.fase !== 'encerrando' && <button className="btn" onClick={() => sessao.encerrar()}>⏹ Terminar e guardar</button>}
         {revisando && (
           <>
             <button className="btn pri" onClick={guardar} disabled={salvando}>{salvando ? 'Guardando…' : '💾 Guardar leitura'}</button>

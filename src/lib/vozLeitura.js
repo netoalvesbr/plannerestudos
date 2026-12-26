@@ -49,6 +49,9 @@ export const TEXTO_ERRO = {
 // 0,75 é um meio-termo: mais alto enche o texto de marcação, mais baixo deixa erro passar.
 export const CONFIANCA_MINIMA = 0.75;
 
+// Quanto esperar pelas últimas palavras depois de mandar parar.
+const MS_ULTIMAS_PALAVRAS = 2000;
+
 // Conta palavras de verdade: ignora espaços repetidos e pontuação solta.
 export function contarPalavras(texto) {
   const limpo = String(texto || '').trim();
@@ -77,11 +80,18 @@ export function arrumarTrecho(trecho, { continuacao = false } = {}) {
   return /[.!?…,;:—([{“‘/-]$/.test(comMaiuscula) ? comMaiuscula : `${comMaiuscula}.`;
 }
 
-/** O trecho anterior deixou a frase em aberto? Então o próximo é continuação dela. */
-export const deixouAberto = (texto) => /[,;:—([{“‘/-]$/.test(String(texto || '').trim());
+/**
+ * O trecho anterior deixou a frase em aberto? Então o próximo é continuação dela.
+ * Todo trecho recebe um ponto no fim; se não tem, foi cortado por um "errei".
+ */
+export const deixouAberto = (texto) => {
+  const t = String(texto || '').trim();
+  return t !== '' && !/[.!?…]$/.test(t);
+};
 
 /**
- * Cria o leitor. Devolve { iniciar, parar, ativo }.
+ * Cria o leitor. Devolve { iniciar, parar, ativo }. `parar` devolve uma promessa que se
+ * cumpre quando o navegador entregou as últimas palavras.
  *
  * aoTrecho(texto)   — chamado a cada pedaço que o navegador considera pronto
  * aoParcial(texto)  — o que está sendo falado agora, ainda pode mudar
@@ -93,6 +103,8 @@ export function criarLeitor({ idioma = 'pt-BR', aoTrecho, aoParcial, aoErro, aoP
   let querendoOuvir = false;
   let religando = null;
   let ultimoParcial = '';
+  let ligado = false;        // o navegador ainda pode entregar palavras
+  let aoDesligar = null;
 
   // Erros em que não faz sentido insistir: religar só repetiria o mesmo bloqueio.
   const fatal = (e) => ['not-allowed', 'service-not-allowed', 'audio-capture', 'language-not-supported'].includes(e);
@@ -148,8 +160,16 @@ export function criarLeitor({ idioma = 'pt-BR', aoTrecho, aoParcial, aoErro, aoP
 
     // O navegador encerra sozinho; enquanto a sessão estiver ativa, religamos.
     r.onend = () => {
+      // Palavras que estavam na tela e o navegador não chegou a confirmar (queda de rede, por
+      // exemplo) sumiam aqui. Agora entram com confiança zero, marcadas para conferir.
+      const pendente = ultimoParcial;
       ultimoParcial = '';
       aoParcial?.('');
+      if (pendente) aoTrecho?.({ texto: pendente, confianca: 0, alternativas: [] });
+      if (r === rec) {
+        ligado = false;
+        aoDesligar?.();
+      }
       if (!querendoOuvir) {
         aoParar?.();
         return;
@@ -159,6 +179,7 @@ export function criarLeitor({ idioma = 'pt-BR', aoTrecho, aoParcial, aoErro, aoP
         if (!querendoOuvir) return;
         try {
           rec.start();
+          ligado = true;
         } catch {
           // já estava ligado: nada a fazer
         }
@@ -176,6 +197,7 @@ export function criarLeitor({ idioma = 'pt-BR', aoTrecho, aoParcial, aoErro, aoP
       rec = montar();
       try {
         rec.start();
+        ligado = true;
       } catch (e) {
         querendoOuvir = false;
         throw e;
@@ -189,6 +211,11 @@ export function criarLeitor({ idioma = 'pt-BR', aoTrecho, aoParcial, aoErro, aoP
       } catch {
         // já estava parado
       }
+      if (!ligado) return Promise.resolve();
+      return new Promise((ok) => {
+        aoDesligar = ok;
+        setTimeout(ok, MS_ULTIMAS_PALAVRAS);
+      });
     },
     ativo: () => querendoOuvir,
   };
