@@ -13,7 +13,7 @@ const INCLUI = [
   'Cronograma que se replaneja quando você perde um dia',
   'Banco de questões, simulados e discursivas com espelho',
   'Calendário dos concursos com as datas e horários do edital',
-  'Leitura em voz alta com transcrição e áudio guardado',
+  'Leitura em voz alta com transcrição e áudio baixado no seu aparelho',
   'Cronômetro, registro de estudos e desempenho por matéria',
 ];
 

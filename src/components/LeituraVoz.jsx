@@ -7,8 +7,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { disciplinasDo } from '../lib/dados.js';
 import {
-  anexarAudioLeitura, atualizarLeitura, espacoDasLeituras, excluirLeitura, linkAudioLeitura,
-  minhasLeituras, salvarLeitura,
+  atualizarLeitura, baixarAudioLeitura, espacoDasLeituras, excluirLeitura, leiturasComAudio, linkAudioLeitura,
+  minhasLeituras, retirarAudioLeitura, salvarLeitura,
 } from '../lib/remoto.js';
 import { getModo } from '../lib/store.js';
 import * as sessao from '../lib/sessaoLeitura.js';
@@ -21,6 +21,27 @@ import { juntarFaixas } from '../lib/sumario.js';
 import { TEXTO_GRAVACAO, emMB, suporteGravacao } from '../lib/gravadorAudio.js';
 import { CONFIANCA_MINIMA, TEXTO_SUPORTE, contarPalavras, porMinuto, suporteVoz } from '../lib/vozLeitura.js';
 import { TIPOS_OBRA, comMinhaObra, juntarObras, obrasDoBanco } from '../lib/obras.js';
+
+// O áudio da leitura não fica na nuvem: ao guardar, ele é baixado para o aparelho e na conta
+// fica só o registro do que foi lido. Estas duas funções cuidam do arquivo baixado.
+const limparNomeArq = (t) => String(t || 'voz').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 60) || 'voz';
+const nomeDoAudio = (quando, assunto, ext) => {
+  const d = new Date(quando || Date.now());
+  const p = (n) => String(n).padStart(2, '0');
+  return `leitura-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}-${p(d.getHours())}h${p(d.getMinutes())}-${limparNomeArq(assunto)}.${ext || 'webm'}`;
+};
+function salvarNoAparelho(blob, nome) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = nome;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  // o navegador precisa de um tempo para começar a gravar o arquivo antes de soltarmos o endereço
+  setTimeout(() => URL.revokeObjectURL(url), 120000);
+}
+const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const LIMIAR_MIN = 2;
 const LIMIAR_MAX = 120;
@@ -91,6 +112,9 @@ export default function LeituraVoz({ ctx }) {
   const [editando, setEditando] = useState(null); // { id, texto }
   const [salvandoTexto, setSalvandoTexto] = useState(false);
   const [recuperavel, setRecuperavel] = useState(null);
+  const [ultimoAudio, setUltimoAudio] = useState(null); // { blob, nome, bytes } da leitura recém-guardada
+  const [naNuvem, setNaNuvem] = useState([]); // leituras antigas que ainda têm áudio na nuvem
+  const [migrando, setMigrando] = useState(null); // { feito, total, fase }
 
 
   const fimRef = useRef(null);
@@ -101,6 +125,7 @@ export default function LeituraVoz({ ctx }) {
   const carregarHistorico = useCallback(() => {
     minhasLeituras({ limite: 30 }).then(setLeituras).catch(() => setLeituras([]));
     espacoDasLeituras().then(setEspaco).catch(() => setEspaco(0));
+    leiturasComAudio().then(setNaNuvem).catch(() => setNaNuvem([]));
   }, []);
   useEffect(carregarHistorico, [carregarHistorico]);
 
@@ -152,6 +177,7 @@ export default function LeituraVoz({ ctx }) {
     setTextoLivre(null);
     if (urlPreview) URL.revokeObjectURL(urlPreview);
     setUrlPreview(null);
+    setUltimoAudio(null);
     setPrefs({ leituraVoz: { materia, obra: obraEscolhida, limiar, gravar, ditado } });
     await sessao.iniciar({
       concursoId: concurso?.todos ? null : concurso?.id, materia, assunto, obra: obraEscolhida, paginaIni, paginaFim,
@@ -192,12 +218,17 @@ export default function LeituraVoz({ ctx }) {
         texto: textoFinal, palavras, segundos: st.segLidos,
       };
       // Durante a leitura o texto já foi sendo gravado; aqui só concluímos.
-      if (st.idRemoto) {
-        await atualizarLeitura(st.idRemoto, dados);
-        if (st.audio && comConta) await anexarAudioLeitura(st.idRemoto, st.audio);
-      } else {
-        await salvarLeitura({ ...dados, audio: comConta ? st.audio : null });
+      // O áudio NÃO vai para a nuvem: na conta fica só o registro do que foi lido.
+      if (st.idRemoto) await atualizarLeitura(st.idRemoto, dados);
+      else await salvarLeitura({ ...dados, audio: null });
+      // Com o registro salvo, o áudio é baixado sozinho para este aparelho. Guardamos o arquivo
+      // na tela até a próxima leitura, para a pessoa poder baixar de novo se o navegador barrar.
+      let audioBaixado = null;
+      if (st.audio?.blob) {
+        audioBaixado = { blob: st.audio.blob, bytes: st.audio.bytes || st.audio.blob.size, nome: nomeDoAudio(st.inicio, st.cfg.assunto || st.cfg.materia, st.audio.ext) };
+        try { salvarNoAparelho(audioBaixado.blob, audioBaixado.nome); } catch { /* o botão "Baixar de novo" fica na tela */ }
       }
+      setUltimoAudio(audioBaixado);
       // as páginas desta leitura entram no progresso do sumário do livro
       const sum = (prefs.sumarios || {})[chaveSumario(st.cfg.obra)];
       const pi = Number(st.cfg.paginaIni);
@@ -218,9 +249,8 @@ export default function LeituraVoz({ ctx }) {
       }
       setAviso(
         `✓ Leitura guardada: ${fmtTempo(st.segLidos)}, ${palavras} palavras`
-        + (st.audio && comConta ? `, áudio de ${emMB(st.audio.bytes)} MB` : '') + '.'
+        + (audioBaixado ? `. O áudio de ${emMB(audioBaixado.bytes)} MB foi baixado para este aparelho (pasta de downloads) e não fica guardado na nuvem` : '') + '.'
         + (baixa?.achou ? ' O bloco do cronograma recebeu baixa.' : '')
-        + (st.audio && !comConta ? ' Sem conta o áudio não fica guardado: baixe antes de sair.' : '')
         // A leitura com gravação ligada que termina sem áudio precisa dizer isso em voz alta:
         // ficar sabendo depois, quando se vai ouvir, é tarde.
         + (!st.audio && st.cfg?.gravar ? ' ⚠️ A gravação estava ligada e nenhum áudio foi gerado — o texto está salvo, o áudio não. Confira a permissão do microfone antes da próxima leitura.' : ''),
@@ -250,8 +280,64 @@ export default function LeituraVoz({ ctx }) {
     if (!st.audio || !urlPreview) return;
     const a = document.createElement('a');
     a.href = urlPreview;
-    a.download = `leitura-${(st.cfg.assunto || st.cfg.materia || 'voz').replace(/[^\p{L}\p{N}-]+/gu, '_')}.${st.audio.ext}`;
+    a.download = nomeDoAudio(st.inicio, st.cfg.assunto || st.cfg.materia, st.audio.ext);
     a.click();
+  };
+
+  // Leituras antigas: baixa todos os áudios que ainda estão na nuvem e, só depois de a pessoa
+  // confirmar que os arquivos chegaram, tira-os de lá. O registro e o texto de cada leitura ficam.
+  const baixarETirarDaNuvem = async () => {
+    if (migrando || !naNuvem.length) return;
+    setErro(null);
+    setAviso(null);
+    const baixados = [];
+    const falhas = [];
+    setMigrando({ feito: 0, total: naNuvem.length, fase: 'baixando' });
+    for (let i = 0; i < naNuvem.length; i++) {
+      const l = naNuvem[i];
+      try {
+        const blob = await baixarAudioLeitura(l.audio);
+        // arquivo vazio ou cortado não conta como baixado: esse áudio continua na nuvem
+        if (!blob.size || (l.audio_bytes && blob.size < l.audio_bytes * 0.98)) throw new Error('arquivo incompleto');
+        salvarNoAparelho(blob, nomeDoAudio(l.criado_em, l.assunto || l.materia, String(l.audio).split('.').pop()));
+        baixados.push(l);
+        await esperar(900); // um de cada vez, para o navegador não barrar vários downloads juntos
+      } catch (e) {
+        falhas.push(`${fmtDH(l.criado_em)}: ${e.message}`);
+      }
+      setMigrando({ feito: i + 1, total: naNuvem.length, fase: 'baixando' });
+    }
+    if (!baixados.length) {
+      setMigrando(null);
+      setErro(`Nenhum áudio foi baixado, então nada foi apagado. ${falhas[0] || ''}`);
+      return;
+    }
+    const ok = window.confirm(
+      `${baixados.length} ${baixados.length === 1 ? 'áudio foi baixado' : 'áudios foram baixados'} para a pasta de downloads deste aparelho.\n\n`
+      + 'ANTES de continuar, abra a pasta e confira se os arquivos estão lá. Se o navegador perguntou se podia baixar vários arquivos, é preciso ter permitido.\n\n'
+      + 'Apagar esses áudios da nuvem agora? Isso não pode ser desfeito. O registro e o texto de cada leitura continuam guardados.',
+    );
+    if (!ok) {
+      setMigrando(null);
+      setAviso('Os áudios continuam guardados na nuvem. Nada foi apagado.');
+      return;
+    }
+    let tirados = 0;
+    setMigrando({ feito: 0, total: baixados.length, fase: 'apagando' });
+    for (const l of baixados) {
+      try {
+        await retirarAudioLeitura(l.id, l.audio);
+        tirados++;
+      } catch (e) {
+        falhas.push(`${fmtDH(l.criado_em)}: ${e.message}`);
+      }
+      setMigrando({ feito: tirados, total: baixados.length, fase: 'apagando' });
+    }
+    setMigrando(null);
+    setUrlsHist({});
+    carregarHistorico();
+    setAviso(`✓ ${tirados} ${tirados === 1 ? 'áudio saiu' : 'áudios saíram'} da nuvem. Os registros das leituras continuam aqui.`);
+    if (falhas.length) setErro(`${falhas.length} ${falhas.length === 1 ? 'áudio ficou' : 'áudios ficaram'} na nuvem por erro (${falhas[0]}). Tente de novo.`);
   };
 
   const apagar = async (l) => {
@@ -492,9 +578,7 @@ export default function LeituraVoz({ ctx }) {
                   <b>🔊 Gravar o áudio da leitura</b>
                 </label>
                 <p className="sub peq" style={{ margin: '4px 0 0' }}>
-                  {comConta
-                    ? 'Fica guardado na sua conta para você ouvir depois. Uma hora ocupa perto de 15 MB, e o silêncio das pausas não entra.'
-                    : 'Sem conta o áudio não pode ser guardado — no fim aparece um botão para baixar o arquivo.'}
+                  Quando você guarda a leitura, o áudio é baixado sozinho para este aparelho e não fica na nuvem: na plataforma fica só o registro do que você leu. Uma hora ocupa perto de 15 MB, e o silêncio das pausas não entra.
                 </p>
               </>
             ) : <p className="sub peq" style={{ margin: 0 }}>✗ {TEXTO_GRAVACAO[supGrav.motivo]}</p>}
@@ -547,6 +631,13 @@ export default function LeituraVoz({ ctx }) {
 
       {(erro || st.erro) && <p className="aviso" role="alert" style={{ background: 'var(--erro-bg)', color: 'var(--erro)' }}>✗ {erro || st.erro}</p>}
       {aviso && <p className="aviso" role="status" style={{ background: 'var(--ok-bg)', color: 'var(--ok)' }}>{aviso}</p>}
+      {ultimoAudio && (
+        <p className="sub peq" style={{ marginTop: 0 }}>
+          O áudio não apareceu na pasta de downloads?{' '}
+          <button className="btn peq" onClick={() => salvarNoAparelho(ultimoAudio.blob, ultimoAudio.nome)}>⬇️ Baixar o áudio de novo</button>{' '}
+          Ele só fica disponível aqui até você começar outra leitura ou sair desta tela.
+        </p>
+      )}
 
       {ativo && (
         <div className="card" style={{ borderColor: lendo ? 'var(--ok)' : 'var(--alerta)', borderWidth: 2 }}>
@@ -761,8 +852,23 @@ export default function LeituraVoz({ ctx }) {
 
       <div className="linha entre">
         <h3 style={{ marginBottom: 8 }}>Leituras anteriores</h3>
-        {espaco > 0 && <span className="sub peq">{emMB(espaco)} MB de áudio guardados</span>}
+        {espaco > 0 && <span className="sub peq">{emMB(espaco)} MB de áudio ainda na nuvem</span>}
       </div>
+      {naNuvem.length > 0 && (
+        <div className="card" style={{ borderLeft: '4px solid var(--pri)' }}>
+          <p style={{ margin: '0 0 6px' }}>
+            <b>{naNuvem.length} {naNuvem.length === 1 ? 'leitura antiga ainda tem' : 'leituras antigas ainda têm'} áudio guardado na nuvem</b> ({emMB(espaco)} MB).
+          </p>
+          <p className="sub peq" style={{ margin: '0 0 8px' }}>
+            O áudio agora fica só no seu aparelho. O botão baixa todos os arquivos para a pasta de downloads e, depois que você confirmar que chegaram, tira-os da nuvem. O registro e o texto de cada leitura continuam aqui.
+          </p>
+          <button className="btn pri" onClick={baixarETirarDaNuvem} disabled={!!migrando}>
+            {migrando
+              ? `${migrando.fase === 'baixando' ? 'Baixando' : 'Tirando da nuvem'}… ${migrando.feito} de ${migrando.total}`
+              : `⬇️ Baixar ${naNuvem.length === 1 ? 'o áudio' : `os ${naNuvem.length} áudios`} e tirar da nuvem`}
+          </button>
+        </div>
+      )}
       {!leituras.length && <p className="sub">Nenhuma leitura guardada ainda.</p>}
       {leituras.map((l) => (
         <div className="card" key={l.id}>
@@ -775,7 +881,7 @@ export default function LeituraVoz({ ctx }) {
             {l.segundos ? ` · ${porMinuto(l.palavras, l.segundos)} palavras por minuto` : ''}
             {l.obra ? ` · ${l.obra}` : ''}
             {l.pagina_ini || l.pagina_fim ? ` · páginas ${l.pagina_ini || '?'} a ${l.pagina_fim || '?'}` : ''}
-            {l.audio ? ` · 🔊 áudio de ${emMB(l.audio_bytes)} MB` : ' · sem áudio'}
+            {l.audio ? ` · 🔊 áudio de ${emMB(l.audio_bytes)} MB na nuvem` : ''}
           </p>
           {urlsHist[l.id] && (
             // eslint-disable-next-line jsx-a11y/media-has-caption

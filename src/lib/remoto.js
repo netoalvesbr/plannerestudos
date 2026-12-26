@@ -746,6 +746,40 @@ export async function linkAudioLeitura(caminho, baixar = false) {
   return data.signedUrl;
 }
 
+// ---------- áudio das leituras: fica no aparelho, não na nuvem ----------
+// Desde dez/2026 o áudio é baixado para o aparelho quando a leitura é guardada e NÃO é enviado
+// para o Supabase: na conta fica só o registro (matéria, assunto, obra, páginas, tempo e texto).
+// As funções abaixo servem para as leituras antigas, que ainda têm áudio guardado na nuvem.
+
+/** Leituras antigas que ainda têm áudio na nuvem (todas, não só as últimas da lista). */
+export async function leiturasComAudio() {
+  if (!supabase) return [];
+  const { data, error } = await supabase
+    .from('leituras')
+    .select('id, materia, assunto, criado_em, audio, audio_bytes')
+    .not('audio', 'is', null)
+    .order('criado_em');
+  if (error) throw new Error(error.message);
+  return data || [];
+}
+
+/** Baixa da nuvem o arquivo de áudio de uma leitura antiga (devolve o arquivo em si). */
+export async function baixarAudioLeitura(caminho) {
+  if (!supabase || !caminho) throw new Error('Áudio não encontrado.');
+  const { data, error } = await supabase.storage.from('leituras').download(caminho);
+  if (error || !data) throw new Error(error?.message || 'Não foi possível baixar o áudio.');
+  return data;
+}
+
+/** Tira o áudio da nuvem e deixa só o registro da leitura (texto, tempo, páginas). */
+export async function retirarAudioLeitura(id, caminho) {
+  if (!supabase || !caminho) return;
+  const { error: e1 } = await supabase.storage.from('leituras').remove([caminho]);
+  if (e1) throw new Error(e1.message);
+  const { error } = await supabase.from('leituras').update({ audio: null, audio_bytes: null, audio_tipo: null }).eq('id', id);
+  if (error) throw new Error(error.message);
+}
+
 // quanto espaço as suas leituras já ocupam
 export async function espacoDasLeituras() {
   if (!supabase) return 0;
