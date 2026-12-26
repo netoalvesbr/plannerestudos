@@ -90,6 +90,17 @@ export function discsDoCombinado(itens, cfg = {}) {
   const fimPorMateria = Object.fromEntries(discs.filter((d) => d.fim).map((d) => [d.nome, d.fim]));
   return { discs, ordenados, fimPorItem, cfg: { ...cfg, fim: cfg.sequencial ? cfg.fim : ultimo || cfg.fim, fimPorMateria } };
 }
+// No combinado, cada sessão leva a sigla do(s) concurso(s) de onde a matéria veio, pra pessoa saber
+// pra qual prova está estudando aquilo. Matéria que já traz a sigla no nome (2ª fase da OAB) fica como está.
+export function comOrigem(sessoes, discs) {
+  const mapa = new Map();
+  for (const d of discs || []) {
+    const siglas = (d.origens || []).filter((sg) => !d.nome.endsWith(`(${sg})`));
+    if (siglas.length) mapa.set(d.nome, siglas.join(' + '));
+  }
+  if (!mapa.size) return sessoes;
+  return sessoes.map((x) => (mapa.has(x.disciplina) ? { ...x, origemSigla: mapa.get(x.disciplina) } : x));
+}
 export function dataDoItem(it) {
   const c = getConcurso(it.cid);
   return c?.fases?.find((f) => f.id === it.fase)?.data || c?.dataProva || '';
@@ -214,7 +225,8 @@ export default function Cronograma({ ctx, voltar, combinado = null }) {
         return gerarCronograma(cfgSeg, discSeg, { discursiva: discursivaSeg }).map((s) => ({ ...s, origemCid: seg.cid, origemSigla: c?.sigla }));
       });
     }
-    return gerarCronograma(usar, discs, { discursiva });
+    const geradas = gerarCronograma(usar, discs, { discursiva });
+    return combinado ? comOrigem(geradas, discs) : geradas;
   }, [usar, discs.length, discursiva, concurso.id, fase, area, cargosSel.join(), segmentos]);
   const fimParaRevisoes = segmentos ? segmentos.at(-1)?.fim || usar.fim : usar.fim;
   const revisoesBlocos = useMemo(() => gerarRevisoes(sessoes, { ...usar, fim: fimParaRevisoes }), [sessoes, usar, fimParaRevisoes]);
@@ -763,7 +775,7 @@ export default function Cronograma({ ctx, voltar, combinado = null }) {
       <li className="sessao">
         <input type="checkbox" checked={ok} onChange={() => marcar(k)} aria-label={`Revisão feita: ${r.disciplina}`} />
         <div style={{ flex: 1, opacity: ok ? 0.6 : 1 }}>
-          <div className="peq sub">🔁 revisão de {r.intervalo} {r.intervalo === 1 ? 'dia' : 'dias'} · estudado em {fmtData(r.origem)}{r.deConteudo ? ' · 📋 marcado no Conteúdo' : ''} {ok && <b className="sobe">· ✓ feita</b>}</div>
+          <div className="peq sub">🔁 revisão de {r.intervalo} {r.intervalo === 1 ? 'dia' : 'dias'}{r.origemSigla ? ` · ${r.origemSigla}` : ''} · estudado em {fmtData(r.origem)}{r.deConteudo ? ' · 📋 marcado no Conteúdo' : ''} {ok && <b className="sobe">· ✓ feita</b>}</div>
           <b>{r.disciplina}</b>
           <div className="peq">{r.tema}</div>
         </div>

@@ -297,7 +297,7 @@ export function gerarRevisoes(sessoes, cfg) {
     for (const i of ints) {
       const data = paraIso(new Date(paraData(s.data).getTime() + i * DIA));
       if (data > fim || data > fimMateria) break;
-      out.push({ data, disciplina: s.disciplina, tema: s.tema, intervalo: i, origem: s.data });
+      out.push({ data, disciplina: s.disciplina, tema: s.tema, intervalo: i, origem: s.data, ...(s.origemSigla ? { origemSigla: s.origemSigla } : {}) });
     }
   }
   return out.sort((a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1 : 0));
