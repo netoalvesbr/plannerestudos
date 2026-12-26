@@ -19,7 +19,7 @@ import { atualizarLeitura, salvarLeitura } from './remoto.js';
 import { criarGravador, suporteGravacao } from './gravadorAudio.js';
 import { arrumarTrecho, contarPalavras, criarLeitor, deixouAberto, TEXTO_ERRO } from './vozLeitura.js';
 import { arrumarDitado, normalizarEspacos, PADRAO_DITADO } from './ditado.js';
-import { acharComando, aplicarComando } from './comandosVoz.js';
+import { acharComando, aplicarComando, comandoNosPalpites, corridoDe, reencaixar } from './comandosVoz.js';
 
 const CHAVE = 'estudaai.leitura.rascunho';
 const EVENTO = 'estudaai:leitura';
@@ -30,7 +30,7 @@ const LIMIAR_PADRAO = 6;    // segundos de silêncio para considerar que parou d
 
 const vazio = () => ({
   ativa: false,
-  fase: 'parado', // parado | lendo | pausa | manual | revisando
+  fase: 'parado', // parado | lendo | pausa | manual | encerrando | revisando
   cfg: {},
   trechos: [],
   parcial: '',
@@ -40,7 +40,7 @@ const vazio = () => ({
   inicio: 0,
   bytesAudio: 0,
   audio: null,
-  ultimoComando: null,   // { descricao, apagado, antes } do último "errei, reescreva…"
+  ultimoComando: null,   // { descricao, apagado, antes, ate } do último "errei, reescreva…"
   idRemoto: null,
   salvoEm: 0,
   salvando: false,
@@ -58,6 +58,7 @@ let tickRascunho = null;
 let tickConta = null;
 let ultimaFala = 0;
 let pausaAberta = null;
+let esperandoReleitura = false; // houve um "errei" sozinho: a próxima fala é a releitura
 
 const agora = () => Date.now();
 
@@ -162,7 +163,8 @@ export function limparRascunho() {
 async function gravarNaConta({ finalizando = false } = {}) {
   if (getModo() !== 'conta') return; // sem conta, o rascunho no aparelho já é o registro
   if (st.salvando) return;
-  if (!st.trechos.length && !finalizando) return;
+  // leitura aberta e fechada sem nenhuma palavra não vira registro vazio na conta
+  if (!st.trechos.length && !(finalizando && st.idRemoto)) return;
   mudar({ salvando: true, erroSalvar: null });
   const dados = {
     concursoId: st.cfg.concursoId,
@@ -192,7 +194,10 @@ async function gravarNaConta({ finalizando = false } = {}) {
 /** Devolve o texto que o último comando de voz apagou. */
 export function desfazerComando() {
   if (!st.ultimoComando) return;
-  st = { ...st, trechos: st.ultimoComando.antes, ultimoComando: null };
+  esperandoReleitura = false;
+  // o que foi lido depois do comando continua no texto
+  const { antes, ate } = st.ultimoComando;
+  st = { ...st, trechos: [...antes, ...st.trechos.slice(ate)], ultimoComando: null };
   avisar();
 }
 
@@ -247,6 +252,62 @@ function marcarFala() {
   }
 }
 
+// ---------- o que chega do microfone ----------
+/** Guarda o que o comando fez. `ate`: quantos trechos já existiam, para o desfazer. */
+const anotarComando = (r, antes) => ({
+  descricao: r.descricao, apagado: r.apagado, antes, ate: r.trechos.length, em: agora(),
+});
+
+function receberTrecho(t) {
+  if (!t?.texto || !st.ativa) return;
+  marcarFala();
+  if (st.erro === TEXTO_ERRO.network) st = { ...st, erro: null }; // a conexão voltou
+
+  // "errei, reescreva o inciso onze": a fala não vira texto, vira correção.
+  const cmd = acharComando(t.texto, corridoDe(st.trechos)) || comandoNosPalpites(t.texto, t.alternativas);
+  if (cmd?.tipo === 'troca') {
+    // "século 17 18 perdão" → "século 18", dentro da própria fala
+    const antes = [...st.trechos, montarTrecho(t)];
+    const trechos = [...st.trechos, montarTrecho({ ...t, texto: cmd.texto })];
+    esperandoReleitura = false;
+    st = { ...st, trechos, ultimoComando: { ...anotarComando({ ...cmd, trechos }, antes), ouvido: t.texto } };
+    avisar();
+    return;
+  }
+  if (cmd) {
+    const base = cmd.antes ? [...st.trechos, montarTrecho({ ...t, texto: cmd.antes })] : st.trechos;
+    const r = aplicarComando(base, cmd);
+    esperandoReleitura = cmd.tipo === 'trecho' && !cmd.releitura && base.length > 0;
+    st = { ...st, trechos: r.trechos, ultimoComando: anotarComando(r, base) };
+    // o certo veio na mesma fala: "errei, a casa é asilo inviolável"
+    if (cmd.releitura) st = { ...st, trechos: [...st.trechos, montarTrecho({ ...t, texto: cmd.releitura })] };
+    avisar();
+    return;
+  }
+  if (esperandoReleitura) {
+    esperandoReleitura = false;
+    const { antes } = st.ultimoComando || {};
+    const r = antes && reencaixar(antes, t.texto);
+    if (r) st = { ...st, trechos: r.trechos, ultimoComando: anotarComando({ ...r, descricao: st.ultimoComando.descricao }, antes) };
+  }
+  // o aviso do último comando continua na tela: antes ele sumia na primeira palavra seguinte,
+  // e o "Desfazer" ia junto
+  st = { ...st, trechos: [...st.trechos, montarTrecho(t)] };
+  avisar();
+}
+
+const novoLeitor = () => criarLeitor({
+  aoTrecho: receberTrecho,
+  aoParcial: (t) => {
+    if (t) marcarFala();
+    mudar({ parcial: t });
+  },
+  aoErro: (cod) => mudar({ erro: TEXTO_ERRO[cod] || `O navegador relatou um problema no microfone (${cod}).` }),
+  aoParar: () => {
+    if (st.ativa && st.fase !== 'manual') encerrar({ porErro: true });
+  },
+});
+
 // ---------- começar, pausar, encerrar ----------
 export async function iniciar(cfg) {
   if (st.ativa) return;
@@ -259,6 +320,7 @@ export async function iniciar(cfg) {
   };
   ultimaFala = agora();
   pausaAberta = null;
+  esperandoReleitura = false;
   avisar();
 
   // a gravação pede o microfone primeiro: uma permissão serve para as duas coisas
@@ -280,37 +342,7 @@ export async function iniciar(cfg) {
     }
   }
 
-  leitor = criarLeitor({
-    aoTrecho: (t) => {
-      if (!t?.texto) return;
-      marcarFala();
-      // "errei, reescreva o inciso onze": a fala não vira texto, vira correção.
-      const cmd = acharComando(t.texto);
-      if (cmd) {
-        const base = cmd.antes
-          ? [...st.trechos, montarTrecho({ ...t, texto: cmd.antes })]
-          : st.trechos;
-        const r = aplicarComando(base, cmd);
-        st = {
-          ...st,
-          trechos: r.trechos,
-          ultimoComando: { descricao: r.descricao, apagado: r.apagado, antes: base, em: agora() },
-        };
-        avisar();
-        return;
-      }
-      st = { ...st, trechos: [...st.trechos, montarTrecho(t)], ultimoComando: null };
-      avisar();
-    },
-    aoParcial: (t) => {
-      if (t) marcarFala();
-      mudar({ parcial: t });
-    },
-    aoErro: (cod) => mudar({ erro: TEXTO_ERRO[cod] || `O navegador relatou um problema no microfone (${cod}).` }),
-    aoParar: () => {
-      if (st.ativa && st.fase !== 'manual') encerrar({ porErro: true });
-    },
-  });
+  leitor = novoLeitor();
   try {
     leitor.iniciar();
   } catch (e) {
@@ -348,17 +380,7 @@ export function retomarManual() {
     // o leitor pode ter sido encerrado pelo navegador; recriamos abaixo
   }
   if (!leitor?.ativo?.()) {
-    leitor = criarLeitor({
-      aoTrecho: (t) => {
-        if (!t?.texto) return;
-        marcarFala();
-        st = { ...st, trechos: [...st.trechos, montarTrecho(t)] };
-        avisar();
-      },
-      aoParcial: (t) => { if (t) marcarFala(); mudar({ parcial: t }); },
-      aoErro: (cod) => mudar({ erro: TEXTO_ERRO[cod] || `Problema no microfone (${cod}).` }),
-      aoParar: () => { if (st.ativa && st.fase !== 'manual') encerrar({ porErro: true }); },
-    });
+    leitor = novoLeitor();
     try {
       leitor.iniciar();
     } catch (e) {
@@ -372,30 +394,38 @@ export function retomarManual() {
 
 // encerra a escuta e deixa a sessão pronta para revisão e gravação final
 export async function encerrar({ porErro = false } = {}) {
-  if (!st.ativa || st.fase === 'revisando') return st;
+  // A fase muda ANTES de parar o leitor: parar chama esta função de novo pelo `aoParar`.
+  if (!st.ativa || st.fase === 'revisando' || st.fase === 'encerrando') return st;
   fecharPausa();
   clearInterval(relogio);
   clearInterval(tickRascunho);
   clearInterval(tickConta);
-  // Mesma armadilha da pausa manual, e aqui ela era pior: parar o leitor chamava esta
-  // função de novo, que parava o leitor de novo, sem fim, até estourar a pilha.
+  st = { ...st, fase: 'encerrando' };
+  avisar();
+  const g = gravador;
+  gravador = null;
+  const l = leitor;
+  leitor = null;
+  // O navegador entrega as últimas palavras um instante depois de mandarmos parar. Antes a
+  // revisão abria sem esperar, e o fim da leitura se perdia.
+  const [audio] = await Promise.all([g ? g.parar() : null, l?.parar()]);
+  if (st.fase !== 'encerrando') return st; // descartada enquanto esperávamos
+
+  if (porErro && !st.trechos.length) {
+    // microfone bloqueado antes da primeira palavra: não há o que revisar, só o motivo
+    st = { ...vazio(), erro: st.erro || 'A escuta foi interrompida antes da primeira palavra.' };
+    avisar();
+    return st;
+  }
   st = {
     ...st,
     ativa: false, // acabou de ouvir: a tela deve mostrar a revisão, não a leitura ao vivo
     fase: 'revisando',
     parcial: '',
-    erro: porErro ? 'A escuta foi interrompida. O que já foi lido está guardado.' : st.erro,
+    audio: audio || st.audio,
+    erro: porErro ? `${st.erro || 'A escuta foi interrompida.'} O que já foi lido está guardado.` : st.erro,
   };
   avisar();
-  leitor?.parar();
-  leitor = null;
-
-  const g = gravador;
-  gravador = null;
-  if (g) {
-    const a = await g.parar();
-    if (a) mudar({ audio: a });
-  }
   gravarRascunho();
   await gravarNaConta({ finalizando: true });
   return st;
