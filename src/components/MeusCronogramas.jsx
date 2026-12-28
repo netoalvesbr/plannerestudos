@@ -41,7 +41,7 @@ export default function MeusCronogramas({ ctx, abrir }) {
         <h1 style={{ margin: 0 }}>📆 Meus cronogramas</h1>
         <div className="linha">
           <button className="btn pri" onClick={() => { setNovo(!novo); setMix(false); }} aria-expanded={novo}>➕ Criar cronograma novo</button>
-          <button className="btn" onClick={() => { setMix(!mix); setNovo(false); }} aria-expanded={mix} disabled={seguindo.length < 2} title={seguindo.length < 2 ? 'Acompanhe pelo menos 2 concursos' : ''}>🔀 Combinar concursos</button>
+          <button className="btn" onClick={() => { if (!ctx.acesso.completo) return ctx.verPlanos('combinado'); setMix(!mix); return setNovo(false); }} aria-expanded={mix} disabled={ctx.acesso.completo && seguindo.length < 2} title={ctx.acesso.completo && seguindo.length < 2 ? 'Acompanhe pelo menos 2 concursos' : ''}>{ctx.acesso.completo ? '🔀' : '🔒'} Combinar concursos</button>
         </div>
       </div>
       <p className="sub">Você pode ter um cronograma para cada concurso (e para cada fase ou área) ou <b>combinar vários concursos num cronograma só</b>, com as matérias misturadas nas horas que você definir por dia.</p>

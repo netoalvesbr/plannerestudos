@@ -19,7 +19,7 @@ export default function Estudar({ ctx }) {
     <div>
       <div className="abas" role="tablist" aria-label="Formas de estudar">
         {ABAS.map(([k, rot]) => (
-          <button key={k} role="tab" aria-selected={aba === k} onClick={() => ctx.setPrefs({ estudarAba: k })}>{rot}</button>
+          <button key={k} role="tab" aria-selected={aba === k} onClick={() => ctx.setPrefs({ estudarAba: k })}>{k === 'voz' && !ctx.acesso.completo ? rot.replace('🎙️', '🔒') : rot}</button>
         ))}
       </div>
       {aba === 'pdf' && <PdfInterativo ctx={ctx} />}

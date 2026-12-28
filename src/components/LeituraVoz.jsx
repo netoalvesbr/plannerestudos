@@ -21,6 +21,7 @@ import { juntarFaixas } from '../lib/sumario.js';
 import { TEXTO_GRAVACAO, emMB, suporteGravacao } from '../lib/gravadorAudio.js';
 import { CONFIANCA_MINIMA, TEXTO_SUPORTE, contarPalavras, porMinuto, suporteVoz } from '../lib/vozLeitura.js';
 import { TIPOS_OBRA, comMinhaObra, juntarObras, obrasDoBanco } from '../lib/obras.js';
+import { SoNoCompleto } from './Planos.jsx';
 
 // O áudio da leitura não fica na nuvem: ao guardar, ele é baixado para o aparelho e na conta
 // fica só o registro do que foi lido. Estas duas funções cuidam do arquivo baixado.
@@ -178,7 +179,7 @@ export default function LeituraVoz({ ctx }) {
   const comecar = async () => {
     setErro(null);
     setAviso(null);
-    if (!suporte.ok) return;
+    if (!suporte.ok || !ctx.acesso.completo) return;
     if (!materia) {
       setErro('Escolha a matéria antes de começar.');
       return;
@@ -423,6 +424,10 @@ export default function LeituraVoz({ ctx }) {
   const pausadoNaMao = st.fase === 'manual';
   const ativo = st.ativa;
   const revisando = st.fase === 'revisando';
+  // plano gratuito: não começa leitura nova, mas termina a que já estava em andamento e continua
+  // abrindo, copiando e apagando as que guardou antes
+  const bloqueado = !ctx.acesso.completo && !ativo && !revisando;
+  const montando = !ativo && !revisando && !bloqueado;
   const segSalvo = st.salvoEm ? Math.round((Date.now() - st.salvoEm) / 1000) : null;
 
   return (
@@ -435,7 +440,19 @@ export default function LeituraVoz({ ctx }) {
         Diga a pontuação em voz alta ("vírgula", "dois pontos", "abre parêntese") e ela escreve o sinal.
       </p>
 
-      {recuperavel && !ativo && !revisando && (
+      {bloqueado && (
+        <SoNoCompleto ctx={ctx} motivo="voz">
+          {leituras.length > 0 && <p className="sub">As suas leituras anteriores continuam aqui embaixo: dá para abrir, copiar e apagar.</p>}
+          {recuperavel && (
+            <p>
+              Há também um texto não finalizado neste aparelho.{' '}
+              <button className="btn peq" onClick={() => navigator.clipboard?.writeText(semMarcas(recuperavel.trechos.map((t) => t.texto).join(' ')))}>📋 Copiar o texto</button>
+            </p>
+          )}
+        </SoNoCompleto>
+      )}
+
+      {recuperavel && montando && (
         <div className="card" style={{ borderColor: 'var(--alerta)', borderWidth: 2 }}>
           <b>Você tem uma leitura não finalizada</b>
           <p className="sub peq" style={{ margin: '4px 0' }}>
@@ -455,7 +472,7 @@ export default function LeituraVoz({ ctx }) {
         </div>
       )}
 
-      {!ativo && !revisando && (
+      {montando && (
         <div className="card">
           <div className="filtros">
             <label className="campo">Matéria *
@@ -608,7 +625,7 @@ export default function LeituraVoz({ ctx }) {
         </div>
       )}
 
-      {!ativo && !revisando && obras.length > 0 && (
+      {montando && obras.length > 0 && (
         <div className="card">
           <h3 style={{ marginTop: 0 }}>📚 Escolha o material</h3>
           <p className="sub peq" style={{ marginTop: 0 }}>
@@ -651,7 +668,7 @@ export default function LeituraVoz({ ctx }) {
         </div>
       )}
 
-      {!ativo && !revisando && (
+      {montando && (
         <SumarioLivro
           obra={obra}
           setObra={setObra}
@@ -743,7 +760,7 @@ export default function LeituraVoz({ ctx }) {
       )}
 
       <div className="linha" style={{ marginBottom: 14 }}>
-        {!ativo && !revisando && <button className="btn pri" onClick={comecar}>🎙️ Começar a ler</button>}
+        {montando && <button className="btn pri" onClick={comecar}>🎙️ Começar a ler</button>}
         {(lendo || emPausa) && <button className="btn" onClick={sessao.pausarManual}>⏸ Pausar</button>}
         {pausadoNaMao && <button className="btn pri" onClick={sessao.retomarManual}>▶️ Retomar</button>}
         {ativo && st.fase !== 'encerrando' && <button className="btn" onClick={() => sessao.encerrar()}>⏹ Terminar e guardar</button>}

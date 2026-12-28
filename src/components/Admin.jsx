@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { dadosAdmin, definirPlano, mudarSituacaoSugestao, planosDosUsuarios, todasSugestoes } from '../lib/remoto.js';
+import { DIAS_TESTE } from '../data/config.js';
 import ImportarLeis from './ImportarLeis.jsx';
 import ObrasAdmin from './ObrasAdmin.jsx';
 import VisitasSite from './VisitasSite.jsx';
@@ -11,7 +12,14 @@ const fmtD = (d) => (d ? new Date(d).toLocaleDateString('pt-BR') : '—');
 const fmtDH = (d) => (d ? new Date(d).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—');
 const PERIODOS = { dia: ['Hoje', 0], semana: ['Últimos 7 dias', 6], mes: ['Últimos 30 dias', 29] };
 const PROV = { google: 'Google', email: 'E-mail e senha' };
-const PLANOS = { teste: 'Teste grátis', mensal: 'Mensal', ilimitado: 'Ilimitado' };
+const PLANOS = { teste: 'Teste / gratuito', mensal: 'Completo mensal', ilimitado: 'Completo sem prazo' };
+// o que a pessoa tem hoje: mesma conta de meu_plano(), no banco (013_plano_teste.sql)
+function planoHoje(u, p) {
+  if (p?.plano === 'ilimitado' || (p?.plano === 'mensal' && !p.ate)) return '✓ completo, sem prazo';
+  const ate = p?.ate ? new Date(p.ate) : new Date(new Date(u.criado_em).getTime() + DIAS_TESTE * DIA);
+  if (ate <= new Date()) return `gratuito (${p?.plano === 'mensal' ? 'assinatura venceu' : 'teste terminou'} em ${fmtD(ate)})`;
+  return `✓ ${p?.plano === 'mensal' ? 'completo' : 'testando o completo'} até ${fmtD(ate)}`;
+}
 const TIPO_SUG = { sugestao: '💡 Sugestão', problema: '🐞 Problema', duvida: '❓ Dúvida', elogio: '👍 Elogio' };
 const SIT_SUG = { nova: 'Recebida', lendo: 'Em análise', feita: '✓ Atendida', arquivada: 'Arquivada' };
 
@@ -190,7 +198,7 @@ export default function Admin() {
                     >
                       {Object.entries(PLANOS).map(([k, rot]) => <option key={k} value={k}>{rot}</option>)}
                     </select>
-                    {planos[u.id]?.plano === 'ilimitado' && <div className="peq sobe">✓ acesso liberado</div>}
+                    {!planos._faltaTabela && <div className="peq sub">{planoHoje(u, planos[u.id])}</div>}
                     {planos[u.id]?.plano !== 'ilimitado' && (
                       <>
                         <input
@@ -206,11 +214,6 @@ export default function Admin() {
                             + 1 mês
                           </button>
                         </div>
-                        {planos[u.id]?.ate && (
-                          <div className="peq sub">
-                            {new Date(planos[u.id].ate) > new Date() ? `vale até ${fmtD(planos[u.id].ate)}` : `✗ venceu em ${fmtD(planos[u.id].ate)}`}
-                          </div>
-                        )}
                       </>
                     )}
                   </td>

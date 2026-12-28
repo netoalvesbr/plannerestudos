@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { registrarTentativaOAB } from '../lib/oab2.js';
 import { fontesDe } from '../lib/fontesOAB.js';
+import { SoNoCompleto } from './Planos.jsx';
+import { TREINOS_OAB_GRATIS } from '../data/planos.js';
 import { baixarWord, documentoABNT, imprimirPDF } from '../lib/abnt.js';
 
 // ⚖️ 2ª fase OAB (Direito Constitucional): 70 treinos do caderno, montados etapa por etapa.
@@ -172,6 +174,8 @@ export default function SegundaFaseOAB({ ctx }) {
   const log = (etapa, escolha, acertou, tentativa) => registrarTentativaOAB({ treino: cur, peca: T.peca, etapa, escolha: String(escolha).slice(0, 300), acertou, tentativa });
 
   const feito = (n) => !!E.t?.[n]?.fim;
+  // plano gratuito: os primeiros treinos; o que a pessoa já tinha começado continua aberto
+  const aberto = (n) => ctx.acesso.completo || n <= TREINOS_OAB_GRATIS || temResposta(E.t?.[n]);
   const salvos = salvosDe(E);
   const idAtual = s.sid || 'a' + cur;
   const copia = salvos.find((x) => x.id === idAtual && x.n === cur);
@@ -408,14 +412,16 @@ export default function SegundaFaseOAB({ ctx }) {
           <summary className="btn peq">Escolher outro treino</summary>
         <div className="oab-grade" role="group" aria-label="Escolher treino" style={{ marginTop: 8 }}>
           {D.map((x) => (
-            <button key={x.n} className={(feito(x.n) ? 'feito ' : E.t?.[x.n] ? 'meio ' : '') + (x.n === cur ? 'atual' : '')} aria-current={x.n === cur} aria-label={`Treino ${x.n}${feito(x.n) ? ', concluído' : ''}`} onClick={() => ir(x.n)}>
-              {feito(x.n) ? '✓' : num(x.n)}
+            <button key={x.n} className={(feito(x.n) ? 'feito ' : E.t?.[x.n] ? 'meio ' : '') + (x.n === cur ? 'atual' : '')} aria-current={x.n === cur} aria-label={`Treino ${x.n}${feito(x.n) ? ', concluído' : ''}${aberto(x.n) ? '' : ', só no plano completo'}`} onClick={() => ir(x.n)}>
+              {feito(x.n) ? '✓' : num(x.n)}{aberto(x.n) ? '' : ' 🔒'}
             </button>
           ))}
         </div>
         </details>
       </div>
       <h2>Treino nº {num(cur)}{feito(cur) && <span className="sub"> · ✓ concluído</span>}</h2>
+      {!aberto(cur) && <SoNoCompleto ctx={ctx} motivo="oab2"><p><button className="btn" onClick={() => ir(1)}>Ir para o treino nº 01</button></p></SoNoCompleto>}
+      {aberto(cur) && <>
       <div className="abas oab-abas" role="tablist" aria-label="Partes do treino">
         {abas.map(([k, rot, ok]) => <button key={k} role="tab" aria-selected={aba === k} onClick={() => salvar({ aba: k })}>{rot}{ok ? ' ✓' : ''}</button>)}
       </div>
@@ -437,6 +443,7 @@ export default function SegundaFaseOAB({ ctx }) {
         </div>
       )}
       {aba === 'desempenho' && <Desempenho D={D} salvos={salvos} pendentes={Object.entries(E.t || {}).filter(([n, x]) => temResposta(x) && !salvos.some((y) => y.id === (x.sid || 'a' + n) && igual(y.s, respostasDe(x)))).length} />}
+      </>}
     </div>
   );
 }
