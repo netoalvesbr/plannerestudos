@@ -53,8 +53,44 @@ export function agruparLinhas(trechos) {
     .sort((a, b) => a.base - b.base);
 }
 
+// "CONSTI-" + "TUCIONAL" → "CONSTITUCIONAL"; "HISTÓRICO-" + "-EVOLUTIVO" → "HISTÓRICO-EVOLUTIVO"
+export function emendarTexto(a, b) {
+  if (/\p{L}-$/u.test(a)) {
+    if (b.startsWith('-')) return a + b.slice(1);
+    if (/^\p{Ll}/u.test(b) || (/\p{Lu}-$/u.test(a) && /^\p{Lu}/u.test(b))) return a.slice(0, -1) + b;
+  }
+  return `${a} ${b}`;
+}
+
+/**
+ * Muitos sumários têm duas colunas por página. Lidas de lado a lado, elas se misturavam
+ * ("CAPÍTULO I ..... 49 6.4. Constituição dúctil"). Devolve os trechos de cada coluna, ou
+ * tudo junto quando a página tem uma coluna só.
+ */
+export function separarColunas(trechos, largura) {
+  let melhor = null;
+  for (let g = 0.38; g <= 0.62; g += 0.01) {
+    const x = g * largura;
+    const cruzam = trechos.filter((t) => t.x < x - 1 && t.x + t.w > x + 1).length;
+    if (!melhor || cruzam < melhor.cruzam) melhor = { cruzam, xs: [x] };
+    else if (cruzam === melhor.cruzam) melhor.xs.push(x);
+  }
+  if (!melhor || melhor.cruzam > Math.max(2, trechos.length * 0.04)) return [trechos];
+  const x = melhor.xs[Math.floor(melhor.xs.length / 2)];
+  const esq = trechos.filter((t) => t.x < x);
+  const dir = trechos.filter((t) => t.x >= x);
+  const linhasEsq = agruparLinhas(esq);
+  const linhasDir = agruparLinhas(dir);
+  // numa coluna só, a metade direita tem apenas pontinhos e números de página
+  const comLetra = linhasDir.filter((l) => /\p{L}{3}/u.test(l.texto)).length;
+  const comPagina = linhasEsq.filter((l) => /\d$/.test(l.texto)).length;
+  const duas = linhasDir.length >= 4 && linhasEsq.length >= 4
+    && comLetra >= linhasDir.length * 0.6 && comPagina >= linhasEsq.length * 0.25;
+  return duas ? [esq, dir] : [trechos];
+}
+
 const unir = (a, b) => ({
-  texto: `${a.texto} ${b.texto}`,
+  texto: emendarTexto(a.texto, b.texto),
   x0: Math.min(a.x0, b.x0), x1: Math.max(a.x1, b.x1),
   xTitulo: Math.max(a.xTitulo, b.xTitulo),
   topo: Math.min(a.topo, b.topo), base: Math.max(a.base, b.base),
@@ -66,36 +102,50 @@ const comecaNumerado = (t) => /^(\d{1,2}(\.\d{1,2}){0,4}[.)\s-–—]|[IVXLC]{1,
 
 // Transforma as linhas de uma folha em itens do sumário. Títulos longos costumam quebrar em
 // duas linhas e só a última traz a página: essas são juntadas num item só.
+const TITULO_SOLTO = /^(t[íi]tulo|parte|livro)\s+([ivxlc]+|\d+)(?![\p{L}\d])/iu;
 export function itensDaFolha(linhas) {
   const out = [];
   let pend = null;
+  // "TÍTULO I – TEORIA DA CONSTITUIÇÃO" costuma vir sem número de página: entra assim mesmo
+  const soltarTitulo = () => {
+    if (pend && TITULO_SOLTO.test(pend.texto)) out.push({ titulo: pend.texto, pagina: null, nivel: 1, linha: pend });
+  };
   for (const l of linhas) {
     const t = l.texto;
     if (!t || ehCabecalho(t) || ehTituloSumario(t)) {
+      soltarTitulo();
       pend = null;
       continue;
     }
     let it = partir(t);
     let linha = l;
     if (pend) {
-      const perto = l.topo - pend.base < pend.alt * 1.3 && l.x0 >= pend.x0 - pend.alt * 0.5;
-      const junto = perto && !comecaNumerado(t) ? partir(`${pend.texto} ${t}`) : null;
+      // o título fica no centro, e o nome dele pode começar mais à esquerda
+      const perto = l.novaColuna || (TITULO_SOLTO.test(pend.texto) ? l.topo - pend.base < pend.alt * 2.5
+        : l.topo - pend.base < pend.alt * 1.3 && l.x0 >= pend.x0 - pend.alt * 0.5);
+      const junto = perto && !comecaNumerado(t) ? partir(emendarTexto(pend.texto, t)) : null;
       if (junto) {
         it = junto;
-        linha = unir(pend, l);
+        linha = l.novaColuna ? l : unir(pend, l);
+        pend = null;
       }
     }
     if (it) {
+      soltarTitulo();
       out.push({ ...it, linha });
       pend = null;
     } else if (/\p{L}/u.test(t) && t.length < 160) {
       // pode ser a primeira metade de um título que continua embaixo
-      const continua = pend && l.topo - pend.base < pend.alt * 1.3 && !comecaNumerado(t);
+      const folga = pend && TITULO_SOLTO.test(pend.texto) ? 2.5 : 1.3;
+      const continua = pend && !l.novaColuna && l.topo - pend.base < pend.alt * folga && !comecaNumerado(t);
+      if (!continua) soltarTitulo();
       pend = continua ? unir(pend, l) : l;
     } else {
+      soltarTitulo();
       pend = null;
     }
   }
+  soltarTitulo();
   return out;
 }
 
@@ -221,7 +271,11 @@ async function linhasDa(doc, numero) {
   const pagina = await doc.getPage(numero);
   const vp1 = pagina.getViewport({ scale: 1 });
   const conteudo = await pagina.getTextContent();
-  const linhas = agruparLinhas(trechosDaPagina(conteudo, vp1));
+  const linhas = separarColunas(trechosDaPagina(conteudo, vp1), vp1.width).flatMap((col, c) => {
+    const ls = agruparLinhas(col);
+    const margem = Math.min(...ls.map((l) => l.x0));
+    return ls.map((l, i) => ({ ...l, recuo: l.x0 - margem, novaColuna: c > 0 && i === 0 }));
+  });
   return { pagina, vp1, linhas, itens: itensDaFolha(linhas) };
 }
 
@@ -293,7 +347,7 @@ async function fotografar(folha, itens, indiceFolha, altMediana) {
     const tamanho = altMediana ? Math.round(Math.min(1.8, Math.max(0.75, (l.partes?.[0]?.alt || l.alt) / altMediana)) * 100) / 100 : 1;
     const resto = { ...it };
     delete resto.linha;
-    return { ...resto, folha: indiceFolha, caixa, estilo: { cor, fundo, tamanho, ...estiloDaFonte(pagina, l.trechos) } };
+    return { ...resto, recuo: (l.partes?.[0]?.recuo ?? l.recuo ?? 0) / vp1.width, folha: indiceFolha, caixa, estilo: { cor, fundo, tamanho, ...estiloDaFonte(pagina, l.trechos) } };
   });
 
   const blob = await new Promise((ok) => canvas.toBlob(ok, 'image/jpeg', QUALIDADE_FOTO));
@@ -350,15 +404,24 @@ export async function lerSumarioReal(arquivo, { paginas = null, aoProgredir } = 
   daPagina = sequenciaCrescente(daPagina);
 
   // nível: numeração ("2.3.1" = 3), senão o recuo e o tamanho da letra
-  if (daPagina.length) {
-    const recuos = [...new Set(daPagina.map((it) => Math.round(it.caixa.x * 50)))].sort((a, b) => a - b);
+  if (daPagina.some((it) => /^cap[íi]tulo\s/i.test(it.titulo))) {
+    // livro dividido em capítulos: o capítulo contém o "1.", que contém o "1.1"
+    for (const it of daPagina) {
+      const num = /^(\d{1,2}(?:\.\d{1,2})*)[.)\s]/.exec(it.titulo);
+      if (/^(cap[íi]tulo|t[íi]tulo|parte|livro)\s/i.test(it.titulo)) it.nivel = 1;
+      else it.nivel = num ? Math.min(4, num[1].split('.').length + 1) : 2;
+    }
+  } else if (daPagina.length) {
+    const recuos = [...new Set(daPagina.map((it) => Math.round(it.recuo * 50)))].sort((a, b) => a - b);
     for (const it of daPagina) {
       if (/^\d{1,2}(\.\d{1,2})+/.test(it.titulo)) continue; // nível já veio da numeração
-      const r = recuos.indexOf(Math.round(it.caixa.x * 50));
+      const r = recuos.indexOf(Math.round(it.recuo * 50));
       const porRecuo = Math.min(4, r + 1);
       it.nivel = it.estilo.tamanho >= 1.15 ? 1 : Math.max(it.nivel === 1 ? 1 : 2, porRecuo);
     }
   }
+
+  daPagina.forEach((it) => delete it.recuo);
 
   // 3. qual lista usar: a da página do livro (é a que a pessoa vê) ou a do índice do PDF
   const usarPagina = daPagina.length >= Math.max(3, Math.min(5, doIndice.length * 0.5));

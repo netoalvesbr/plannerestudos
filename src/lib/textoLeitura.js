@@ -349,3 +349,23 @@ export function lerTopico(frase) {
 }
 
 export const textoDoTopico = ({ rotulo, titulo }) => [rotulo, titulo].filter(Boolean).join(' – ');
+
+/**
+ * Tira do texto o tópico de número `i` (na ordem em que aparecem): o título e tudo o que foi
+ * lido até o próximo. Devolve { texto, titulo, palavras } ou null.
+ */
+export function semTopico(texto, i) {
+  const pars = paragrafosDe(texto);
+  const inicios = pars.flatMap((p, k) => (lerTopico(p) ? [k] : []));
+  if (inicios[i] == null) return null;
+  const tirados = pars.slice(inicios[i], inicios[i + 1] ?? pars.length);
+  const { rotulo, titulo, resto } = lerTopico(tirados[0]);
+  return {
+    texto: [...pars.slice(0, inicios[i]), ...pars.slice(inicios[i] + tirados.length)].join('\n\n'),
+    titulo: textoDoTopico({ rotulo, titulo }),
+    palavras: [resto || '', ...tirados.slice(1)].join(' ').split(/\s+/).filter(Boolean).length,
+  };
+}
+
+/** O texto pronto para mostrar: o salvamento automático guarda tudo corrido, sem parágrafos. */
+export const comParagrafos = (texto) => (/\n\s*\n/.test(texto || '') ? texto : organizarParagrafos(texto || ''));

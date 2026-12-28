@@ -11,11 +11,12 @@
 //  2. A leitura continua enquanto a pessoa usa o resto da plataforma (janela flutuante).
 //  3. A pessoa pode pausar e retomar na mão, além da pausa automática no silêncio.
 //
-// Limite honesto: o áudio não é recuperável depois de a aba fechar. O texto é recuperado,
-// o áudio não — por isso avisamos antes de sair da página com leitura aberta.
+//  4. A gravação também tem cópia no aparelho (ver `audioGuardado.js`): fechar ou recarregar
+//     a página no meio da leitura não perde mais o áudio.
 
 import { getModo } from './store.js';
 import { atualizarLeitura, salvarLeitura } from './remoto.js';
+import { guardarPedaco, lerAudioGuardado, limparAudioGuardado } from './audioGuardado.js';
 import { criarGravador, suporteGravacao } from './gravadorAudio.js';
 import { arrumarTrecho, contarPalavras, criarLeitor, deixouAberto, TEXTO_ERRO } from './vozLeitura.js';
 import { arrumarDitado, normalizarEspacos, PADRAO_DITADO } from './ditado.js';
@@ -44,6 +45,8 @@ const vazio = () => ({
   escrevendoFim: false,  // pausou, mas o navegador ainda está entregando as últimas palavras
   ultimoComando: null,   // { descricao, apagado, antes, ate } do último "errei, reescreva…"
   idRemoto: null,
+  segAntes: 0,           // tempo que a leitura já tinha quando foi continuada
+  original: null,        // como a leitura continuada estava, para o Descartar devolver
   salvoEm: 0,
   salvando: false,
   erroSalvar: null,
@@ -140,6 +143,8 @@ function gravarRascunho() {
       pausas: st.pausas,
       inicio: st.inicio,
       idRemoto: st.idRemoto,
+      segAntes: st.segAntes,
+      original: st.original,
       em: agora(),
     }));
     mudar({ salvoEm: agora() });
@@ -177,6 +182,8 @@ async function gravarNaConta({ finalizando = false } = {}) {
     materia: st.cfg.materia,
     assunto: st.cfg.assunto,
     obra: st.cfg.obra,
+    titulo: st.cfg.titulo,
+    capitulo: st.cfg.capitulo,
     paginaIni: st.cfg.paginaIni,
     paginaFim: st.cfg.paginaFim,
     texto: textoCorrido(),
@@ -315,10 +322,15 @@ const novoLeitor = () => criarLeitor({
 });
 
 // ---------- começar, pausar, encerrar ----------
-export async function iniciar(cfg) {
+/**
+ * `anterior` continua uma leitura que já existe: { trechos, segLidos, segAntes, pausas,
+ * idRemoto, original }. O que for lido agora entra depois dela, no mesmo registro.
+ */
+export async function iniciar(cfg, anterior = {}) {
   if (st.ativa) return;
   st = {
     ...vazio(),
+    ...anterior,
     ativa: true,
     fase: 'lendo',
     cfg: { limiar: LIMIAR_PADRAO, ...cfg },
@@ -328,12 +340,16 @@ export async function iniciar(cfg) {
   pausaAberta = null;
   esperandoReleitura = false;
   avisar();
+  await limparAudioGuardado(); // sobra de uma leitura antiga
 
   // a gravação pede o microfone primeiro: uma permissão serve para as duas coisas
   if (cfg.gravar && suporteGravacao().ok) {
     const g = criarGravador({
       aoErro: (m) => mudar({ erro: m }),
-      aoPedaco: (b) => mudar({ bytesAudio: b }),
+      aoPedaco: (b, pedaco) => {
+        if (pedaco) guardarPedaco(st.inicio, pedaco, g.formato);
+        mudar({ bytesAudio: b });
+      },
     });
     try {
       await g.iniciar();
@@ -452,11 +468,14 @@ export function concluir() {
   clearInterval(tickRascunho);
   clearInterval(tickConta);
   limparRascunho();
+  limparAudioGuardado();
   st = vazio();
   avisar();
 }
 
 export function descartar() {
+  // a leitura continuada volta a ser o que era antes de continuar
+  if (st.original && st.idRemoto) atualizarLeitura(st.idRemoto, st.original).catch(() => {});
   st = { ...st, ativa: false, fase: 'parado' };
   leitor?.parar();
   gravador?.parar();
@@ -465,8 +484,28 @@ export function descartar() {
   concluir();
 }
 
+/** O que foi lido numa leitura já guardada, pronto para `iniciar` continuar. */
+export const continuacaoDe = (l, texto) => ({
+  trechos: trechosDoTexto(texto),
+  segLidos: l.segundos || 0,
+  segAntes: l.segundos || 0,
+  idRemoto: l.id,
+  original: {
+    materia: l.materia, assunto: l.assunto, obra: l.obra, titulo: l.titulo, capitulo: l.capitulo,
+    paginaIni: l.pagina_ini, paginaFim: l.pagina_fim, texto: l.texto, palavras: l.palavras, segundos: l.segundos,
+  },
+});
+
+/** O mesmo, para o rascunho de uma aba que fechou no meio. */
+export const continuacaoDoRascunho = (r) => ({
+  trechos: r.trechos || [], segLidos: r.segLidos || 0, segAntes: r.segAntes || 0,
+  pausas: r.pausas || [], idRemoto: r.idRemoto || null, original: r.original || null,
+});
+
+export const audioDoRascunho = (r) => lerAudioGuardado(r?.inicio);
+
 // retoma um rascunho deixado por uma aba que fechou
-export function recuperar(r) {
+export function recuperar(r, audio = null) {
   st = {
     ...vazio(),
     ativa: false,
@@ -478,12 +517,15 @@ export function recuperar(r) {
     pausas: r.pausas || [],
     inicio: r.inicio || agora(),
     idRemoto: r.idRemoto || null,
+    segAntes: r.segAntes || 0,
+    original: r.original || null,
+    audio,
   };
   avisar();
   return st;
 }
 
-// Avisa antes de fechar a aba com leitura aberta: o texto é recuperável, o áudio não.
+// Avisa antes de fechar a aba com leitura aberta.
 if (typeof window !== 'undefined') {
   window.addEventListener('beforeunload', (e) => {
     if (!st.ativa) return;

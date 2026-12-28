@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import * as leitura from '../lib/sessaoLeitura.js';
 
 // Avisa quando o site foi atualizado e a página aberta ainda é a versão antiga
 // (compara o arquivo principal desta página com o que o servidor entrega agora).
@@ -6,6 +7,8 @@ const atual = () => document.querySelector('script[type="module"][src*="/assets/
 
 export default function NovaVersao() {
   const [nova, setNova] = useState(false);
+  const [lendo, setLendo] = useState(false);
+  useEffect(() => leitura.assinar((s) => setLendo(s.ativa || s.fase === 'revisando')), []);
   useEffect(() => {
     const meu = atual();
     if (!meu) return undefined;
@@ -31,7 +34,8 @@ export default function NovaVersao() {
       window.removeEventListener('focus', conferir);
     };
   }, []);
-  if (!nova) return null;
+  // no meio de uma leitura em voz alta, atualizar interromperia a gravação: o aviso espera
+  if (!nova || lendo) return null;
   return (
     <p className="aviso" role="status" style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap', background: 'var(--pri-claro)', color: 'var(--txt)' }}>
       <span>🔄 <b>O EstudaAí foi atualizado.</b> Esta página ainda está na versão anterior; atualize para usar as novidades. Seus dados não são perdidos.</span>

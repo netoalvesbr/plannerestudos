@@ -625,12 +625,20 @@ const leitLocal = () => { try { return JSON.parse(localStorage.getItem(LS_LEIT) 
 
 const semTabelaLeit = (msg) => /leituras|does not exist|schema cache/i.test(msg || '');
 
+// título e capítulo só vão quando quem chama fala deles: corrigir o texto não os apaga
+const divisaoEscolhida = (d) => (d.titulo === undefined && d.capitulo === undefined ? {}
+  : { titulo: d.titulo || null, capitulo: d.capitulo || null });
+// banco ainda sem as colunas (021_leituras_capitulo.sql): a leitura é guardada sem elas
+const semColunaCapitulo = (e) => /titulo|capitulo/i.test(e?.message || '');
+const semDivisao = (linha) => { const r = { ...linha }; delete r.titulo; delete r.capitulo; return r; };
+
 export async function salvarLeitura(dados) {
   const linha = {
     concurso_id: dados.concursoId || null,
     materia: dados.materia || null,
     assunto: dados.assunto || null,
     obra: dados.obra || null,
+    ...divisaoEscolhida(dados),
     pagina_ini: dados.paginaIni || null,
     pagina_fim: dados.paginaFim || null,
     texto: dados.texto || '',
@@ -667,7 +675,9 @@ export async function salvarLeitura(dados) {
     linha.audio_tipo = dados.audio.mime || null;
   }
 
-  const { data, error } = await supabase.from('leituras').insert({ ...linha, user_id: user.id }).select().single();
+  const inserir = (l) => supabase.from('leituras').insert({ ...l, user_id: user.id }).select().single();
+  let { data, error } = await inserir(linha);
+  if (semColunaCapitulo(error)) ({ data, error } = await inserir(semDivisao(linha)));
   if (error) {
     if (caminho) await supabase.storage.from('leituras').remove([caminho]);
     if (recusaDoPlano(error)) throw erroDePlano(error, 'Guardar leituras');
@@ -683,6 +693,7 @@ export async function atualizarLeitura(id, dados) {
     materia: dados.materia || null,
     assunto: dados.assunto || null,
     obra: dados.obra || null,
+    ...divisaoEscolhida(dados),
     pagina_ini: dados.paginaIni || null,
     pagina_fim: dados.paginaFim || null,
     texto: dados.texto || '',
@@ -694,7 +705,9 @@ export async function atualizarLeitura(id, dados) {
     localStorage.setItem(LS_LEIT, JSON.stringify(lista));
     return;
   }
-  const { error } = await supabase.from('leituras').update(campos).eq('id', id);
+  const gravar = (c) => supabase.from('leituras').update(c).eq('id', id);
+  let { error } = await gravar(campos);
+  if (semColunaCapitulo(error)) ({ error } = await gravar(semDivisao(campos)));
   if (error) throw new Error(error.message);
 }
 

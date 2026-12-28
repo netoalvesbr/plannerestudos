@@ -17,9 +17,11 @@ import ConferirAutores from './ConferirAutores.jsx';
 import EditorTexto, { Linha, TextoLido } from './EditorTexto.jsx';
 import { PADRAO_DITADO, trocarAutor } from '../lib/ditado.js';
 import { semMarcas } from '../lib/marcas.js';
-import { juntarTrechosDeTopico, lerTopico, organizarParagrafos, textoDoTopico } from '../lib/textoLeitura.js';
+import { comParagrafos, juntarTrechosDeTopico, lerTopico, organizarParagrafos, semTopico, textoDoTopico, trechosDoTexto } from '../lib/textoLeitura.js';
 import { comecaPorPonto } from '../lib/pontos.js';
 import { juntarFaixas } from '../lib/sumario.js';
+import { agruparLeituras, capitulosDo, divisaoDaLeitura } from '../lib/divisao.js';
+import CampoCapitulo from './CampoCapitulo.jsx';
 import { TEXTO_GRAVACAO, emMB, suporteGravacao } from '../lib/gravadorAudio.js';
 import { CONFIANCA_MINIMA, TEXTO_SUPORTE, contarPalavras, porMinuto, suporteVoz } from '../lib/vozLeitura.js';
 import { TIPOS_OBRA, comMinhaObra, juntarObras, obrasDoBanco } from '../lib/obras.js';
@@ -108,6 +110,8 @@ export default function LeituraVoz({ ctx }) {
     obrasDoBanco().then(({ lista }) => setObrasBanco(lista)).catch(() => setObrasBanco([]));
   }, []);
 
+  // título e capítulo do livro; vazio = descobrir pelo sumário
+  const [divisao, setDivisao] = useState({ titulo: salvo.titulo || '', capitulo: salvo.capitulo || '' });
   const [paginaIni, setPaginaIni] = useState('');
   const [paginaFim, setPaginaFim] = useState('');
   const [limiar, setLimiar] = useState(salvo.limiar || 6);
@@ -133,6 +137,9 @@ export default function LeituraVoz({ ctx }) {
   const [editando, setEditando] = useState(null); // { id, texto }
   const [salvandoTexto, setSalvandoTexto] = useState(false);
   const [recuperavel, setRecuperavel] = useState(null);
+  const [audioRecuperavel, setAudioRecuperavel] = useState(null);
+  const [mudandoCap, setMudandoCap] = useState(null); // { id, titulo, capitulo }
+  const [apagado, setApagado] = useState(null); // último tópico apagado: { id, topico, texto, palavras }
   const [ultimoAudio, setUltimoAudio] = useState(null); // { blob, nome, bytes } da leitura recém-guardada
   const [naNuvem, setNaNuvem] = useState([]); // leituras antigas que ainda têm áudio na nuvem
   const [migrando, setMigrando] = useState(null); // { feito, total, fase }
@@ -156,7 +163,11 @@ export default function LeituraVoz({ ctx }) {
   );
 
   useEffect(() => {
-    if (!st.ativa && st.fase === 'parado') setRecuperavel(sessao.rascunho());
+    if (st.ativa || st.fase !== 'parado') return;
+    const r = sessao.rascunho();
+    setRecuperavel(r);
+    setAudioRecuperavel(null);
+    if (r) sessao.audioDoRascunho(r).then(setAudioRecuperavel);
   }, [st.ativa, st.fase]);
 
   useEffect(() => {
@@ -182,11 +193,15 @@ export default function LeituraVoz({ ctx }) {
   };
 
   // ----- sumário do livro -----
-  const escolherDoSumario = ({ titulo, ini, fim }) => {
+  const escolherDoSumario = ({ titulo, ini, fim, divisao: d }) => {
     setAssunto(titulo);
+    if (d) setDivisao({ titulo: d.titulo, capitulo: d.capitulo });
     setPaginaIni(ini);
     setPaginaFim(fim);
   };
+
+  // com sumário, o capítulo é descoberto a cada leitura; escrito à mão, vale até a pessoa mudar
+  const temLista = (livro) => capitulosDo(prefs.sumarios?.[chaveSumario(livro)]?.itens).length > 0;
 
   // ----- começar -----
   const comecar = async () => {
@@ -214,13 +229,128 @@ export default function LeituraVoz({ ctx }) {
     if (urlPreview) URL.revokeObjectURL(urlPreview);
     setUrlPreview(null);
     setUltimoAudio(null);
-    setPrefs({ leituraVoz: { materia, obra: obraEscolhida, limiar, gravar, ditado } });
+    setPrefs({ leituraVoz: { materia, obra: obraEscolhida, ...(temLista(obraEscolhida) ? { titulo: '', capitulo: '' } : divisao), limiar, gravar, ditado } });
     await sessao.iniciar({
-      concursoId: concurso?.todos ? null : concurso?.id, materia, assunto, obra: obraEscolhida, paginaIni, paginaFim,
-      limiar: Math.min(LIMIAR_MAX, Math.max(LIMIAR_MIN, Number(limiar) || 6)),
-      gravar: gravar && supGrav.ok,
-      ditado,
+      concursoId: concurso?.todos ? null : concurso?.id, materia, assunto, obra: obraEscolhida, ...divisao, paginaIni, paginaFim,
+      ...ajustes(),
     });
+  };
+  const ajustes = () => ({
+    limiar: Math.min(LIMIAR_MAX, Math.max(LIMIAR_MIN, Number(limiar) || 6)),
+    gravar: gravar && supGrav.ok,
+    ditado,
+  });
+
+  // ----- continuar uma leitura que já existe -----
+  const abrirSessao = async (cfg, anterior) => {
+    setErro(null);
+    setAviso(null);
+    setApagado(null);
+    setTrechosRev(null);
+    setTextoLivre(null);
+    setEditando(null);
+    setAberta(null);
+    if (urlPreview) URL.revokeObjectURL(urlPreview);
+    setUrlPreview(null);
+    setUltimoAudio(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    await sessao.iniciar({ ...cfg, ...ajustes() }, anterior);
+  };
+  const cfgDe = (l) => ({
+    concursoId: l.concurso_id, materia: l.materia, assunto: l.assunto || '', obra: l.obra || '',
+    titulo: l.titulo || '', capitulo: l.capitulo || '', paginaIni: l.pagina_ini || '', paginaFim: l.pagina_fim || '',
+  });
+  // A cópia deste aparelho é gravada a cada 2 segundos e a da conta, a cada 30: se a página
+  // fechou no meio, o fim da leitura só está aqui.
+  const textoDaLeitura = (l) => {
+    if (recuperavel?.idRemoto !== l.id) return comParagrafos(l.texto);
+    const daConta = (l.texto || '').trim().replace(/[.…]+$/, '');
+    const daqui = sessao.textoCorrido(recuperavel.trechos);
+    return daqui.length > daConta.length && daqui.startsWith(daConta) ? organizarParagrafos('', recuperavel.trechos) : comParagrafos(l.texto);
+  };
+  // o texto da leitura foi mudado aqui: a cópia antiga não pode voltar por cima
+  const esquecerRascunho = (l) => {
+    if (recuperavel?.idRemoto !== l.id) return;
+    sessao.limparRascunho();
+    setRecuperavel(null);
+  };
+  const baixarAudioAnterior = () => {
+    if (audioRecuperavel) salvarNoAparelho(audioRecuperavel.blob, nomeDoAudio(recuperavel.inicio, recuperavel.cfg?.assunto || recuperavel.cfg?.materia, audioRecuperavel.ext));
+  };
+  const continuar = (l) => {
+    if (recuperavel && recuperavel.idRemoto !== l.id && !window.confirm('Há uma leitura não finalizada no alto desta tela. Se você continuar esta aqui, aquela será descartada deste aparelho. Continuar mesmo assim?')) return;
+    if (recuperavel?.idRemoto === l.id) baixarAudioAnterior();
+    abrirSessao(cfgDe(l), sessao.continuacaoDe(l, textoDaLeitura(l)));
+  };
+  const continuarRascunho = () => {
+    baixarAudioAnterior();
+    abrirSessao(recuperavel.cfg || {}, sessao.continuacaoDoRascunho(recuperavel));
+  };
+
+  // ----- apagar um tópico ou ler de novo -----
+  const gravarTexto = async (l, texto) => {
+    const palavrasNovas = contarPalavras(texto);
+    await atualizarLeitura(l.id, {
+      materia: l.materia, assunto: l.assunto, obra: l.obra, paginaIni: l.pagina_ini, paginaFim: l.pagina_fim,
+      texto, palavras: palavrasNovas, segundos: l.segundos,
+    });
+    esquecerRascunho(l);
+    setLeituras((v) => v.map((x) => (x.id === l.id ? { ...x, texto, palavras: palavrasNovas } : x)));
+  };
+  const apagarTopico = async (l, i) => {
+    const antes = textoDaLeitura(l);
+    const r = semTopico(antes, i);
+    if (!r) return;
+    setErro(null);
+    try {
+      await gravarTexto(l, r.texto);
+      setApagado({ id: l.id, topico: r.titulo, texto: antes, palavras: r.palavras });
+    } catch (e) {
+      setErro(e.message);
+    }
+  };
+  const desfazerApagar = async (l) => {
+    try {
+      await gravarTexto(l, apagado.texto);
+      setApagado(null);
+    } catch (e) {
+      setErro(e.message);
+    }
+  };
+  // Leitura nova, já com o nome do tópico. O antigo só sai quando a nova for guardada: se
+  // algo der errado no meio, nada se perde.
+  const lerDeNovo = (l, titulo) => {
+    if (recuperavel && !window.confirm('Há uma leitura não finalizada no alto desta tela. Começar outra descarta aquela deste aparelho. Começar mesmo assim?')) return;
+    const d = divisaoDaLeitura(l, prefs.sumarios);
+    abrirSessao(
+      { ...cfgDe(l), titulo: d?.titulo || '', capitulo: d?.capitulo || '', relendo: { id: l.id, titulo } },
+      { trechos: trechosDoTexto(titulo) },
+    );
+  };
+  const tirarTopicoAntigo = async ({ id, titulo }) => {
+    const l = leituras.find((x) => x.id === id);
+    if (!l) return false;
+    const texto = comParagrafos(l.texto);
+    const i = texto.split(/\n\s*\n/).map(lerTopico).filter(Boolean).findIndex((t) => textoDoTopico(t) === titulo);
+    const r = i >= 0 && semTopico(texto, i);
+    if (!r) return false;
+    if (r.texto) await gravarTexto(l, r.texto);
+    else await excluirLeitura(l.id, l.audio || null);
+    return true;
+  };
+
+  const salvarCapitulo = async (l) => {
+    try {
+      const { titulo, capitulo } = mudandoCap;
+      await atualizarLeitura(l.id, {
+        materia: l.materia, assunto: l.assunto, obra: l.obra, paginaIni: l.pagina_ini, paginaFim: l.pagina_fim,
+        texto: l.texto, palavras: l.palavras, segundos: l.segundos, titulo, capitulo,
+      });
+      setLeituras((v) => v.map((x) => (x.id === l.id ? { ...x, titulo, capitulo } : x)));
+      setMudandoCap(null);
+    } catch (e) {
+      setErro(e.message);
+    }
   };
 
   // ----- revisão -----
@@ -250,7 +380,7 @@ export default function LeituraVoz({ ctx }) {
     try {
       const dados = {
         concursoId: st.cfg.concursoId, materia: st.cfg.materia, assunto: st.cfg.assunto,
-        obra: st.cfg.obra, paginaIni: st.cfg.paginaIni, paginaFim: st.cfg.paginaFim,
+        obra: st.cfg.obra, titulo: st.cfg.titulo, capitulo: st.cfg.capitulo, paginaIni: st.cfg.paginaIni, paginaFim: st.cfg.paginaFim,
         texto: textoFinal, palavras, segundos: st.segLidos,
       };
       // Durante a leitura o texto já foi sendo gravado; aqui só concluímos.
@@ -259,6 +389,7 @@ export default function LeituraVoz({ ctx }) {
       else await salvarLeitura({ ...dados, audio: null });
       // Com o registro salvo, o áudio é baixado sozinho para este aparelho. Guardamos o arquivo
       // na tela até a próxima leitura, para a pessoa poder baixar de novo se o navegador barrar.
+      const trocouTopico = st.cfg.relendo ? await tirarTopicoAntigo(st.cfg.relendo).catch(() => false) : null;
       let audioBaixado = null;
       if (st.audio?.blob) {
         audioBaixado = { blob: st.audio.blob, bytes: st.audio.bytes || st.audio.blob.size, nome: nomeDoAudio(st.inicio, st.cfg.assunto || st.cfg.materia, st.audio.ext) };
@@ -273,19 +404,23 @@ export default function LeituraVoz({ ctx }) {
         setPrefs({ sumarios: { ...prefs.sumarios, [chaveSumario(st.cfg.obra)]: { ...sum, lidas: juntarFaixas([...(sum.lidas || []), [pi, pf]]), lidasEm: new Date().toISOString() } } });
       }
       let baixa = null;
-      if (st.segLidos >= 1) {
-        ctx.registrarTempo?.(st.cfg.materia, st.segLidos);
+      // numa leitura continuada, só o tempo e as palavras de agora entram nas estatísticas
+      const segNovos = Math.max(0, st.segLidos - (st.segAntes || 0));
+      if (segNovos >= 1) {
+        ctx.registrarTempo?.(st.cfg.materia, segNovos);
         baixa = ctx.registrarSessao?.({
           materia: st.cfg.materia,
           tema: [st.cfg.assunto, st.cfg.obra].filter(Boolean).join(' · ') || 'Leitura em voz alta',
           paginaIni: st.cfg.paginaIni, paginaFim: st.cfg.paginaFim,
-          seg: st.segLidos, hora: horaCurta(Date.now()), horaInicio: horaCurta(st.inicio),
-          origem: 'leitura', palavras, cronogramaK: null,
+          seg: segNovos, hora: horaCurta(Date.now()), horaInicio: horaCurta(st.inicio),
+          origem: 'leitura', palavras: Math.max(0, palavras - (st.original?.palavras || 0)), cronogramaK: null,
         });
       }
       setAviso(
         `✓ Leitura guardada: ${fmtTempo(st.segLidos)}, ${palavras} palavras`
         + (audioBaixado ? `. O áudio de ${emMB(audioBaixado.bytes)} MB foi baixado para este aparelho (pasta de downloads) e não fica guardado na nuvem` : '') + '.'
+        + (trocouTopico ? ` O tópico antigo (${st.cfg.relendo.titulo}) saiu da leitura anterior.` : '')
+        + (trocouTopico === false ? ' ⚠ Não achei o tópico antigo para tirar; confira a leitura anterior.' : '')
         + (baixa?.achou ? ' O bloco do cronograma recebeu baixa.' : '')
         // A leitura com gravação ligada que termina sem áudio precisa dizer isso em voz alta:
         // ficar sabendo depois, quando se vai ouvir, é tarde.
@@ -295,6 +430,7 @@ export default function LeituraVoz({ ctx }) {
       setTrechosRev(null);
       setTextoLivre(null);
       setAssunto('');
+      if (temLista(st.cfg.obra)) setDivisao({ titulo: '', capitulo: '' });
       carregarHistorico();
     } catch (e) {
       setErro(e.message);
@@ -303,7 +439,9 @@ export default function LeituraVoz({ ctx }) {
   };
 
   const descartar = () => {
-    if (!window.confirm('Descartar esta leitura? O texto e o áudio serão perdidos.')) return;
+    if (!window.confirm(st.original
+      ? 'Descartar o que você leu agora? A leitura volta a ficar como estava antes de continuar.'
+      : 'Descartar esta leitura? O texto e o áudio serão perdidos.')) return;
     sessao.descartar();
     setTrechosRev(null);
     setTextoLivre(null);
@@ -392,13 +530,8 @@ export default function LeituraVoz({ ctx }) {
     setSalvandoTexto(true);
     setErro(null);
     try {
-      const texto = editando.texto.trim();
-      const palavrasNovas = contarPalavras(texto);
-      await atualizarLeitura(l.id, {
-        materia: l.materia, assunto: l.assunto, obra: l.obra, paginaIni: l.pagina_ini, paginaFim: l.pagina_fim,
-        texto, palavras: palavrasNovas, segundos: l.segundos,
-      });
-      setLeituras((v) => v.map((x) => (x.id === l.id ? { ...x, texto, palavras: palavrasNovas } : x)));
+      await gravarTexto(l, editando.texto.trim());
+      setApagado(null);
       setEditando(null);
       setAberta(l.id);
       setAviso('✓ Texto da leitura corrigido e salvo.');
@@ -446,6 +579,78 @@ export default function LeituraVoz({ ctx }) {
   const montando = !ativo && !revisando && !bloqueado;
   const segSalvo = st.salvoEm ? Math.round((Date.now() - st.salvoEm) / 1000) : null;
 
+  // plano completo e nenhuma leitura em andamento: dá para continuar ou reler
+  const podeLer = montando;
+  const cartao = (l) => (
+        <div className="card" key={l.id}>
+          <div className="linha entre">
+            <b>{l.materia || 'Sem matéria'}{l.assunto ? ` · ${l.assunto}` : ''}</b>
+            <span className="sub peq">{fmtDH(l.criado_em)}</span>
+          </div>
+          <p className="sub peq" style={{ margin: '4px 0' }}>
+            {fmtTempo(l.segundos)} de leitura · {l.palavras} palavras
+            {l.segundos ? ` · ${porMinuto(l.palavras, l.segundos)} palavras por minuto` : ''}
+            {l.obra ? ` · ${l.obra}` : ''}
+            {l.pagina_ini || l.pagina_fim ? ` · páginas ${l.pagina_ini || '?'} a ${l.pagina_fim || '?'}` : ''}
+            {l.audio ? ` · 🔊 áudio de ${emMB(l.audio_bytes)} MB na nuvem` : ''}
+          </p>
+          {urlsHist[l.id] && (
+            // eslint-disable-next-line jsx-a11y/media-has-caption
+            <audio controls autoPlay src={urlsHist[l.id]} style={{ width: '100%', margin: '6px 0' }} />
+          )}
+          {apagado?.id === l.id && (
+            <p className="aviso" role="status" style={{ background: 'var(--ok-bg)', color: 'var(--ok)' }}>
+              ✓ Apaguei “{apagado.topico}” ({apagado.palavras} palavra{apagado.palavras === 1 ? '' : 's'}).{' '}
+              <button className="btn peq" onClick={() => desfazerApagar(l)}>↩ Desfazer</button>
+            </p>
+          )}
+          <div className="linha">
+            {podeLer && <button className="btn peq pri" onClick={() => continuar(l)}>▶️ Continuar a leitura</button>}
+            {l.audio && !urlsHist[l.id] && <button className="btn peq" onClick={() => ouvir(l)}>🔊 Ouvir</button>}
+            {l.audio && urlsHist[l.id] && <a className="btn peq" href={urlsHist[l.id]} download>⬇️ Baixar</a>}
+            <button className="btn peq" onClick={() => setAberta(aberta === l.id ? null : l.id)} aria-expanded={aberta === l.id}>
+              {aberta === l.id ? 'Esconder o texto' : 'Ver o texto lido'}
+            </button>
+            <button className="btn peq" onClick={() => { setEditando({ id: l.id, texto: textoDaLeitura(l) }); setAberta(null); }}
+              disabled={editando?.id === l.id}>✏️ Editar o texto</button>
+            <button className="btn peq" onClick={() => navigator.clipboard?.writeText(semMarcas(l.texto || ''))}>📋 Copiar</button>
+            <button className="btn peq" aria-expanded={mudandoCap?.id === l.id}
+              onClick={() => { const d = divisaoDaLeitura(l, prefs.sumarios); setMudandoCap(mudandoCap?.id === l.id ? null : { id: l.id, titulo: d?.titulo || '', capitulo: d?.capitulo || '' }); }}>🗂 Capítulo</button>
+            <button className="btn peq perigo" onClick={() => apagar(l)}>Apagar</button>
+          </div>
+          {mudandoCap?.id === l.id && (
+            <div className="filtros" style={{ marginTop: 10, alignItems: 'end' }}>
+              <CampoCapitulo itens={(prefs.sumarios?.[chaveSumario(l.obra)])?.itens} titulo={mudandoCap.titulo} capitulo={mudandoCap.capitulo}
+                aoMudar={(d) => setMudandoCap({ id: l.id, ...d })} />
+              <div className="linha">
+                <button className="btn pri" onClick={() => salvarCapitulo(l)}>Salvar</button>
+                <button className="btn" onClick={() => setMudandoCap(null)}>Cancelar</button>
+              </div>
+            </div>
+          )}
+          {aberta === l.id && editando?.id !== l.id && (
+            <div style={{ marginTop: 10 }}>
+              <TextoLido key={l.texto} texto={textoDaLeitura(l)} vazio="Esta leitura foi guardada sem texto."
+                acoes={(i, titulo) => (
+                  <div className="linha" style={{ gap: 6, margin: '8px 0' }}>
+                    {podeLer && <button className="btn peq" onClick={() => lerDeNovo(l, titulo)} title="Começa uma leitura nova deste tópico. O texto antigo sai quando você guardar a nova.">🔁 Ler este tópico de novo</button>}
+                    <button className="btn peq perigo" onClick={() => apagarTopico(l, i)}>🗑️ Apagar este tópico</button>
+                  </div>
+                )} />
+            </div>
+          )}
+          {editando?.id === l.id && (
+            <div style={{ marginTop: 10 }}>
+              <EditorTexto valor={editando.texto} aoMudar={(t) => setEditando({ id: l.id, texto: t })}
+                aoSalvar={() => salvarTextoEditado(l)} aoCancelar={() => setEditando(null)} salvando={salvandoTexto}
+                palavrasCertas={prefs.palavrasCertas} aoAprender={aprender} />
+            </div>
+          )}
+        </div>
+  );
+  const grupos = agruparLeituras(leituras, prefs.sumarios);
+  const temCapitulo = grupos.some((g) => g.chave !== 'sem');
+
   return (
     <div>
       <h2>🎙️ Leitura em voz alta</h2>
@@ -477,13 +682,22 @@ export default function LeituraVoz({ ctx }) {
             {fmtTempo(recuperavel.segLidos || 0)} · de {fmtDH(recuperavel.em)}
           </p>
           <div className="linha">
-            <button className="btn pri" onClick={() => { sessao.recuperar(recuperavel); setRecuperavel(null); }}>
-              Recuperar o texto
+            <button className="btn pri" onClick={continuarRascunho}>▶️ Continuar a leitura</button>
+            <button className="btn" onClick={() => { sessao.recuperar(recuperavel, audioRecuperavel); setRecuperavel(null); }}>
+              Conferir e guardar
             </button>
-            <button className="btn" onClick={() => { sessao.limparRascunho(); setRecuperavel(null); }}>Descartar</button>
+            {audioRecuperavel && <button className="btn" onClick={baixarAudioAnterior}>⬇️ Baixar o áudio</button>}
+            <button className="btn" onClick={() => {
+              if (!window.confirm('Descartar esta cópia que ficou no aparelho?')) return;
+              sessao.limparRascunho();
+              setRecuperavel(null);
+            }}>Descartar</button>
           </div>
           <p className="sub peq" style={{ marginBottom: 0 }}>
-            O texto foi guardado automaticamente. O áudio daquela sessão não pôde ser recuperado.
+            {audioRecuperavel
+              ? `O texto e o áudio (${emMB(audioRecuperavel.bytes)} MB) ficaram guardados neste aparelho. Ao continuar, o áudio até aqui é baixado e a gravação recomeça em outro arquivo.`
+              : 'O texto foi guardado automaticamente. O áudio daquela sessão não pôde ser recuperado.'}
+            {leituras.some((l) => l.id === recuperavel.idRemoto) && ' Ela também aparece em Leituras anteriores. Se você já corrigiu o texto por lá, continue por lá.'}
           </p>
         </div>
       )}
@@ -531,9 +745,10 @@ export default function LeituraVoz({ ctx }) {
                 <option value="__novo">➕ Outro livro (digitar)</option>
               </select>
             </label>
-            <label className="campo">Assunto / capítulo
+            <label className="campo">Assunto
               <input type="text" value={assunto} onChange={(e) => setAssunto(e.target.value)} placeholder="Ex.: Controle de constitucionalidade" />
             </label>
+            <CampoCapitulo itens={prefs.sumarios?.[chaveSumario(obra)]?.itens} {...divisao} aoMudar={setDivisao} />
             <label className="campo">Página inicial
               <input type="text" inputMode="numeric" value={paginaIni} onChange={(e) => setPaginaIni(e.target.value)} />
             </label>
@@ -970,47 +1185,16 @@ export default function LeituraVoz({ ctx }) {
         </div>
       )}
       {!leituras.length && <p className="sub">Nenhuma leitura guardada ainda.</p>}
-      {leituras.map((l) => (
-        <div className="card" key={l.id}>
-          <div className="linha entre">
-            <b>{l.materia || 'Sem matéria'}{l.assunto ? ` · ${l.assunto}` : ''}</b>
-            <span className="sub peq">{fmtDH(l.criado_em)}</span>
-          </div>
-          <p className="sub peq" style={{ margin: '4px 0' }}>
-            {fmtTempo(l.segundos)} de leitura · {l.palavras} palavras
-            {l.segundos ? ` · ${porMinuto(l.palavras, l.segundos)} palavras por minuto` : ''}
-            {l.obra ? ` · ${l.obra}` : ''}
-            {l.pagina_ini || l.pagina_fim ? ` · páginas ${l.pagina_ini || '?'} a ${l.pagina_fim || '?'}` : ''}
-            {l.audio ? ` · 🔊 áudio de ${emMB(l.audio_bytes)} MB na nuvem` : ''}
-          </p>
-          {urlsHist[l.id] && (
-            // eslint-disable-next-line jsx-a11y/media-has-caption
-            <audio controls autoPlay src={urlsHist[l.id]} style={{ width: '100%', margin: '6px 0' }} />
-          )}
-          <div className="linha">
-            {l.audio && !urlsHist[l.id] && <button className="btn peq pri" onClick={() => ouvir(l)}>▶️ Ouvir</button>}
-            {l.audio && urlsHist[l.id] && <a className="btn peq" href={urlsHist[l.id]} download>⬇️ Baixar</a>}
-            <button className="btn peq" onClick={() => setAberta(aberta === l.id ? null : l.id)} aria-expanded={aberta === l.id}>
-              {aberta === l.id ? 'Esconder o texto' : 'Ver o texto lido'}
-            </button>
-            <button className="btn peq" onClick={() => { setEditando({ id: l.id, texto: organizarParagrafos(l.texto || '') }); setAberta(null); }}
-              disabled={editando?.id === l.id}>✏️ Editar o texto</button>
-            <button className="btn peq" onClick={() => navigator.clipboard?.writeText(semMarcas(l.texto || ''))}>📋 Copiar</button>
-            <button className="btn peq perigo" onClick={() => apagar(l)}>Apagar</button>
-          </div>
-          {aberta === l.id && editando?.id !== l.id && (
-            <div style={{ marginTop: 10 }}>
-              <TextoLido texto={/\n\s*\n/.test(l.texto || '') ? l.texto : organizarParagrafos(l.texto || '')} vazio="Esta leitura foi guardada sem texto." />
-            </div>
-          )}
-          {editando?.id === l.id && (
-            <div style={{ marginTop: 10 }}>
-              <EditorTexto valor={editando.texto} aoMudar={(t) => setEditando({ id: l.id, texto: t })}
-                aoSalvar={() => salvarTextoEditado(l)} aoCancelar={() => setEditando(null)} salvando={salvandoTexto}
-                palavrasCertas={prefs.palavrasCertas} aoAprender={aprender} />
-            </div>
-          )}
-        </div>
+      {!temCapitulo && leituras.map(cartao)}
+      {temCapitulo && grupos.map((g, i) => (
+        <details key={g.chave} className="grupo-capitulo" open={i === 0}>
+          <summary>
+            {g.titulo && <span className="sub peq">{g.titulo}</span>}
+            <b>{g.capitulo || (g.titulo ? 'Sem capítulo' : 'Capítulo não identificado')}</b>
+            <span className="sub peq">{g.leituras.length} leitura{g.leituras.length === 1 ? '' : 's'} · {fmtTempo(g.leituras.reduce((a, l) => a + (l.segundos || 0), 0))}</span>
+          </summary>
+          {g.leituras.map(cartao)}
+        </details>
       ))}
     </div>
   );
