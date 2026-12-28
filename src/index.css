@@ -462,6 +462,22 @@ mark { background: #ffe082; color: #000; border-radius: 2px; }
 .texto-lido p:last-child { margin-bottom: 0; }
 .texto-editavel { width: 100%; line-height: 1.7; text-align: justify; font: inherit; padding: 10px; border-radius: 10px; border: 1px solid var(--borda); background: var(--card); color: var(--txt); }
 
+/* marcas no editor: a cor fica numa cópia do texto, atrás do campo, com a mesma quebra de linha */
+.barra-marcas { gap: 6px; margin-bottom: 6px; }
+.campo-marcado { position: relative; background: var(--card); border-radius: 10px; }
+.campo-marcado .texto-editavel { display: block; box-sizing: border-box; margin: 0; overflow-y: scroll; white-space: pre-wrap; overflow-wrap: break-word; letter-spacing: normal; }
+.campo-marcado textarea { position: relative; background: transparent; }
+.campo-marcado .fundo-marcado { position: absolute; inset: 0; color: transparent; border-color: transparent; pointer-events: none; user-select: none; }
+/* O negrito de verdade alarga as letras e desencontraria o cursor. O contorno engrossa sem mudar a largura. */
+.f-topico, .f-negrito { color: var(--txt); -webkit-text-stroke: 0.9px var(--txt); }
+.f-topico { background: var(--pri-claro); box-shadow: 0 0 0 3px var(--pri-claro); }
+.f-amarelo { background: rgba(255, 214, 0, 0.42); }
+.f-sublinhado { text-decoration: underline 2px var(--pri); text-underline-offset: 3px; }
+.grifo { background: #ffe66b; color: #1a1a1a; border-radius: 3px; padding: 0 1px; }
+.menu-marcas { position: fixed; z-index: 1000; width: 210px; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--borda); border-radius: 10px; padding: 4px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28); }
+.menu-marcas button { min-height: 40px; padding: 6px 12px; text-align: left; font: inherit; color: var(--txt); background: transparent; border: 0; border-radius: 7px; cursor: pointer; }
+.menu-marcas button:hover, .menu-marcas button:focus-visible { background: var(--pri-claro); }
+
 /* tópico lido ("tópico 7.1, poder constituinte"): título do trecho, em negrito e maior */
 .topico-lido {
   display: block; font-weight: 800; font-size: 1.18em; line-height: 1.35; text-align: left; text-indent: 0;

@@ -12,6 +12,7 @@
 // Nada aqui inventa conteúdo. Tudo o que muda é anotado em `correcoes`, para a pessoa ver
 // o que a plataforma mexeu e desfazer se quiser.
 
+import { comMarcasProtegidas } from './marcas.js';
 import { AUTORES, AUTORES_CURTOS, GRAFIAS, NAO_AUTOR } from './autores.js';
 
 export const PADRAO_DITADO = { pontuacao: true, juridico: true, autores: true };
@@ -417,7 +418,8 @@ export function destacarAutores(texto) {
     const palavras = bloco.split(/\s+/).filter(Boolean);
     const fora = [];
     for (let i = 0; i < palavras.length;) {
-      if (palavras[i].startsWith(MARCA)) {        // já está marcado: não mexe
+      // já está marcado, ou é só um sinal: não mexe
+      if (palavras[i].startsWith(MARCA) || !soPalavra(palavras[i])) {
         fora.push(palavras[i]);
         i += 1;
         continue;
@@ -426,6 +428,7 @@ export function destacarAutores(texto) {
       for (let n = Math.min(MAX_NOME, palavras.length - i); n >= 1 && !achou; n--) {
         const trecho = palavras.slice(i, i + n);
         const ultima = trecho[n - 1];
+        if (trecho.some((w) => !soPalavra(w) || w.includes(MARCA))) continue;
         if (NAO_TERMINA.has(soPalavra(ultima)) || soPalavra(ultima).length < 2) continue;
         const falado = trecho.join(' ').replace(/[^\p{L}\p{N}\s'’-]/gu, ' ');
         const r = acharNaLista(falado);
@@ -503,24 +506,14 @@ export function trocarAutor(texto, de, para) {
   return String(texto || '').replace(/\*\*([^*]+)\*\*/g, (tudo, dentro) => (chave(dentro) === alvo ? `${MARCA}${para}${MARCA}` : tudo));
 }
 
-/** Tira as marcas de negrito, para copiar o texto puro. */
-export const semMarcas = (texto) => String(texto || '').replaceAll(MARCA, '');
-
-/** Pedaços de um parágrafo, separando o que está em negrito: [{ texto, negrito }]. */
-export function pedacosDoTexto(par) {
-  return String(par || '').split(/(\*\*[^*]+\*\*)/g).filter(Boolean).map((p) => (
-    p.startsWith(MARCA) && p.endsWith(MARCA) && p.length > 4
-      ? { texto: p.slice(2, -2), negrito: true }
-      : { texto: p, negrito: false }
-  ));
-}
-
 // ------------------------------------------------------------------ tudo junto
 /**
  * Arruma um texto ditado. `op` liga e desliga cada parte (ver PADRAO_DITADO).
  * Devolve { texto, correcoes, autores }.
  */
-export function arrumarDitado(texto, op = PADRAO_DITADO) {
+export const arrumarDitado = (texto, op = PADRAO_DITADO) => comMarcasProtegidas(texto, (t) => arrumar(t, op));
+
+function arrumar(texto, op) {
   const cfg = { ...PADRAO_DITADO, ...(op || {}) };
   let t = String(texto || '');
   const correcoes = [];
