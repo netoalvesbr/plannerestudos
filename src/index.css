@@ -493,6 +493,11 @@ mark { background: #ffe082; color: #000; border-radius: 2px; }
 /* nome de autor ouvido na leitura: em negrito, para a grafia ser conferida depois */
 .autor-lido { font-weight: 700; }
 
+/* resumo diário da leitura em voz alta */
+.lido-por-dia { list-style: none; margin: 10px 0; padding: 0; }
+.lido-por-dia > li { margin-bottom: 10px; }
+.lido-por-dia .barra { margin: 4px 0 0; }
+
 /* leituras separadas por título e capítulo */
 .grupo-capitulo { margin: 0 0 12px; }
 .grupo-capitulo > summary { cursor: pointer; padding: 10px 12px; margin-bottom: 8px; border-left: 4px solid var(--pri); border-radius: 6px; background: var(--pri-claro); }

@@ -8,7 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { disciplinasDo } from '../lib/dados.js';
 import {
   atualizarLeitura, baixarAudioLeitura, espacoDasLeituras, excluirLeitura, leiturasComAudio, linkAudioLeitura,
-  minhasLeituras, resumoLeiturasAnteriores, retirarAudioLeitura, salvarLeitura,
+  minhasLeituras, resumoLeiturasAnteriores, temposDasLeituras, retirarAudioLeitura, salvarLeitura,
 } from '../lib/remoto.js';
 import { getModo } from '../lib/store.js';
 import * as sessao from '../lib/sessaoLeitura.js';
@@ -22,6 +22,7 @@ import { comecaPorPonto } from '../lib/pontos.js';
 import { juntarFaixas } from '../lib/sumario.js';
 import { agruparLeituras, capitulosDo, divisaoDaLeitura } from '../lib/divisao.js';
 import CampoCapitulo from './CampoCapitulo.jsx';
+import ResumoDiario from './ResumoDiario.jsx';
 import { TEXTO_GRAVACAO, emMB, suporteGravacao } from '../lib/gravadorAudio.js';
 import { CONFIANCA_MINIMA, TEXTO_SUPORTE, contarPalavras, porMinuto, suporteVoz } from '../lib/vozLeitura.js';
 import { TIPOS_OBRA, comMinhaObra, juntarObras, obrasDoBanco } from '../lib/obras.js';
@@ -133,6 +134,7 @@ export default function LeituraVoz({ ctx }) {
   const [espaco, setEspaco] = useState(0);
   const [leituras, setLeituras] = useState([]);
   const [anteriores, setAnteriores] = useState(null); // leituras fora da lista: { quantidade, palavras }
+  const [tempos, setTempos] = useState([]); // tempo de todas as leituras, para o resumo diário
   const [aberta, setAberta] = useState(null);
   const [editando, setEditando] = useState(null); // { id, texto }
   const [salvandoTexto, setSalvandoTexto] = useState(false);
@@ -153,6 +155,7 @@ export default function LeituraVoz({ ctx }) {
   const carregarHistorico = useCallback(() => {
     minhasLeituras({ limite: NA_LISTA }).then(setLeituras).catch(() => setLeituras([]));
     resumoLeiturasAnteriores(NA_LISTA).then(setAnteriores).catch(() => setAnteriores(null));
+    temposDasLeituras().then(setTempos).catch(() => {});
     espacoDasLeituras().then(setEspaco).catch(() => setEspaco(0));
     leiturasComAudio().then(setNaNuvem).catch(() => setNaNuvem([]));
   }, []);
@@ -381,7 +384,7 @@ export default function LeituraVoz({ ctx }) {
       const dados = {
         concursoId: st.cfg.concursoId, materia: st.cfg.materia, assunto: st.cfg.assunto,
         obra: st.cfg.obra, titulo: st.cfg.titulo, capitulo: st.cfg.capitulo, paginaIni: st.cfg.paginaIni, paginaFim: st.cfg.paginaFim,
-        texto: textoFinal, palavras, segundos: st.segLidos,
+        texto: textoFinal, palavras, segundos: st.segLidos, dias: st.dias,
       };
       // Durante a leitura o texto já foi sendo gravado; aqui só concluímos.
       // O áudio NÃO vai para a nuvem: na conta fica só o registro do que foi lido.
@@ -515,11 +518,12 @@ export default function LeituraVoz({ ctx }) {
   };
 
   const apagar = async (l) => {
-    if (!window.confirm('Apagar esta leitura? O texto e o áudio gravado serão perdidos.')) return;
+    if (!window.confirm('Apagar esta leitura? O texto e o áudio gravado serão perdidos, e o tempo dela sai do resumo diário.')) return;
     try {
       await excluirLeitura(l.id, l.audio || null);
       setLeituras((v) => v.filter((x) => x.id !== l.id));
       setEspaco((v) => Math.max(0, v - (l.audio_bytes || 0)));
+      temposDasLeituras().then(setTempos).catch(() => {});
     } catch (e) {
       setErro(e.message);
     }
@@ -660,6 +664,8 @@ export default function LeituraVoz({ ctx }) {
         ela entende que você parou e pausa sozinha; quando você volta a ler, retoma.
         Diga a pontuação em voz alta ("vírgula", "dois pontos", "abre parêntese") e ela escreve o sinal.
       </p>
+
+      {!ativo && !revisando && <ResumoDiario tempos={tempos} />}
 
       {bloqueado && (
         <SoNoCompleto ctx={ctx} motivo="voz">

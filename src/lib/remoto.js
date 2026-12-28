@@ -628,9 +628,19 @@ const semTabelaLeit = (msg) => /leituras|does not exist|schema cache/i.test(msg 
 // título e capítulo só vão quando quem chama fala deles: corrigir o texto não os apaga
 const divisaoEscolhida = (d) => (d.titulo === undefined && d.capitulo === undefined ? {}
   : { titulo: d.titulo || null, capitulo: d.capitulo || null });
-// banco ainda sem as colunas (021_leituras_capitulo.sql): a leitura é guardada sem elas
-const semColunaCapitulo = (e) => /titulo|capitulo/i.test(e?.message || '');
-const semDivisao = (linha) => { const r = { ...linha }; delete r.titulo; delete r.capitulo; return r; };
+// quanto foi lido em cada dia (022_leituras_dias.sql); quem não fala dele não o apaga
+const diasLidos = (d) => (d.dias === undefined ? {} : { dias: d.dias });
+// Banco ainda sem as colunas novas (021 e 022): a leitura é guardada sem elas.
+const COLUNAS_NOVAS = { 'titulo|capitulo': ['titulo', 'capitulo'], dias: ['dias'] };
+async function gravarSemColunaNova(gravar, linha) {
+  let r = await gravar(linha);
+  for (const [nome, colunas] of Object.entries(COLUNAS_NOVAS)) {
+    if (!r.error || !new RegExp(`\\b(${nome})\\b`, 'i').test(r.error.message || '')) continue;
+    linha = Object.fromEntries(Object.entries(linha).filter(([c]) => !colunas.includes(c)));
+    r = await gravar(linha);
+  }
+  return r;
+}
 
 export async function salvarLeitura(dados) {
   const linha = {
@@ -644,6 +654,7 @@ export async function salvarLeitura(dados) {
     texto: dados.texto || '',
     palavras: dados.palavras || 0,
     segundos: dados.segundos || 0,
+    ...diasLidos(dados),
     idioma: dados.idioma || 'pt-BR',
     criado_em: new Date().toISOString(),
   };
@@ -676,8 +687,7 @@ export async function salvarLeitura(dados) {
   }
 
   const inserir = (l) => supabase.from('leituras').insert({ ...l, user_id: user.id }).select().single();
-  let { data, error } = await inserir(linha);
-  if (semColunaCapitulo(error)) ({ data, error } = await inserir(semDivisao(linha)));
+  const { data, error } = await gravarSemColunaNova(inserir, linha);
   if (error) {
     if (caminho) await supabase.storage.from('leituras').remove([caminho]);
     if (recusaDoPlano(error)) throw erroDePlano(error, 'Guardar leituras');
@@ -699,6 +709,7 @@ export async function atualizarLeitura(id, dados) {
     texto: dados.texto || '',
     palavras: dados.palavras || 0,
     segundos: dados.segundos || 0,
+    ...diasLidos(dados),
   };
   if (!supabase || String(id).startsWith('local-')) {
     const lista = leitLocal().map((l) => (l.id === id ? { ...l, ...campos } : l));
@@ -706,8 +717,7 @@ export async function atualizarLeitura(id, dados) {
     return;
   }
   const gravar = (c) => supabase.from('leituras').update(c).eq('id', id);
-  let { error } = await gravar(campos);
-  if (semColunaCapitulo(error)) ({ error } = await gravar(semDivisao(campos)));
+  const { error } = await gravarSemColunaNova(gravar, campos);
   if (error) throw new Error(error.message);
 }
 
@@ -825,6 +835,25 @@ export async function resumoLeiturasAnteriores(pular = 0) {
     if (error) throw new Error(error.message);
     (data || []).forEach((l) => { total.quantidade += 1; total.palavras += l.palavras || 0; });
     if ((data || []).length < LOTE) return total;
+  }
+}
+
+/** O tempo de todas as leituras, sem o texto: é o que o resumo diário soma. */
+export async function temposDasLeituras() {
+  if (!supabase) return leitLocal();
+  const LOTE = 1000;
+  const todas = [];
+  let campos = 'criado_em, segundos, dias';
+  for (;;) {
+    const { data, error } = await supabase.from('leituras').select(campos)
+      .order('criado_em', { ascending: false }).order('id').range(todas.length, todas.length + LOTE - 1);
+    if (error && campos.includes('dias') && /\bdias\b/.test(error.message)) {
+      campos = 'criado_em, segundos'; // banco ainda sem a 022
+      continue;
+    }
+    if (error) throw new Error(error.message);
+    todas.push(...(data || []));
+    if ((data || []).length < LOTE) return todas;
   }
 }
 
