@@ -6,6 +6,7 @@
 // fotos das páginas vão para o espaço privado dela (ou para este aparelho, sem conta).
 import { useEffect, useMemo, useState } from 'react';
 import { apagarFotosSumario, linkFotoSumario, salvarFotosSumario } from '../lib/remoto.js';
+import { capituloDoItem, colunasMisturadas } from '../lib/divisao.js';
 import { escreverFaixas, faixaDe, juntarFaixas, lerFaixas, progressoDoSumario, tirarFaixa } from '../lib/sumario.js';
 
 const chaveObra = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
@@ -219,7 +220,7 @@ export default function SumarioLivro({ obra, setObra, sumarios, setPrefs, aoEsco
     const it = atual.itens[i];
     const f = faixaDe(atual.itens, i);
     setEscolhido(i);
-    aoEscolher({ titulo: it.titulo, ini: f.ini, fim: f.fim });
+    aoEscolher({ titulo: it.titulo, ini: f.ini, fim: f.fim, divisao: capituloDoItem(atual.itens, i) });
   };
 
   return (
@@ -285,6 +286,16 @@ export default function SumarioLivro({ obra, setObra, sumarios, setPrefs, aoEsco
           ⚠ Este sumário está <b>só como lista, sem as cores e o formato do livro</b>
           {sumAtual.origem === 'marcadores' ? ' (foi lido do índice interno do PDF)' : ' (foi salvo na versão antiga da plataforma)'}.
           Carregue o PDF de novo para ver o sumário igual ao livro, clicável. As páginas que você já marcou como lidas continuam.
+          <div style={{ marginTop: 8 }}>
+            <BotaoPdf texto="📄 Carregar o PDF de novo" carregando={carregando} aoLer={ler} />
+          </div>
+        </div>
+      )}
+
+      {!rascunho && sumAtual && colunasMisturadas(sumAtual.itens) && !carregando && (
+        <div className="aviso" role="status" style={{ background: 'var(--alerta-bg)', color: 'var(--alerta)', marginTop: 10 }}>
+          ⚠ A página deste sumário tem duas colunas, e a leitura antiga misturou uma com a outra. Carregue o mesmo PDF de novo
+          e salve: os títulos e capítulos passam a ser reconhecidos. As páginas que você já marcou como lidas continuam.
           <div style={{ marginTop: 8 }}>
             <BotaoPdf texto="📄 Carregar o PDF de novo" carregando={carregando} aoLer={ler} />
           </div>

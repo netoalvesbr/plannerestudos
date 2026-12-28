@@ -47,8 +47,11 @@ function FundoMarcado({ texto }) {
   });
 }
 
-/** O texto lido, em parágrafos e justificado. Com tópicos, cada um abre e fecha num clique. */
-export function TextoLido({ texto, vazio = 'Sem texto.', topicosAbertos = false }) {
+/**
+ * O texto lido, em parágrafos e justificado. Com tópicos, cada um abre e fecha num clique.
+ * `acoes(i, titulo)` desenha os botões de cada tópico.
+ */
+export function TextoLido({ texto, vazio = 'Sem texto.', topicosAbertos = false, acoes = null }) {
   const pars = paragrafosDe(texto);
   // separa em seções: o que vem antes do primeiro tópico e um bloco por tópico
   const inicio = [];
@@ -98,6 +101,7 @@ export function TextoLido({ texto, vazio = 'Sem texto.', topicosAbertos = false 
             {aberto && (
               <div id={id} className="topico-conteudo">
                 {sec.pars.length ? sec.pars.map((p, j) => <p key={j}><Linha texto={p} /></p>) : <p className="sub peq">Nada foi lido depois deste tópico.</p>}
+                {acoes?.(i, sec.titulo)}
               </div>
             )}
           </section>

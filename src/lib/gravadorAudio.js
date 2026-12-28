@@ -89,7 +89,7 @@ export function criarGravador({ aoErro, aoPedaco } = {}) {
       rec.ondataavailable = (ev) => {
         if (ev.data?.size) {
           pedacos.push(ev.data);
-          aoPedaco?.(pedacos.reduce((a, p) => a + p.size, 0));
+          aoPedaco?.(pedacos.reduce((a, p) => a + p.size, 0), ev.data);
         }
       };
       rec.onerror = (ev) => aoErro?.(ev.error?.message || 'Falha ao gravar o áudio.');

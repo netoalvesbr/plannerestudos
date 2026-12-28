@@ -493,6 +493,12 @@ mark { background: #ffe082; color: #000; border-radius: 2px; }
 /* nome de autor ouvido na leitura: em negrito, para a grafia ser conferida depois */
 .autor-lido { font-weight: 700; }
 
+/* leituras separadas por título e capítulo */
+.grupo-capitulo { margin: 0 0 12px; }
+.grupo-capitulo > summary { cursor: pointer; padding: 10px 12px; margin-bottom: 8px; border-left: 4px solid var(--pri); border-radius: 6px; background: var(--pri-claro); }
+.grupo-capitulo > summary > .sub:first-child + b { display: block; }
+.grupo-capitulo > summary > .sub:last-child { display: block; }
+
 /* tópicos clicáveis no texto guardado */
 .secao-topico { border: 1px solid var(--borda); border-radius: 10px; margin: 0 0 8px; background: var(--card); overflow: hidden; }
 .secao-topico .topico-lido { border-left: 0; padding-left: 0; }
