@@ -396,6 +396,9 @@ export default function LeituraVoz({ ctx }) {
     setSalvandoTexto(false);
   };
 
+  // palavra que o revisor não conhecia e a pessoa disse que está certa: não aponta mais
+  const aprender = (p) => setPrefs({ palavrasCertas: [...new Set([...(prefs.palavrasCertas || []), p.toLowerCase()])].slice(-500) });
+
   const ouvir = async (l) => {
     if (urlsHist[l.id]) return;
     try {
@@ -894,7 +897,7 @@ export default function LeituraVoz({ ctx }) {
           ) : (
             <>
               <p className="sub peq">A marcação em vermelho some quando você edita o texto corrido.</p>
-              <EditorTexto valor={textoLivre} aoMudar={setTextoLivre} />
+              <EditorTexto valor={textoLivre} aoMudar={setTextoLivre} palavrasCertas={prefs.palavrasCertas} aoAprender={aprender} />
             </>
           )}
 
@@ -977,7 +980,8 @@ export default function LeituraVoz({ ctx }) {
           {editando?.id === l.id && (
             <div style={{ marginTop: 10 }}>
               <EditorTexto valor={editando.texto} aoMudar={(t) => setEditando({ id: l.id, texto: t })}
-                aoSalvar={() => salvarTextoEditado(l)} aoCancelar={() => setEditando(null)} salvando={salvandoTexto} />
+                aoSalvar={() => salvarTextoEditado(l)} aoCancelar={() => setEditando(null)} salvando={salvandoTexto}
+                palavrasCertas={prefs.palavrasCertas} aoAprender={aprender} />
             </div>
           )}
         </div>

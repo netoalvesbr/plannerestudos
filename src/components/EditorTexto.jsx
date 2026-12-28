@@ -2,6 +2,7 @@
 // parágrafos. Usado na revisão antes de guardar e nas leituras já guardadas.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { corrigirRepeticoes, lerTopico, organizarParagrafos, paragrafosDe, textoDoTopico } from '../lib/textoLeitura.js';
+import Revisor from './Revisor.jsx';
 import { arrumarDitado } from '../lib/ditado.js';
 import { marcarTopico, marcarTrecho, pedacosDoTexto, semMarcas } from '../lib/marcas.js';
 
@@ -103,10 +104,11 @@ export function TextoLido({ texto, vazio = 'Sem texto.', topicosAbertos = false 
   );
 }
 
-export default function EditorTexto({ valor, aoMudar, aoSalvar, aoCancelar, salvando = false }) {
+export default function EditorTexto({ valor, aoMudar, aoSalvar, aoCancelar, salvando = false, palavrasCertas, aoAprender }) {
   const [anteriores, setAnteriores] = useState([]);
   const [aviso, setAviso] = useState(null);
   const [verComo, setVerComo] = useState(false);
+  const [revisor, setRevisor] = useState(false);
 
   // ----- marcar o trecho selecionado -----
   const campo = useRef(null);
@@ -156,6 +158,31 @@ export default function EditorTexto({ valor, aoMudar, aoSalvar, aoCancelar, salv
     selecao.current = { ini: r.ini, fim: r.fim, rolagem: el.scrollTop };
     trocar(r.texto, { feito: r.marcou ? feito : tirado, semMudanca: 'Este trecho não tem marca para tirar.' });
     if (r.texto === valor) selecao.current = null;
+  };
+
+  // Seleciona um pedaço do texto e rola o campo até ele. A cópia de trás tem as mesmas linhas,
+  // então ela diz em que altura o pedaço está.
+  const mostrar = (ini, fim) => {
+    const el = campo.current;
+    if (!el) return;
+    const nos = document.createTreeWalker(fundo.current, NodeFilter.SHOW_TEXT);
+    let falta = ini;
+    let no = nos.nextNode();
+    while (no && falta >= no.length) {
+      falta -= no.length;
+      no = nos.nextNode();
+    }
+    el.focus({ preventScroll: true });
+    el.setSelectionRange(ini, fim);
+    if (no) {
+      const r = document.createRange();
+      r.setStart(no, falta);
+      r.setEnd(no, falta + 1);
+      const topo = r.getBoundingClientRect().top - fundo.current.getBoundingClientRect().top + fundo.current.scrollTop;
+      el.scrollTop = topo - el.clientHeight / 2;
+    }
+    acertarFundo();
+    el.scrollIntoView({ block: 'center' });
   };
 
   const copiar = () => {
@@ -223,6 +250,7 @@ export default function EditorTexto({ valor, aoMudar, aoSalvar, aoCancelar, salv
         <button type="button" className="btn peq" onClick={organizar}>¶ Organizar em parágrafos</button>
         <button type="button" className="btn peq" onClick={tirarRepeticoes}>🔁 Tirar palavras repetidas</button>
         <button type="button" className="btn peq" onClick={arrumar} title="Vírgula, dois pontos, parêntese, inciso em romano, artigo com º e nome de autor em negrito">🎙️ Arrumar o ditado</button>
+        <button type="button" className="btn peq" onMouseDown={(e) => e.preventDefault()} onClick={() => { setVerComo(false); setRevisor(!revisor); }} aria-expanded={revisor}>🔎 Revisar palavras</button>
         <button type="button" className="btn peq" onClick={desfazer} disabled={!anteriores.length}>↩ Desfazer</button>
         <button type="button" className="btn peq" onClick={() => setVerComo(!verComo)} aria-pressed={verComo}>
           {verComo ? '✏️ Voltar a editar' : '👁 Ver como vai ficar'}
@@ -242,7 +270,7 @@ export default function EditorTexto({ valor, aoMudar, aoSalvar, aoCancelar, salv
             <div className="campo-marcado">
               <div ref={fundo} className="texto-editavel fundo-marcado" aria-hidden="true"><FundoMarcado texto={valor} />{'\n'}</div>
               <textarea ref={campo} rows={14} value={valor} onChange={(e) => aoMudar(e.target.value)} className="texto-editavel"
-                onScroll={acertarFundo} onContextMenu={botaoDireito} aria-label="Texto lido (pode editar)" />
+                onScroll={acertarFundo} onContextMenu={botaoDireito} lang="pt-BR" spellCheck aria-label="Texto lido (pode editar)" />
             </div>
             {menu && (
               <div ref={menuRef} className="menu-marcas" role="menu" aria-label="Marcar como" style={{ left: menu.x, top: menu.y }}>
@@ -257,6 +285,11 @@ export default function EditorTexto({ valor, aoMudar, aoSalvar, aoCancelar, salv
             </p>
           </>
         )}
+      {revisor && !verComo && (
+        <Revisor texto={valor} certas={palavrasCertas} aoAprender={aoAprender} aoFechar={() => setRevisor(false)} aoMostrar={mostrar}
+          selecao={() => (campo.current ? [campo.current.selectionStart, campo.current.selectionEnd] : [0, 0])}
+          aoTrocar={(novo, feito) => trocar(novo, { feito, semMudanca: 'Nada mudou: a palavra já estava assim.' })} />
+      )}
       {aviso && (
         <div className="aviso" role="status" style={{ marginTop: 8, background: 'var(--ok-bg)', color: 'var(--ok)' }}>
           {aviso.texto}
