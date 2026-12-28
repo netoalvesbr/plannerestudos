@@ -1,5 +1,5 @@
 // Cria o checkout de assinatura no Asaas para a pessoa que está logada.
-// Quem chama é a tela de "teste encerrado", ao clicar em "Assinar agora".
+// Quem chama é a tela de Planos (src/components/Planos.jsx), ao clicar em "Assinar agora".
 //
 // Por que isso roda no servidor e não no navegador: a chave do Asaas é secreta. Se ela
 // estivesse no site, qualquer pessoa poderia ler o código da página e usar a sua conta.

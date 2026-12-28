@@ -5,6 +5,7 @@ import { todosConcursos } from '../data/concursos.js';
 import Leis from './Leis.jsx';
 import { ListaMapas } from './Mapas.jsx';
 import { analisarMaterias, classificar, concursoDoArquivo, textoDoArquivo } from '../lib/classificar.js';
+import { SoNoCompleto } from './Planos.jsx';
 
 // 📚 Biblioteca: arquivos compartilhados entre os usuários (PDF, imagem, Word), por categoria
 export const CATEGORIAS = [
@@ -34,6 +35,15 @@ export default function Biblioteca({ ctx }) {
     if (!cat) contarBiblioteca().then(setContagem).catch((e) => setErro(e.message));
   }, [cat]);
 
+  if (cat === 'importar' && !ctx.acesso.completo) {
+    return (
+      <div>
+        <button className="btn peq" onClick={() => ir(null)}>← Biblioteca</button>
+        <h1>📦 Importar vários materiais</h1>
+        <SoNoCompleto ctx={ctx} motivo="biblioteca" />
+      </div>
+    );
+  }
   if (cat === 'importar') return <ImportarVarios ctx={ctx} voltar={() => ir(null)} />;
   if (cat) return <Categoria ctx={ctx} cat={cat === 'todas' ? TODAS : CATEGORIAS.find((c) => c.id === cat) || CATEGORIAS[0]} voltar={() => ir(null)} />;
   return (
@@ -42,7 +52,7 @@ export default function Biblioteca({ ctx }) {
       <p className="sub">Materiais compartilhados entre os usuários do EstudaAí. Escolha uma seção para ver os arquivos ou enviar os seus (PDF, imagem ou Word).</p>
       {erro && <p className="aviso">⚠️ {erro}</p>}
       <div className="linha" style={{ marginBottom: 12 }}>
-        <button className="btn pri" onClick={() => ir('importar')}>📦 Importar vários materiais</button>
+        <button className="btn pri" onClick={() => (ctx.acesso.completo ? ir('importar') : ctx.verPlanos('biblioteca'))}>{ctx.acesso.completo ? '📦' : '🔒'} Importar vários materiais</button>
         <button className="btn" onClick={() => ir('todas')}>🔎 Procurar material por matéria (todas as seções)</button>
       </div>
       <div className="grade-bib">
@@ -97,6 +107,7 @@ function Categoria({ ctx, cat, voltar }) {
     }
   };
   const gerarQuestoes = async (x) => {
+    if (!ctx.acesso.completo) return ctx.verPlanos('importar');
     try {
       setErro(null);
       const arquivo = await baixarArquivoBiblioteca(x);
@@ -153,8 +164,8 @@ function Categoria({ ctx, cat, voltar }) {
             </p>
           )}
           <div className="linha" style={{ margin: '10px 0' }}>
-            <button className="btn pri" onClick={() => setEnviar(!enviar)} aria-expanded={enviar}>⬆️ Enviar arquivo</button>
-            <button className="btn" onClick={() => ctx.setPrefs({ bibliotecaCat: 'importar' })}>📦 Importar vários</button>
+            <button className="btn pri" onClick={() => (ctx.acesso.completo ? setEnviar(!enviar) : ctx.verPlanos('biblioteca'))} aria-expanded={enviar}>{ctx.acesso.completo ? '⬆️' : '🔒'} Enviar arquivo</button>
+            <button className="btn" onClick={() => (ctx.acesso.completo ? ctx.setPrefs({ bibliotecaCat: 'importar' }) : ctx.verPlanos('biblioteca'))}>{ctx.acesso.completo ? '📦' : '🔒'} Importar vários</button>
             <input type="search" value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="🔎 Procurar por título, matéria ou concurso" aria-label="Procurar arquivo" style={{ flex: 1, minWidth: 180 }} />
           </div>
           {enviar && <FormEnvio cat={cat} materias={materias} materiaInicial={materia} concurso={concurso} aoEnviar={() => { setEnviar(false); recarregar(); }} />}

@@ -228,8 +228,8 @@ export function MeusConcursos({ ctx }) {
       <div className="linha entre" style={{ marginBottom: 6 }}>
         <h1 style={{ margin: 0 }}>Concursos</h1>
         <div className="linha">
-          <button className="btn pri" onClick={abrirNovoConcurso}>+ Adicionar concurso</button>
-          <button className="btn" onClick={() => abrirImportarProva()}>📥 Importar prova</button>
+          <button className="btn pri" onClick={abrirNovoConcurso}>{ctx.cabeMaisConcurso ? '+' : '🔒'} Adicionar concurso</button>
+          <button className="btn" onClick={() => abrirImportarProva()}>{ctx.acesso.completo ? '📥' : '🔒'} Importar prova</button>
         </div>
       </div>
       <p className="sub">
@@ -303,7 +303,7 @@ export function MeusConcursos({ ctx }) {
                     <button className="btn peq" onClick={() => arquivar(c.id)} title="Sai do estudo, mas as datas continuam no calendário">🗄️ Arquivar</button>
                   </>
                 ) : (
-                  <button className="btn pri" onClick={() => { setPrefs({ seguindo: [...seguindo, c.id], ativo: c.id }); ctx.irInicio(); }}>+ Acompanhar</button>
+                  <button className="btn pri" onClick={() => { if (!ctx.cabeMaisConcurso) return ctx.verPlanos('concursos'); setPrefs({ seguindo: [...seguindo, c.id], ativo: c.id }); return ctx.irInicio(); }}>{ctx.cabeMaisConcurso ? '+' : '🔒'} Acompanhar</button>
                 )}
                 <button className="btn peq" onClick={() => abrirFicha(c.id)}>Ficha e edital</button>
               </div>

@@ -21,7 +21,7 @@ export const CONTATO = {
   cidade: 'Rio Branco/AC',
 };
 
-// Plano e cobrança. O preço e os dias de teste aparecem na página de vendas e nos avisos.
+// Plano e cobrança. O que cada plano inclui está em src/data/planos.js. O preço e os dias de teste aparecem na página de vendas e nos avisos.
 // DIAS_TESTE precisa ser igual ao número usado em supabase/013_plano_teste.sql.
 export const PLANO_PRECO = 'R$ 19,90';
 export const PLANO_PERIODO = '/mês';

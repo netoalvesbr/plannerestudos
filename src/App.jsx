@@ -16,7 +16,9 @@ import Questao, { Conclusao } from './components/Questao.jsx';
 import Painel from './components/Painel.jsx';
 import Opinioes from './components/Opinioes.jsx';
 import Rodape from './components/Rodape.jsx';
-import TesteEncerrado, { AvisoTeste } from './components/TesteEncerrado.jsx';
+import Planos, { AvisoPlano } from './components/Planos.jsx';
+import { lerPlano } from './lib/plano.js';
+import { CONCURSOS_GRATIS } from './data/planos.js';
 import LeituraFlutuante from './components/LeituraFlutuante.jsx';
 import { Mapa } from './components/Mapas.jsx';
 import Estudar from './components/Estudar.jsx';
@@ -45,6 +47,18 @@ function semDadosDo(prefs, id, apagarTudo = true) {
   return { ...n, concursos: semChave(prefs.concursos), cronogramas: semChave(prefs.cronogramas), verticalizados: semChave(prefs.verticalizados), edital: semChave(prefs.edital) };
 }
 
+// volta da tela de pagamento do Asaas: /?assinatura=ok | cancelada | expirada
+function retornoDoPagamento() {
+  const p = new URLSearchParams(window.location.search);
+  const r = p.get('assinatura');
+  if (!r) return null;
+  p.delete('assinatura');
+  const resto = p.toString();
+  window.history.replaceState(null, '', window.location.pathname + (resto ? `?${resto}` : '') + window.location.hash);
+  return ['ok', 'cancelada', 'expirada'].includes(r) ? r : null;
+}
+const RETORNO = retornoDoPagamento();
+
 export default function App() {
   const [carregando, setCarregando] = useState(true);
   const [usuario, setUsuario] = useState(null);
@@ -52,7 +66,7 @@ export default function App() {
   const [prefsSalvas, setPrefsState] = useState({});
   const [somenteLocal, setSomenteLocal] = useState(false);
   const [plano, setPlano] = useState(null);
-  const [tela, setTela] = useState({ nome: 'dashboard' });
+  const [tela, setTela] = useState(RETORNO ? { nome: 'planos', retorno: RETORNO } : { nome: 'dashboard' });
   const [recuperando, setRecuperando] = useState(false);
   const [bancoVersao, setBancoVersao] = useState(0);
   const [bancoOk, setBancoOk] = useState(false);
@@ -93,8 +107,8 @@ export default function App() {
       // Se a consulta do plano falhar, meuPlano() devolve ativo: true de propósito:
       // uma falha de rede ou um banco sem a função nova não pode trancar ninguém
       // para fora da própria conta.
-      remoto.meuPlano().then(setPlano).catch(() => setPlano(null));
-      await recarregarBanco();
+      // Espera o plano junto com o banco para a tela não abrir liberada e travar logo depois.
+      await Promise.all([remoto.meuPlano().then(setPlano).catch(() => setPlano(null)), recarregarBanco()]);
     }
     setCarregando(false);
   }, [recarregarBanco]);
@@ -120,6 +134,21 @@ export default function App() {
     document.addEventListener('visibilitychange', aoMudar);
     return () => document.removeEventListener('visibilitychange', aoMudar);
   }, [usuario, somenteLocal]);
+
+  // acabou de pagar: o aviso do Asaas leva alguns segundos, então confere o plano por até 2 minutos
+  const usuarioId = usuario?.id;
+  useEffect(() => {
+    if (RETORNO !== 'ok' || !usuarioId) return undefined;
+    let vezes = 0;
+    const t = setInterval(async () => {
+      vezes += 1;
+      const p = await remoto.meuPlano().catch(() => null);
+      if (p && !p.indefinido) setPlano(p);
+      if (p?.plano === 'mensal' && p.ativo) vezes = 99;
+      if (vezes >= 24) clearInterval(t);
+    }, 5000);
+    return () => clearInterval(t);
+  }, [usuarioId]);
 
   // tema: escolha do usuário ou o do sistema
   const tema = prefs.tema || (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro');
@@ -274,11 +303,16 @@ export default function App() {
   if (carregando) return <div className="app centro" style={{ paddingTop: '30vh' }}>Carregando…</div>;
   if (!usuario) return <div className="app"><Login aoEntrar={iniciar} /></div>;
 
-  // Teste encerrado ou assinatura inativa: o administrador nunca é bloqueado, e quem
-  // usa sem conta também não (não há o que cobrar de quem guarda tudo no aparelho).
-  const semAcesso = plano && plano.ativo === false && !usuario.admin && store.getModo() === 'conta';
+  // Teste encerrado ou assinatura inativa: a conta passa para o plano gratuito, que não tem
+  // prazo (ver src/data/planos.js). O administrador e quem usa sem conta têm tudo.
+  const acesso = lerPlano(plano, { admin: usuario.admin, comConta: store.getModo() === 'conta' });
+  const verPlanos = (motivo = null) => { setTela({ nome: 'planos', motivo }); window.scrollTo({ top: 0 }); };
+  const cabeMaisConcurso = acesso.completo || (prefs.seguindo || []).length < CONCURSOS_GRATIS;
 
   const ctx = {
+    acesso,
+    verPlanos,
+    cabeMaisConcurso,
     concurso,
     cargo,
     fase,
@@ -303,7 +337,7 @@ export default function App() {
     irAvulsas: () => setTela({ nome: 'questoes', aba: 'praticar' }),
     abrirFicha: (id) => setTela({ nome: 'ficha', id }),
     irInicio: () => setTela({ nome: 'dashboard' }),
-    abrirNovoConcurso: () => setTela({ nome: 'novo-concurso' }),
+    abrirNovoConcurso: () => (cabeMaisConcurso ? setTela({ nome: 'novo-concurso' }) : verPlanos('concursos')),
     abrirEditarConcurso: (id) => setTela({ nome: 'editar-concurso', id }),
     abrirImportarProva: (cid, f, a, material = null) => setTela({ nome: 'questoes', aba: 'importar', importar: { cid: cid || (concurso?.todos ? null : concurso?.id), fase: f || fase, area: a || area, material } }),
     excluir: async (id) => {
@@ -321,7 +355,7 @@ export default function App() {
     restaurar: (id) => setPrefs({ ocultos: (prefs.ocultos || []).filter((x) => x !== id) }),
     // a prova passou: sai do estudo, mas as datas continuam no calendário
     arquivar: (id) => setPrefs(comArquivado(prefs, id)),
-    desarquivar: (id) => setPrefs(semArquivado(prefs, id)),
+    desarquivar: (id) => (cabeMaisConcurso ? setPrefs(semArquivado(prefs, id)) : verPlanos('concursos')),
     abrirCalendario: (id) => {
       setPrefs({ calendario: { ...(prefs.calendario || {}), filtro: id } });
       setTela({ nome: 'calendario' });
@@ -415,6 +449,8 @@ export default function App() {
     );
   } else if (tela.nome === 'biblioteca') {
     conteudo = <Biblioteca ctx={ctx} />;
+  } else if (tela.nome === 'planos') {
+    conteudo = <Planos ctx={ctx} plano={plano} motivo={tela.motivo} retorno={tela.retorno} />;
   } else if (tela.nome === 'opinioes') {
     conteudo = <Opinioes ctx={{ ...ctx, telaAtual: tela.de || null }} />;
   } else if (tela.nome === 'admin' && usuario?.admin) {
@@ -500,13 +536,6 @@ export default function App() {
     conteudo = hub();
   }
 
-  // Sem acesso, nenhuma tela do app é montada: a pessoa vê a tela de assinatura,
-  // que já traz o botão de sair e o de baixar o próprio histórico.
-  if (semAcesso) {
-    semTopo = true;
-    conteudo = <TesteEncerrado ctx={ctx} plano={plano} aoSair={() => store.sair().then(iniciar)} />;
-  }
-
   const ir = (nome) => setTela({ nome });
   const hojeIso = new Date().toLocaleDateString('sv-SE');
   const hojeSeg = Object.values(prefs.tempos?.[hojeIso] || {}).reduce((a, b) => a + b, 0);
@@ -535,6 +564,7 @@ export default function App() {
                 {seguindo.map((id) => <option key={id} value={id}>{getConcurso(id).sigla}</option>)}
               </select>
             )}
+            {store.getModo() === 'conta' && !usuario.admin && <button className="btn peq" aria-current={tela.nome === 'planos'} onClick={() => verPlanos()} title="Planos: gratuito e completo" aria-label="Planos">💎<span className="so-largo"> Planos</span></button>}
             <button className="btn peq" onClick={alternarCronometro} title="Abrir ou fechar o cronômetro flutuante" aria-label="Cronômetro">⏱<span className="so-largo"> Cronômetro</span></button>
             <button className="btn peq" aria-label={tema === 'escuro' ? 'Usar modo claro' : 'Usar modo escuro'} onClick={() => setPrefs({ tema: tema === 'escuro' ? 'claro' : 'escuro' })}>
               {tema === 'escuro' ? '☀️' : '🌙'}
@@ -560,7 +590,7 @@ export default function App() {
             <nav className="nav" aria-label="Principal">
               {arquivados.length > 0 && <button aria-current={tela.nome === 'calendario'} onClick={() => ir('calendario')}>📅 Calendário</button>}
               {arquivados.length > 0 && <button aria-current={tela.nome === 'biblioteca'} onClick={() => ir('biblioteca')}>📚 Biblioteca</button>}
-              <button aria-current={!['calendario', 'biblioteca', 'oab2', 'oab1'].includes(tela.nome)} onClick={() => ir('concursos')}>🏆 Concursos</button>
+              <button aria-current={!['calendario', 'biblioteca', 'oab2', 'oab1', 'planos'].includes(tela.nome)} onClick={() => ir('concursos')}>🏆 Concursos</button>
               <button aria-current={tela.nome === 'oab2'} onClick={() => ir('oab2')}>⚖️ 2ª fase OAB</button>
               <button aria-current={tela.nome === 'oab1'} onClick={() => ir('oab1')}>📘 1ª fase OAB <small>(em breve)</small></button>
             </nav>
@@ -568,7 +598,7 @@ export default function App() {
         </header>
       )}
       <NovaVersao />
-      {!semTopo && <AvisoTeste plano={plano} />}
+      {!semTopo && tela.nome !== 'planos' && <AvisoPlano acesso={acesso} plano={plano} naInicial={['dashboard', 'concursos'].includes(tela.nome)} aoVerPlanos={() => verPlanos()} />}
       {!semTopo && ['dashboard', 'concursos'].includes(tela.nome) && <InstalarApp faixa className="btn pri peq" />}
       {somenteLocal && !semTopo && naInicio && <p className="aviso">Respostas salvas apenas neste aparelho.</p>}
       {avisoBanco && !semTopo && <p className="aviso">{avisoBanco}</p>}
@@ -577,7 +607,7 @@ export default function App() {
       <main><ErroTela chave={tela.nome} aoSair={() => setTela({ nome: 'concursos' })}>{conteudo}</ErroTela></main>
       {!semTopo && <Cronometro materias={materiasCrono} cronogramas={cronogramasParaCrono} hojeSeg={hojeSeg} registrosHoje={prefs.tempos?.[new Date().toLocaleDateString('sv-SE')] || {}} sessoesHoje={prefs.sessoesEstudo?.[new Date().toLocaleDateString('sv-SE')] || []} aoRegistrar={registrarTempo} aoSalvarSessao={registrarSessao} />}
       {!semTopo && <Rodape ir={(n) => setTela({ nome: n })} compacto={tela.nome !== 'dashboard'} />}
-      {!semAcesso && <LeituraFlutuante aoAbrirTela={() => setTela({ nome: 'estudar', aba: 'voz' })} />}
+      <LeituraFlutuante aoAbrirTela={() => setTela({ nome: 'estudar', aba: 'voz' })} />
       {concurso && !precisaCargo && !precisaFase && <MenuDesempenho questoes={questoes} respostas={respostas} aoAbrirPainel={() => ir('painel')} />}
     </div>
   );

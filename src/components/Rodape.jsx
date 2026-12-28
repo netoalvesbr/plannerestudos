@@ -45,6 +45,7 @@ export default function Rodape({ ir = null, aoCriarConta = null, compacto = fals
               <Item para="questoes">Banco de questões</Item>
               <Item para="calendario">Calendário dos concursos</Item>
               <Item para="painel">Meu desempenho</Item>
+              <Item para="planos" href="#planos">Planos e preços</Item>
             </ul>
           </div>
 

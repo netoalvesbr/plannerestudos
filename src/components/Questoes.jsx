@@ -6,6 +6,7 @@ import { fmtPct, resumo } from '../lib/stats.js';
 import ImportarProva from './ImportarProva.jsx';
 import { excluirQuestoes } from '../lib/remoto.js';
 import { ProvasDiarias } from './Inicio.jsx';
+import { SoNoCompleto } from './Planos.jsx';
 
 const norm = (t) => (t || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '');
 const ABAS = [
@@ -39,7 +40,7 @@ export default function Questoes({ ctx, aba: abaPedida, filtro, aoTrocarAba, aoI
       <div className="abas" role="tablist" style={{ marginBottom: 12 }}>
         {ABAS.map(([id, rot]) => (
           <button key={id} role="tab" aria-selected={aba === id} onClick={() => aoTrocarAba(id)}>
-            {rot}
+            {id === 'importar' && !ctx.acesso.completo ? rot.replace('📥', '🔒') : rot}
           </button>
         ))}
       </div>
@@ -55,7 +56,8 @@ export default function Questoes({ ctx, aba: abaPedida, filtro, aoTrocarAba, aoI
       {aba === 'praticar' && <Praticar key={JSON.stringify(filtro || {})} ctx={ctx} filtroInicial={filtro} aoImportar={() => aoTrocarAba('importar')} />}
       {aba === 'importar' && <MinhasImportacoes ctx={ctx} aoExcluido={aoImportado} />}
       {aba === 'importar' && <QuestoesRepetidas ctx={ctx} aoExcluido={aoImportado} />}
-      {aba === 'importar' && (
+      {aba === 'importar' && !ctx.acesso.completo && <SoNoCompleto ctx={ctx} motivo="importar" />}
+      {aba === 'importar' && ctx.acesso.completo && (
         <ImportarProva
           concursos={todosConcursos()}
           concursoInicial={importar?.cid || (concurso.todos ? '' : concurso.id)}
@@ -552,7 +554,7 @@ function Praticar({ ctx, filtroInicial, aoImportar }) {
       <section className="card barra-q" id="lista-questoes">
         <span><b>{total.toLocaleString('pt-BR')}</b> {total === 1 ? 'questão encontrada' : 'questões encontradas'}</span>
         <span className="linha" style={{ gap: 6 }}>
-          <button className="praticar peq" disabled={!total} onClick={() => abrirSessao({ titulo: `Simulado · ${titulo}`, uids: embaralhar(resultado).slice(0, n), idx: 0, modo: 'simulado', minutos: Math.ceil(n * 3) })}>＋ Gerar simulado com</button>
+          <button className="praticar peq" disabled={!total} onClick={() => (!ctx.acesso.completo ? ctx.verPlanos('simulado') : abrirSessao({ titulo: `Simulado · ${titulo}`, uids: embaralhar(resultado).slice(0, n), idx: 0, modo: 'simulado', minutos: Math.ceil(n * 3) }))}>{ctx.acesso.completo ? '＋' : '🔒'} Gerar simulado com</button>
           <input type="number" min="1" max={total || 1} value={nSim} onChange={(e) => setNSim(Math.max(1, +e.target.value || 1))} aria-label="Número de questões do simulado" style={{ width: 64, minHeight: 36 }} />
           <span className="sub peq">questões</span>
         </span>
@@ -581,7 +583,7 @@ function Praticar({ ctx, filtroInicial, aoImportar }) {
           <div className="linha">
             <a className="btn" href={google(termoBusca + ' filetype:pdf')} target="_blank" rel="noreferrer">🔎 Buscar provas em PDF ↗</a>
             <a className="btn" href={google(`${aplicado.banca || concurso.banca || 'banca'} provas anteriores gabaritos site oficial`)} target="_blank" rel="noreferrer">🏛️ Site da banca ↗</a>
-            <button className="btn pri" onClick={aoImportar}>📥 Importar prova</button>
+            <button className="btn pri" onClick={aoImportar}>{ctx.acesso.completo ? '📥' : '🔒'} Importar prova</button>
           </div>
           <p className="peq sub">Busca sugerida: “{termoBusca}”.</p>
         </section>

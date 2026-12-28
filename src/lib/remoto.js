@@ -229,7 +229,7 @@ export async function salvarQuestoes(lista) {
   const novas = linhas.filter((l) => !existentes.has(l.uid));
   for (let i = 0; i < novas.length; i += 200) {
     const { error } = await supabase.from('questoes').upsert(novas.slice(i, i + 200), { onConflict: 'uid', ignoreDuplicates: true });
-    if (error) throw new Error(error.message);
+    if (error) throw erroDePlano(error, 'Importar provas');
   }
   return { novas: novas.length, repetidas: linhas.length - novas.length };
 }
@@ -486,6 +486,7 @@ export async function enviarArquivo(dados, arquivo, aoProgredir) {
   const caminho = `${u.user.id}/${Date.now()}-${limparNome(arquivo.name)}`;
   aoProgredir?.('Enviando o arquivo…');
   const { error: e1 } = await supabase.storage.from('biblioteca').upload(caminho, arquivo, { contentType: arquivo.type, upsert: false });
+  if (recusaDoPlano(e1)) throw erroDePlano(e1, 'Enviar arquivos para a biblioteca');
   if (e1) throw new Error(/mime|type/i.test(e1.message) ? 'Tipo de arquivo não aceito. Envie PDF, imagem (JPG/PNG) ou Word.' : /size|large/i.test(e1.message) ? 'Arquivo grande demais (máximo 25 MB).' : e1.message);
   const { data, error } = await supabase
     .from('biblioteca')
@@ -532,6 +533,11 @@ export async function mudarPrivacidade(item, privado) {
 
 // ---------- planos (quem tem acesso liberado) ----------
 // Quem define o plano é o administrador. A pessoa só consegue ler o próprio (ver 009_planos.sql).
+// O banco recusa gravar o que é só do plano completo (020_plano_gratuito.sql). Troca o texto
+// técnico em inglês por uma explicação.
+const recusaDoPlano = (e) => /row-level security/i.test(e?.message || '');
+const erroDePlano = (e, recurso) => new Error(recusaDoPlano(e) ? `${recurso} faz parte do plano completo. Veja em 💎 Planos.` : e.message);
+
 export async function planosDosUsuarios() {
   if (!supabase) return {};
   const { data, error } = await supabase.from('planos').select('user_id, plano, ate, obs, atualizado_em');
@@ -664,6 +670,7 @@ export async function salvarLeitura(dados) {
   const { data, error } = await supabase.from('leituras').insert({ ...linha, user_id: user.id }).select().single();
   if (error) {
     if (caminho) await supabase.storage.from('leituras').remove([caminho]);
+    if (recusaDoPlano(error)) throw erroDePlano(error, 'Guardar leituras');
     throw new Error(semTabelaLeit(error.message) ? 'O registro de leituras ainda não foi criado no banco (011_leituras.sql).' : error.message);
   }
   return data;
@@ -853,6 +860,7 @@ export async function salvarFotosSumario(blobs) {
     }
     if (!falhou) return { refs, aviso: null };
     if (refs.length) await supabase.storage.from('sumarios').remove(refs.map((r) => r.caminho));
+    if (recusaDoPlano(falhou)) throw erroDePlano(falhou, 'O sumário do livro');
     if (!semBaldeSum(falhou.message)) throw new Error(`Não foi possível enviar as páginas do sumário: ${falhou.message}`);
     // balde ainda não criado: guarda no aparelho para não perder o trabalho
     const locais = await fotosNoAparelho(blobs, marca);

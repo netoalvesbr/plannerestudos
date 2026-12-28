@@ -71,8 +71,8 @@ export function ProvasDiarias({ ctx }) {
                       {completo ? 'Revisar' : s.resolvidas ? 'Continuar' : 'Começar'}
                     </button>
                     {!s.resolvidas && (
-                      <button className="btn" onClick={() => abrirSessao({ titulo: `Simulado · Dia ${dia.dia} · ${p.titulo}`, uids: p.uids, idx: 0, modo: 'simulado', minutos: 50 })}>
-                        ⏱ Simulado
+                      <button className="btn" onClick={() => (ctx.acesso.completo ? abrirSessao({ titulo: `Simulado · Dia ${dia.dia} · ${p.titulo}`, uids: p.uids, idx: 0, modo: 'simulado', minutos: 50 }) : ctx.verPlanos('simulado'))}>
+                        {ctx.acesso.completo ? '⏱' : '🔒'} Simulado
                       </button>
                     )}
                   </div>

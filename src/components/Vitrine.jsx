@@ -2,8 +2,10 @@
 // Tudo aqui descreve o que a plataforma realmente faz: nada de depoimento, número de alunos
 // ou promessa de aprovação. Se um recurso sair do ar, tire a linha dele daqui também.
 
+import { useEffect } from 'react';
 import InstalarApp from './InstalarApp.jsx';
 import Rodape from './Rodape.jsx';
+import { NO_GRATUITO, SO_NO_COMPLETO } from '../data/planos.js';
 import { CONTATO, DIAS_TESTE, PLANO_PERIODO, PLANO_PRECO } from '../data/config.js';
 
 // ----- mexa aqui quando fechar os valores -----
@@ -119,7 +121,7 @@ const RECURSOS = [
 ];
 
 const PASSOS = [
-  ['1', 'Crie a conta', `Leva um minuto. O teste é gratuito por ${PLANO.diasTeste} dias e não pede cartão.`],
+  ['1', 'Crie a conta', `Leva um minuto e não pede cartão. Você começa com ${PLANO.diasTeste} dias do plano completo e depois continua no gratuito, se quiser.`],
   ['2', 'Importe o edital', 'Anexe o PDF do edital do seu concurso. As matérias, os tópicos e as datas são lidos automaticamente.'],
   ['3', 'Comece a estudar', 'O cronograma do dia aparece na tela inicial. Você estuda, responde questões e acompanha o desempenho.'],
 ];
@@ -128,7 +130,9 @@ const PERGUNTAS = [
   ['Preciso instalar alguma coisa?', 'Não. Funciona no navegador do celular, do tablet e do computador, com o mesmo login nos três. Se preferir, dá para instalar no celular pelo próprio navegador e abrir como aplicativo. Precisa de internet para usar.'],
   ['Serve para qualquer concurso?', 'Sim. O cronograma é montado a partir do edital que você importar. Também dá para cadastrar as matérias na mão.'],
   ['Meu histórico fica visível para outras pessoas?', 'Não. Cada conta enxerga só o próprio histórico de estudos e de desempenho. O banco de questões é compartilhado; o seu desempenho, não.'],
-  ['Posso cancelar?', 'Pode cancelar quando quiser, sem multa. Você continua com acesso até o fim do período já pago.'],
+  ['O plano gratuito é gratuito mesmo?', `É, e não tem prazo para acabar. Conta nova começa com ${PLANO.diasTeste} dias do plano completo, sem cartão. Depois ela passa sozinha para o gratuito, e você só paga se decidir assinar.`],
+  ['O que acontece com os meus dados se eu não assinar?', 'Nada é apagado. As respostas, os cronogramas, os arquivos e as leituras que você já guardou continuam na sua conta.'],
+  ['Posso cancelar?', 'Pode cancelar quando quiser, sem multa. Você continua com o plano completo até o fim do período já pago e depois fica no gratuito.'],
   ['E se eu perder dias de estudo?', 'O cronograma tem replanejamento: o que já foi feito sai da fila e o restante é redistribuído a partir de hoje, sem apagar o seu histórico.'],
 ];
 
@@ -156,6 +160,10 @@ const Icone = ({ nome }) => (
 );
 
 export default function Vitrine({ aoCriarConta, aoEntrar }) {
+  // link vindo de outra página (/#planos): a seção só existe depois que a página é montada
+  useEffect(() => {
+    if (window.location.hash === '#planos') document.getElementById('planos')?.scrollIntoView();
+  }, []);
   return (
     <div className="vt">
       {/* faixa principal, no azul-marinho da Netraxis */}
@@ -181,7 +189,7 @@ export default function Vitrine({ aoCriarConta, aoEntrar }) {
             <button className="vt-btn vt-btn-contorno vt-btn-grande" onClick={aoEntrar}>Já tenho conta</button>
             <InstalarApp className="vt-btn vt-btn-contorno vt-btn-grande" />
           </div>
-          <p className="vt-nota">Sem cartão de crédito para testar · cancele quando quiser</p>
+          <p className="vt-nota">Sem cartão de crédito · depois do teste, continue no plano gratuito</p>
         </section>
       </div>
 
@@ -200,6 +208,7 @@ export default function Vitrine({ aoCriarConta, aoEntrar }) {
       <section className="vt-caixa vt-secao">
         <p className="vt-rotulo">Recursos</p>
         <h2 className="vt-titulo">O que você tem desde o primeiro dia</h2>
+        <p className="sub" style={{ textAlign: 'center' }}>Nos primeiros {PLANO.diasTeste} dias, tudo liberado. Depois, <a href="#planos">veja o que fica em cada plano</a>.</p>
         {RECURSOS.map(({ grupo, itens }) => (
           <div key={grupo} className="vt-grupo">
             <h3>{grupo}</h3>
@@ -231,33 +240,45 @@ export default function Vitrine({ aoCriarConta, aoEntrar }) {
         </ol>
       </section>
 
-      {/* plano */}
-      <section className="vt-caixa vt-secao">
-        <p className="vt-rotulo">Preço</p>
-        <h2 className="vt-titulo">Quanto custa</h2>
-        <div className="vt-preco">
-          <div className="vt-preco-topo">
-            <span className="vt-preco-selo">Plano único</span>
-            <p className="vt-preco-valor">
-              <b>{PLANO.preco}</b><span>{PLANO.periodo}</span>
-            </p>
-            <p className="vt-preco-teste">Comece com {PLANO.diasTeste} dias grátis</p>
+      {/* planos: as listas vêm de src/data/planos.js */}
+      <section className="vt-caixa vt-secao" id="planos">
+        <p className="vt-rotulo">Planos</p>
+        <h2 className="vt-titulo">Comece grátis, assine se precisar de mais</h2>
+        <div className="vt-planos">
+          <div className="vt-preco">
+            <div className="vt-preco-topo">
+              <span className="vt-preco-selo">Gratuito</span>
+              <p className="vt-preco-valor"><b>R$ 0</b></p>
+              <p className="vt-preco-teste">Sem prazo para acabar</p>
+            </div>
+            <div className="vt-preco-corpo">
+              <ul>
+                {NO_GRATUITO.map((l) => (
+                  <li key={l}><span className="vt-check" aria-hidden="true">✓</span> {l}</li>
+                ))}
+              </ul>
+              <button className="vt-btn" style={{ width: '100%' }} onClick={aoCriarConta}>Criar conta grátis</button>
+              <p className="sub peq" style={{ margin: '8px 0 0' }}>Não pede cartão.</p>
+            </div>
           </div>
-          <div className="vt-preco-corpo">
-            <ul>
-              {[
-                'Todos os recursos, sem limite de concursos',
-                'Cronograma, calendário e replanejamento',
-                'Banco de questões, simulados e discursivas',
-                'Leis, flashcards, leitura em voz alta e biblioteca',
-                'Cronômetro, registro de estudos e desempenho',
-                'Acesso no computador e no celular, com ícone na tela inicial',
-              ].map((l) => (
-                <li key={l}><span className="vt-check" aria-hidden="true">✓</span> {l}</li>
-              ))}
-            </ul>
-            <button className="vt-btn vt-btn-ciano" style={{ width: '100%' }} onClick={aoCriarConta}>Começar agora</button>
-            <p className="sub peq" style={{ margin: '8px 0 0' }}>Cancele quando quiser, sem multa.</p>
+          <div className="vt-preco">
+            <div className="vt-preco-topo">
+              <span className="vt-preco-selo">Completo</span>
+              <p className="vt-preco-valor">
+                <b>{PLANO.preco}</b><span>{PLANO.periodo}</span>
+              </p>
+              <p className="vt-preco-teste">Comece com {PLANO.diasTeste} dias grátis</p>
+            </div>
+            <div className="vt-preco-corpo">
+              <ul>
+                <li><span className="vt-check" aria-hidden="true">✓</span> <b>Tudo do gratuito e mais:</b></li>
+                {SO_NO_COMPLETO.map((l) => (
+                  <li key={l}><span className="vt-check" aria-hidden="true">✓</span> {l}</li>
+                ))}
+              </ul>
+              <button className="vt-btn vt-btn-ciano" style={{ width: '100%' }} onClick={aoCriarConta}>Testar por {PLANO.diasTeste} dias</button>
+              <p className="sub peq" style={{ margin: '8px 0 0' }}>Cancele quando quiser, sem multa.</p>
+            </div>
           </div>
         </div>
       </section>
