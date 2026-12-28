@@ -11,6 +11,8 @@
 // fala. Para a pessoa poder ler um capítulo inteiro sem ficar clicando, religamos a escuta
 // automaticamente enquanto a sessão estiver ativa (ver `religar`).
 
+import { soOPonto } from './pontos.js';
+
 const Reconhecimento = typeof window !== 'undefined'
   ? (window.SpeechRecognition || window.webkitSpeechRecognition)
   : null;
@@ -75,6 +77,8 @@ export function arrumarTrecho(trecho, { continuacao = false } = {}) {
   if (!t) return '';
   // "a)" é item de lista (alínea): a letra fica minúscula, como manda a técnica legislativa
   const item = /^[a-z]\)/.test(t);
+  // só o anúncio do ponto ("I –", "a)"): o que vem depois da pausa continua nele
+  if (soOPonto(t)) return t;
   const comMaiuscula = (continuacao || item) ? t : t.charAt(0).toUpperCase() + t.slice(1);
   // Quem ditou a pontuação manda: terminou em sinal, fica como está.
   return /[.!?…,;:—([{“‘/-]$/.test(comMaiuscula) ? comMaiuscula : `${comMaiuscula}.`;

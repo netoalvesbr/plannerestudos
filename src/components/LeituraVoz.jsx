@@ -18,6 +18,7 @@ import EditorTexto, { Linha, TextoLido } from './EditorTexto.jsx';
 import { PADRAO_DITADO, trocarAutor } from '../lib/ditado.js';
 import { semMarcas } from '../lib/marcas.js';
 import { juntarTrechosDeTopico, lerTopico, organizarParagrafos, textoDoTopico } from '../lib/textoLeitura.js';
+import { comecaPorPonto } from '../lib/pontos.js';
 import { juntarFaixas } from '../lib/sumario.js';
 import { TEXTO_GRAVACAO, emMB, suporteGravacao } from '../lib/gravadorAudio.js';
 import { CONFIANCA_MINIMA, TEXTO_SUPORTE, contarPalavras, porMinuto, suporteVoz } from '../lib/vozLeitura.js';
@@ -118,6 +119,7 @@ export default function LeituraVoz({ ctx }) {
 
   const [trechosRev, setTrechosRev] = useState(null);
   const [textoLivre, setTextoLivre] = useState(null);
+  const [textoPausa, setTextoPausa] = useState(null); // o texto em correção durante a pausa
   const [abertoAlt, setAbertoAlt] = useState(null);
   const [erro, setErro] = useState(null);
   const [aviso, setAviso] = useState(null);
@@ -168,6 +170,16 @@ export default function LeituraVoz({ ctx }) {
   useEffect(() => {
     if (st.fase === 'lendo' || st.fase === 'pausa') fimRef.current?.scrollIntoView({ block: 'nearest' });
   }, [st.trechos, st.parcial, st.fase]);
+
+  // pausou na mão: o texto lido até ali abre para correção; ao retomar, volta a ser só leitura
+  const podeCorrigir = st.ativa && st.fase === 'manual' && !st.escrevendoFim;
+  useEffect(() => {
+    setTextoPausa(podeCorrigir && sessao.estado().trechos.length ? organizarParagrafos('', sessao.estado().trechos) : null);
+  }, [podeCorrigir]);
+  const corrigirNaPausa = (novo) => {
+    setTextoPausa(novo);
+    sessao.trocarTexto(novo);
+  };
 
   // ----- sumário do livro -----
   const escolherDoSumario = ({ titulo, ini, fim }) => {
@@ -600,6 +612,7 @@ export default function LeituraVoz({ ctx }) {
             {[
               { k: 'pontuacao', t: 'Pontuação ditada', d: 'Diga "vírgula", "dois pontos", "abre parêntese", "aspas", "travessão", "ponto final" ou "novo parágrafo" e sai o sinal. "A vírgula separa orações" continua escrito por extenso.' },
               { k: 'juridico', t: 'Forma jurídica (inciso em romano)', d: '"artigo 5 inciso 40" vira "artigo 5º, inciso XL"; "parágrafo segundo" vira "§ 2º"; "letra a" vira "a)"; "alínea A" vira "alínea a".' },
+              { k: 'pontos', t: 'Pontos da lista em destaque', d: '"número um" vira "I –", "primeiro" e "letra a" ganham destaque: negrito, sublinhado e um parágrafo para cada ponto. "O número um", "primeiro turno" e "segundo Kelsen" continuam como texto comum.' },
               { k: 'autores', t: 'Nomes de autores em negrito', d: 'Conserta a grafia pela lista interna (Pinto Ferreira, Uadi Lammêgo Bulos, Herbert Hart…), deixa o nome em negrito e, no fim, confere na internet os nomes que não conhece.' },
             ].map(({ k, t, d }) => (
               <div key={k} style={{ marginBottom: 6 }}>
@@ -757,7 +770,7 @@ export default function LeituraVoz({ ctx }) {
           </p>
           {pausadoNaMao && (
             <p className="sub peq" style={{ marginBottom: 0 }}>
-              O microfone está desligado. Clique em Retomar quando quiser voltar a ler.
+              O microfone está desligado. {st.escrevendoFim ? 'Escrevendo as últimas palavras…' : 'Corrija o texto abaixo, se precisar, e clique em Retomar para voltar a ler.'}
             </p>
           )}
         </div>
@@ -777,7 +790,20 @@ export default function LeituraVoz({ ctx }) {
         )}
       </div>
 
-      {ativo && (
+      {ativo && textoPausa != null && (
+        <div className="card">
+          <h3 style={{ marginTop: 0 }}>✏️ Corrija antes de continuar</h3>
+          <p className="sub peq" style={{ marginTop: 0 }}>
+            Entrou alguma conversa na leitura? Apague ou corrija aqui. O que você muda já fica guardado.
+            Ao clicar em Retomar, a leitura continua do fim deste texto.
+            {st.cfg.gravar && ' A gravação do áudio não é cortada.'}
+          </p>
+          <EditorTexto valor={textoPausa} aoMudar={corrigirNaPausa} palavrasCertas={prefs.palavrasCertas} aoAprender={aprender} />
+          <button className="btn pri" style={{ marginTop: 10 }} onClick={sessao.retomarManual}>▶️ Retomar a leitura</button>
+        </div>
+      )}
+
+      {ativo && textoPausa == null && (
         <div className="card">
           <h3 style={{ marginTop: 0 }}>O que você está lendo</h3>
           <div style={{ maxHeight: 260, overflowY: 'auto', whiteSpace: 'pre-wrap', lineHeight: 1.8, textAlign: 'justify', hyphens: 'auto' }} lang="pt-BR">
@@ -794,7 +820,7 @@ export default function LeituraVoz({ ctx }) {
                 }
                 return (
                   <span key={`${t.em}-${i}`} style={duvidoso(t) ? estiloDuvida : undefined} title={duvidoso(t) ? 'O navegador não teve certeza deste trecho' : undefined}>
-                    {duvidoso(t) ? '⚠ ' : ''}<Linha texto={t.texto} />{' '}
+                    {i > 0 && (t.fixo || comecaPorPonto(t.texto)) && <br />}{duvidoso(t) ? '⚠ ' : ''}<Linha texto={t.texto} />{' '}
                   </span>
                 );
               })
@@ -862,7 +888,7 @@ export default function LeituraVoz({ ctx }) {
                         {lerTopico(t.texto).resto ? <span><Linha texto={lerTopico(t.texto).resto} />{' '}</span> : null}
                       </span>
                     )
-                    : <span key={`${t.em}-${i}`}><Linha texto={t.texto} /> </span>
+                    : <span key={`${t.em}-${i}`}>{i > 0 && (t.fixo || comecaPorPonto(t.texto)) && <br />}<Linha texto={t.texto} /> </span>
                 ))}
               </div>
               {abertoAlt != null && trechos[abertoAlt] && (
