@@ -15,8 +15,9 @@ import * as sessao from '../lib/sessaoLeitura.js';
 import SumarioLivro from './SumarioLivro.jsx';
 import ConferirAutores from './ConferirAutores.jsx';
 import EditorTexto, { Linha, TextoLido } from './EditorTexto.jsx';
-import { PADRAO_DITADO, semMarcas, trocarAutor } from '../lib/ditado.js';
-import { lerTopico, organizarParagrafos, textoDoTopico } from '../lib/textoLeitura.js';
+import { PADRAO_DITADO, trocarAutor } from '../lib/ditado.js';
+import { semMarcas } from '../lib/marcas.js';
+import { juntarTrechosDeTopico, lerTopico, organizarParagrafos, textoDoTopico } from '../lib/textoLeitura.js';
 import { juntarFaixas } from '../lib/sumario.js';
 import { TEXTO_GRAVACAO, emMB, suporteGravacao } from '../lib/gravadorAudio.js';
 import { CONFIANCA_MINIMA, TEXTO_SUPORTE, contarPalavras, porMinuto, suporteVoz } from '../lib/vozLeitura.js';
@@ -158,7 +159,7 @@ export default function LeituraVoz({ ctx }) {
 
   useEffect(() => {
     if (st.fase !== 'revisando') return;
-    setTrechosRev((v) => v || st.trechos.map((t) => ({ ...t })));
+    setTrechosRev((v) => v || juntarTrechosDeTopico(st.trechos).map((t) => ({ ...t })));
     if (st.audio && !urlPreview) setUrlPreview(URL.createObjectURL(st.audio.blob));
   }, [st.fase, st.trechos, st.audio, urlPreview]);
 
@@ -778,7 +779,7 @@ export default function LeituraVoz({ ctx }) {
           <h3 style={{ marginTop: 0 }}>O que você está lendo</h3>
           <div style={{ maxHeight: 260, overflowY: 'auto', whiteSpace: 'pre-wrap', lineHeight: 1.8, textAlign: 'justify', hyphens: 'auto' }} lang="pt-BR">
             {st.trechos.length
-              ? st.trechos.map((t, i) => {
+              ? juntarTrechosDeTopico(st.trechos).map((t, i) => {
                 const top = lerTopico(t.texto);
                 if (top) {
                   return (
@@ -888,7 +889,7 @@ export default function LeituraVoz({ ctx }) {
                   <button className="btn peq" onClick={() => setAbertoAlt(null)}>Fechar</button>
                 </div>
               )}
-              <button className="btn peq" onClick={() => setTextoLivre(textoFinal)}>✏️ Editar o texto (corrigir, tirar repetições, parágrafos)</button>
+              <button className="btn peq" onClick={() => setTextoLivre(textoFinal)}>✏️ Editar o texto (corrigir, marcar tópicos, grifar, parágrafos)</button>
             </>
           ) : (
             <>

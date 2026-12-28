@@ -2,10 +2,12 @@
 // Nada aqui inventa conteúdo: só junta, separa e tira repetições óbvias da transcrição.
 
 import { distancia } from './ditado.js';
+import { comMarcasProtegidas, repartirMarcas } from './marcas.js';
 
-const FRASES = /[^.!?…]+(?:[.!?…]+["”’)]?|$)/g;
+const FRASES = /[^.!?…]+(?:[.!?…]+(?:["”’)]|==|__|\*\*)*|$)/g;
 const MAX_PARAGRAFO = 650;      // caracteres: passou disso, começa outro parágrafo
 const MAX_FRASES = 5;
+const MAX_NOME_SEPARADO = 10;  // palavras: até aqui, a frase depois de um "Tópico 4.1" é o nome dele
 const PAUSA_PARAGRAFO = 4000;   // ms: uma parada maior na leitura costuma ser troca de parágrafo
 
 const limpo = (t) => String(t || '').replace(/[ \t]+/g, ' ').trim();
@@ -45,8 +47,61 @@ function agrupar(frases) {
     tam += f.length + 1;
   }
   if (atual.length) pars.push(atual.join(' '));
-  return pars;
+  return repartirMarcas(pars);
 }
+
+/**
+ * "Tópico 4.1", uma pausa para respirar, "interpretação conforme a Constituição": a pausa
+ * fazia o nome cair no parágrafo de baixo. Se depois de um tópico sem nome vem uma frase
+ * curta, ela é o nome. Frase comprida já é o texto, e fica onde está.
+ */
+function juntarNomes(pars) {
+  const fora = [];
+  for (let i = 0; i < pars.length; i++) {
+    const top = lerTopico(pars[i]);
+    const prox = pars[i + 1];
+    if (!top || !top.rotulo || top.titulo || !prox || lerTopico(prox)) {
+      fora.push(pars[i]);
+      continue;
+    }
+    const [nome, ...resto] = frasesDe(prox);
+    if (!nome || nome.split(/\s+/).length > MAX_NOME_SEPARADO) {
+      fora.push(pars[i]);
+      continue;
+    }
+    const titulo = nome.replace(/[\s.!?…,;:]+$/, '');
+    fora.push(textoDoTopico({ rotulo: pars[i].startsWith('#') ? `# ${top.rotulo}` : top.rotulo, titulo: titulo.charAt(0).toUpperCase() + titulo.slice(1) }));
+    if (resto.length) fora.push(resto.join(' '));
+    i += 1;
+  }
+  return fora;
+}
+
+/** O mesmo, com os trechos da sessão: o nome dito depois da pausa volta para o tópico. */
+export function juntarTrechosDeTopico(trechos) {
+  const fora = [];
+  for (const t of trechos) {
+    const ant = fora[fora.length - 1];
+    const junto = ant && lerTopico(ant.texto) && t.texto ? juntarNomes([ant.texto, t.texto]) : null;
+    if (junto?.length === 1) {
+      fora[fora.length - 1] = {
+        ...t,
+        texto: `${junto[0]}.`,
+        bruto: [ant.bruto, t.bruto].filter(Boolean).join(' '),
+        correcoes: [...(ant.correcoes || []), ...(t.correcoes || [])],
+        autores: [...(ant.autores || []), ...(t.autores || [])],
+        confianca: typeof ant.confianca === 'number' && typeof t.confianca === 'number' ? Math.min(ant.confianca, t.confianca) : t.confianca,
+        alternativas: [],
+      };
+    } else fora.push(t);
+  }
+  return fora;
+}
+
+/** O título marcado com "#" é sempre um parágrafo próprio, mesmo sem linha em branco. */
+const soltarTitulos = (texto) => String(texto || '')
+  .replace(/([^\n])\n(?=[ \t]*#)/g, '$1\n\n')
+  .replace(/^([ \t]*#[^\n]*)\n(?=[^\n])/gm, '$1\n\n');
 
 /**
  * Organiza o texto em parágrafos (separados por uma linha em branco).
@@ -66,16 +121,17 @@ export function organizarParagrafos(texto, trechos = null) {
       if (t.texto) atual.push(t.texto);
     });
     if (atual.length) blocos.push(atual.join(' '));
-    return blocos.flatMap((b) => agrupar(frasesDe(b))).join('\n\n');
+    return juntarNomes(blocos.flatMap((b) => agrupar(frasesDe(b)))).join('\n\n');
   }
-  return String(texto || '')
+  return juntarNomes(soltarTitulos(texto)
     .split(/\n\s*\n/)
-    .flatMap((bloco) => agrupar(frasesDe(bloco.replace(/\n/g, ' '))))
+    // título marcado pela pessoa: fica exatamente como ela deixou
+    .flatMap((bloco) => (/^\s*#/.test(bloco) ? [limpo(bloco)] : agrupar(frasesDe(bloco.replace(/\n/g, ' '))))))
     .join('\n\n');
 }
 
 /** Parágrafos para mostrar na tela. */
-export const paragrafosDe = (texto) => String(texto || '').split(/\n\s*\n/).map(limpo).filter(Boolean);
+export const paragrafosDe = (texto) => soltarTitulos(texto).split(/\n\s*\n/).map(limpo).filter(Boolean);
 
 const norm = (w) => w.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\p{L}\p{N}]/gu, '');
 
@@ -84,7 +140,9 @@ const norm = (w) => w.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').rep
  * comuns quando a gente relê um pedaço em voz alta. Também arruma espaços e a letra
  * maiúscula depois do ponto. Devolve { texto, correcoes: ['de de → de', ...] }.
  */
-export function corrigirRepeticoes(texto) {
+export const corrigirRepeticoes = (texto) => comMarcasProtegidas(texto, tirarRepeticoes);
+
+function tirarRepeticoes(texto) {
   const correcoes = [];
   const paragrafos = String(texto || '').split(/\n\s*\n/).map((par) => {
     let palavras = par.replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
@@ -192,6 +250,13 @@ export function lerTopico(frase) {
     if (temPonto) continue;
     if (partes.length >= 3) break;
   }
+  // título marcado à mão: "5 requisitos" ou "Um conceito" não é numeração de tópico
+  // nem "Parte geral" é a parte de número tal
+  if (manual && (chave ? !partes.length : partes.length < 2)) {
+    chave = null;
+    partes.length = 0;
+    i = 0;
+  }
   if (!partes.length && !manual) return null;
   // sem a palavra "tópico", só vale numeração com ponto (7.1), para não pegar frase comum
   if (!chave && !manual && partes.length < 2) return null;
@@ -201,8 +266,8 @@ export function lerTopico(frase) {
   // Título comprido quer dizer que a pessoa leu o título e seguiu lendo o texto na mesma
   // frase. Antes isso fazia o tópico ser ignorado; agora cortamos o título e devolvemos o
   // resto, que vira o começo do parágrafo.
-  if (resto.split(/\s+/).filter(Boolean).length > MAX_PALAVRAS_TITULO) {
-    if (!chave && !manual) return null;
+  if (!manual && resto.split(/\s+/).filter(Boolean).length > MAX_PALAVRAS_TITULO) {
+    if (!chave) return null;
     const palavrasResto = resto.split(/\s+/).filter(Boolean);
     // corta onde o título parece acabar: numa vírgula, num ponto, ou no limite de palavras
     let corte = palavrasResto.findIndex((w, k) => k > 0 && /[,;:.]$/.test(w));

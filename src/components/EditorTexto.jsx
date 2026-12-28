@@ -1,17 +1,46 @@
 // Editor do texto lido em voz alta: corrigir palavras, tirar repetições e organizar em
 // parágrafos. Usado na revisão antes de guardar e nas leituras já guardadas.
-import { useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { corrigirRepeticoes, lerTopico, organizarParagrafos, paragrafosDe, textoDoTopico } from '../lib/textoLeitura.js';
-import { arrumarDitado, pedacosDoTexto, semMarcas } from '../lib/ditado.js';
+import { arrumarDitado } from '../lib/ditado.js';
+import { marcarTopico, marcarTrecho, pedacosDoTexto, semMarcas } from '../lib/marcas.js';
 
 /**
- * Uma linha do texto lido. Os nomes de autores vêm marcados com ** no texto guardado e
- * aparecem aqui em negrito — a marcação não é mostrada para a pessoa.
+ * Uma linha do texto lido. As marcas (** autor, == amarelo, __ sublinhado) ficam no texto
+ * guardado e aparecem aqui já com a aparência certa, sem os sinais.
  */
 export function Linha({ texto }) {
-  return pedacosDoTexto(texto).map((p, i) => (
-    p.negrito ? <strong key={i} className="autor-lido">{p.texto}</strong> : <span key={i}>{p.texto}</span>
-  ));
+  return pedacosDoTexto(texto).map((p, i) => {
+    let el = p.texto;
+    if (p.negrito) el = <strong className="autor-lido">{el}</strong>;
+    if (p.sublinhado) el = <u>{el}</u>;
+    if (p.amarelo) el = <mark className="grifo">{el}</mark>;
+    return <span key={i}>{el}</span>;
+  });
+}
+
+const MARCAS = [
+  { tipo: 'topico', rotulo: '📌 Tópico', feito: '✓ Marcado como tópico: virou título.', tirado: '✓ Deixou de ser tópico.' },
+  { tipo: 'autor', rotulo: '👤 Autor', feito: '✓ Marcado como autor, em negrito.', tirado: '✓ Deixou de ser autor.' },
+  { tipo: 'amarelo', rotulo: '🖍️ Amarelo', feito: '✓ Grifado de amarelo.', tirado: '✓ Amarelo retirado.' },
+  { tipo: 'sublinhado', rotulo: 'S̲ Sublinhar', feito: '✓ Sublinhado.', tirado: '✓ Sublinhado retirado.' },
+  { tipo: 'limpar', rotulo: '✕ Tirar marcas', feito: '', tirado: '✓ Marcas retiradas do trecho.' },
+];
+
+/** Cópia do texto por trás do campo de edição: é ela que mostra as cores enquanto se edita. */
+function FundoMarcado({ texto }) {
+  return texto.split(/(\n\s*\n)/).map((par, i) => {
+    if (i % 2) return par;
+    const partes = par.split(/(==(?:(?!==)[\s\S])+==|__(?:(?!__)[\s\S])+__|\*\*[^*]+\*\*)/g).map((t, k) => {
+      if (k % 2 === 0) return t;
+      if (t.startsWith('**')) return <span key={k} className="f-negrito">{t}</span>;
+      const amarelo = t.startsWith('==');
+      const dentro = amarelo ? /__(?:(?!__)[\s\S])+__/.test(t) : false;
+      return <span key={k} className={`${amarelo ? 'f-amarelo' : 'f-sublinhado'}${dentro ? ' f-sublinhado' : ''}`}>{t}</span>;
+    });
+    // o mesmo critério do texto pronto: tópico marcado com # ou reconhecido ("Tópico 4.1 – …")
+    return lerTopico(par) ? <span key={i} className="f-topico">{partes}</span> : <span key={i}>{partes}</span>;
+  });
 }
 
 /** O texto lido, em parágrafos e justificado. Com tópicos, cada um abre e fecha num clique. */
@@ -79,6 +108,72 @@ export default function EditorTexto({ valor, aoMudar, aoSalvar, aoCancelar, salv
   const [aviso, setAviso] = useState(null);
   const [verComo, setVerComo] = useState(false);
 
+  // ----- marcar o trecho selecionado -----
+  const campo = useRef(null);
+  const fundo = useRef(null);
+  const selecao = useRef(null);     // seleção a devolver depois que o texto mudar
+  const menuRef = useRef(null);
+  const [menu, setMenu] = useState(null); // { x, y } do menu do botão direito
+
+  const acertarFundo = () => { if (fundo.current && campo.current) fundo.current.scrollTop = campo.current.scrollTop; };
+  useLayoutEffect(() => {
+    const s = selecao.current;
+    selecao.current = null;
+    if (s && campo.current) {
+      campo.current.focus({ preventScroll: true });
+      campo.current.setSelectionRange(s.ini, s.fim);
+      campo.current.scrollTop = s.rolagem;
+    }
+    acertarFundo();
+  }, [valor, verComo]);
+
+  useEffect(() => {
+    if (!menu) return undefined;
+    menuRef.current?.querySelector('button')?.focus({ preventScroll: true });
+    const fora = (e) => { if (!menuRef.current?.contains(e.target)) setMenu(null); };
+    const tecla = (e) => { if (e.key === 'Escape') { setMenu(null); campo.current?.focus(); } };
+    const fechar = () => setMenu(null);
+    document.addEventListener('pointerdown', fora);
+    document.addEventListener('keydown', tecla);
+    window.addEventListener('scroll', fechar);
+    return () => {
+      document.removeEventListener('pointerdown', fora);
+      document.removeEventListener('keydown', tecla);
+      window.removeEventListener('scroll', fechar);
+    };
+  }, [menu]);
+
+  const marcar = ({ tipo, feito, tirado }) => {
+    setMenu(null);
+    const el = campo.current;
+    if (!el) return;
+    const { selectionStart: ini, selectionEnd: fim } = el;
+    const r = tipo === 'topico' ? marcarTopico(valor, ini, fim) : ini !== fim && marcarTrecho(valor, ini, fim, tipo);
+    if (!r) {
+      setAviso({ texto: 'Selecione antes, no texto, o trecho que você quer marcar.' });
+      return;
+    }
+    selecao.current = { ini: r.ini, fim: r.fim, rolagem: el.scrollTop };
+    trocar(r.texto, { feito: r.marcou ? feito : tirado, semMudanca: 'Este trecho não tem marca para tirar.' });
+    if (r.texto === valor) selecao.current = null;
+  };
+
+  const copiar = () => {
+    const el = campo.current;
+    navigator.clipboard?.writeText(semMarcas(valor.slice(el.selectionStart, el.selectionEnd)));
+    setMenu(null);
+    el.focus({ preventScroll: true });
+  };
+
+  // No celular, segurar o dedo abre o menu do próprio aparelho (copiar, colar): não mexemos
+  // nele, e as marcas ficam nos botões acima do texto.
+  const botaoDireito = (e) => {
+    const toque = e.nativeEvent.pointerType ? e.nativeEvent.pointerType !== 'mouse' : window.matchMedia('(pointer: coarse)').matches;
+    if (toque || e.target.selectionStart === e.target.selectionEnd) return;
+    e.preventDefault();
+    setMenu({ x: Math.max(8, Math.min(e.clientX, window.innerWidth - 220)), y: Math.max(8, Math.min(e.clientY, window.innerHeight - 300)) });
+  };
+
   const trocar = (novo, msg) => {
     if (novo === valor) {
       setAviso({ texto: msg.semMudanca });
@@ -137,12 +232,28 @@ export default function EditorTexto({ valor, aoMudar, aoSalvar, aoCancelar, salv
         ? <div className="card" style={{ marginBottom: 0 }}><TextoLido texto={valor} topicosAbertos /></div>
         : (
           <>
-            <textarea rows={14} value={valor} onChange={(e) => aoMudar(e.target.value)} className="texto-editavel"
-              aria-label="Texto lido (pode editar)" />
+            <div className="linha barra-marcas" role="toolbar" aria-label="Marcar o trecho selecionado">
+              <span className="sub peq">Selecione um trecho e marque:</span>
+              {MARCAS.map((m) => (
+                // o mousedown não pode tirar a seleção do texto
+                <button key={m.tipo} type="button" className="btn peq" onMouseDown={(e) => e.preventDefault()} onClick={() => marcar(m)}>{m.rotulo}</button>
+              ))}
+            </div>
+            <div className="campo-marcado">
+              <div ref={fundo} className="texto-editavel fundo-marcado" aria-hidden="true"><FundoMarcado texto={valor} />{'\n'}</div>
+              <textarea ref={campo} rows={14} value={valor} onChange={(e) => aoMudar(e.target.value)} className="texto-editavel"
+                onScroll={acertarFundo} onContextMenu={botaoDireito} aria-label="Texto lido (pode editar)" />
+            </div>
+            {menu && (
+              <div ref={menuRef} className="menu-marcas" role="menu" aria-label="Marcar como" style={{ left: menu.x, top: menu.y }}>
+                {MARCAS.map((m) => <button key={m.tipo} type="button" role="menuitem" onClick={() => marcar(m)}>{m.rotulo}</button>)}
+                <button type="button" role="menuitem" onClick={copiar}>📋 Copiar</button>
+              </div>
+            )}
             <p className="sub peq" style={{ margin: '4px 0 0' }}>
-              Clique no texto e corrija o que quiser. Para separar parágrafos, deixe uma linha em branco entre eles.
-              Quando você lê "tópico 7.1, poder constituinte", ele vira título em negrito; para marcar outro título, comece a linha com #.
-              O que está entre ** aparece em negrito (é assim que ficam os nomes de autores).
+              Clique no texto e corrija o que quiser. No computador, o botão direito sobre o trecho selecionado abre as mesmas marcas.
+              Clicar de novo na mesma marca desfaz. Para separar parágrafos, deixe uma linha em branco entre eles.
+              Os tópicos aparecem em negrito, com fundo colorido. Os sinais #, **, == e __ são as marcas: eles somem no texto pronto.
             </p>
           </>
         )}
