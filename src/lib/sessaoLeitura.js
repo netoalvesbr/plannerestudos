@@ -20,6 +20,7 @@ import { guardarPedaco, lerAudioGuardado, limparAudioGuardado } from './audioGua
 import { criarGravador, suporteGravacao } from './gravadorAudio.js';
 import { arrumarTrecho, contarPalavras, criarLeitor, deixouAberto, TEXTO_ERRO } from './vozLeitura.js';
 import { arrumarDitado, normalizarEspacos, PADRAO_DITADO } from './ditado.js';
+import { diaLocal, diasDaLeitura, somarNoDia } from './diarioLeitura.js';
 import { trechosDoTexto } from './textoLeitura.js';
 import { acharComando, aplicarComando, comandoNosPalpites, corridoDe, reencaixar } from './comandosVoz.js';
 
@@ -37,6 +38,7 @@ const vazio = () => ({
   trechos: [],
   parcial: '',
   segLidos: 0,
+  dias: {},              // o tempo lido, separado por dia: { 'AAAA-MM-DD': segundos }
   segTotais: 0,
   pausas: [],
   inicio: 0,
@@ -139,6 +141,7 @@ function gravarRascunho() {
       cfg: st.cfg,
       trechos: st.trechos,
       segLidos: st.segLidos,
+      dias: st.dias,
       segTotais: st.segTotais,
       pausas: st.pausas,
       inicio: st.inicio,
@@ -189,6 +192,7 @@ async function gravarNaConta({ finalizando = false } = {}) {
     texto: textoCorrido(),
     palavras: palavrasDe(),
     segundos: st.segLidos,
+    dias: st.dias,
   };
   try {
     if (st.idRemoto) {
@@ -239,11 +243,11 @@ function ligarRelogio() {
       segLidos = Math.max(0, segLidos - limiar);
       pausaAberta = { inicio: ultimaFala };
       gravador?.pausar();
-      st = { ...st, segLidos, segTotais, fase: 'pausa' };
+      st = { ...st, segLidos, dias: somarNoDia(st.dias, segLidos - st.segLidos), segTotais, fase: 'pausa' };
       avisar();
       return;
     }
-    mudar({ segLidos, segTotais });
+    mudar({ segLidos, dias: somarNoDia(st.dias, 1), segTotais });
   }, 1000);
 }
 
@@ -489,16 +493,21 @@ export const continuacaoDe = (l, texto) => ({
   trechos: trechosDoTexto(texto),
   segLidos: l.segundos || 0,
   segAntes: l.segundos || 0,
+  dias: diasDaLeitura(l),
   idRemoto: l.id,
   original: {
     materia: l.materia, assunto: l.assunto, obra: l.obra, titulo: l.titulo, capitulo: l.capitulo,
     paginaIni: l.pagina_ini, paginaFim: l.pagina_fim, texto: l.texto, palavras: l.palavras, segundos: l.segundos,
+    dias: l.dias ?? null,
   },
 });
 
+// rascunho gravado antes de existir a separação por dia
+const diasDoRascunho = (r) => r.dias || { [diaLocal(r.inicio || agora())]: r.segLidos || 0 };
+
 /** O mesmo, para o rascunho de uma aba que fechou no meio. */
 export const continuacaoDoRascunho = (r) => ({
-  trechos: r.trechos || [], segLidos: r.segLidos || 0, segAntes: r.segAntes || 0,
+  trechos: r.trechos || [], segLidos: r.segLidos || 0, segAntes: r.segAntes || 0, dias: diasDoRascunho(r),
   pausas: r.pausas || [], idRemoto: r.idRemoto || null, original: r.original || null,
 });
 
@@ -513,6 +522,7 @@ export function recuperar(r, audio = null) {
     cfg: r.cfg || {},
     trechos: r.trechos || [],
     segLidos: r.segLidos || 0,
+    dias: diasDoRascunho(r),
     segTotais: r.segTotais || 0,
     pausas: r.pausas || [],
     inicio: r.inicio || agora(),
