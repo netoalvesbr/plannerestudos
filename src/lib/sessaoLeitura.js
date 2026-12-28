@@ -19,6 +19,7 @@ import { atualizarLeitura, salvarLeitura } from './remoto.js';
 import { criarGravador, suporteGravacao } from './gravadorAudio.js';
 import { arrumarTrecho, contarPalavras, criarLeitor, deixouAberto, TEXTO_ERRO } from './vozLeitura.js';
 import { arrumarDitado, normalizarEspacos, PADRAO_DITADO } from './ditado.js';
+import { trechosDoTexto } from './textoLeitura.js';
 import { acharComando, aplicarComando, comandoNosPalpites, corridoDe, reencaixar } from './comandosVoz.js';
 
 const CHAVE = 'estudaai.leitura.rascunho';
@@ -40,6 +41,7 @@ const vazio = () => ({
   inicio: 0,
   bytesAudio: 0,
   audio: null,
+  escrevendoFim: false,  // pausou, mas o navegador ainda está entregando as últimas palavras
   ultimoComando: null,   // { descricao, apagado, antes, ate } do último "errei, reescreva…"
   idRemoto: null,
   salvoEm: 0,
@@ -69,7 +71,9 @@ const agora = () => Date.now();
  */
 function montarTrecho(t) {
   const anterior = st.trechos[st.trechos.length - 1];
-  const r = arrumarDitado(t.texto, st.cfg.ditado || PADRAO_DITADO);
+  // os últimos trechos dizem em que ponto da lista a leitura está (I, II, III…)
+  const antes = st.trechos.slice(-20).map((x) => x.texto).join(' ');
+  const r = arrumarDitado(t.texto, st.cfg.ditado || PADRAO_DITADO, antes);
   return {
     texto: arrumarTrecho(r.texto, { continuacao: deixouAberto(anterior?.texto) }),
     bruto: t.texto,
@@ -119,7 +123,9 @@ export function assinar(fn) {
 }
 
 export const estado = () => st;
-export const textoCorrido = (trechos = st.trechos) => normalizarEspacos(trechos.map((t) => t.texto).join(' '));
+// os parágrafos corrigidos na pausa (`fixo`) continuam separados
+export const textoCorrido = (trechos = st.trechos) => normalizarEspacos(trechos
+  .map((t, i) => (i && t.fixo ? '\n\n' : ' ') + t.texto).join(''));
 export const palavrasDe = (trechos = st.trechos) => contarPalavras(textoCorrido(trechos));
 
 // ---------- rascunho no aparelho ----------
@@ -363,12 +369,21 @@ export function pausarManual() {
   // A fase muda ANTES de parar o leitor. Parar dispara o `aoParar` dele, que olha a fase
   // para decidir se a leitura caiu sozinha; com a fase antiga, ele encerrava a sessão
   // inteira achando que tinha sido uma queda.
-  st = { ...st, fase: 'manual', parcial: '' };
+  st = { ...st, fase: 'manual', parcial: '', escrevendoFim: true };
   avisar();
-  leitor?.parar();
+  // só depois das últimas palavras o texto pode ser corrigido; senão elas cairiam no meio
+  Promise.resolve(leitor?.parar()).then(() => mudar({ escrevendoFim: false }));
   gravador?.pausar();
   gravarRascunho();
   gravarNaConta();
+}
+
+/** Na pausa, a pessoa corrigiu o texto à mão: é dali que a leitura continua. */
+export function trocarTexto(texto) {
+  if (!st.ativa || st.fase !== 'manual') return;
+  esperandoReleitura = false;
+  // desfazer um "errei" de antes traria de volta o que ela acabou de apagar
+  mudar({ trechos: trechosDoTexto(texto, st.trechos), ultimoComando: null });
 }
 
 export function retomarManual() {

@@ -165,9 +165,13 @@ export function marcarTrecho(texto, ini, fim, tipo) {
       else Object.assign(letras[i], vazias());
     }
     fora += texto.slice(ate, p.ini);
-    if (novoIni == null) novoIni = fora.length;
-    fora += (tipo === 'limpar' ? '' : titulo) + escreverLetras(letras);
-    novoFim = fora.length;
+    fora += tipo === 'limpar' ? '' : titulo;
+    const escrito = escreverLetras(letras);
+    // a seleção continua no mesmo trecho, para o segundo clique na marca desfazer
+    const pos = lerLetras(escrito);
+    if (novoIni == null) novoIni = fora.length + (pos[a]?.pos ?? 0);
+    novoFim = fora.length + (b >= 0 ? pos[b].pos + 1 : escrito.length);
+    fora += escrito;
     ate = p.fim;
   }
   return { texto: fora + texto.slice(ate), ini: novoIni, fim: novoFim, marcou: Boolean(campo) && !jaTinha };

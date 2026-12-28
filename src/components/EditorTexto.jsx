@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { corrigirRepeticoes, lerTopico, organizarParagrafos, paragrafosDe, textoDoTopico } from '../lib/textoLeitura.js';
 import Revisor from './Revisor.jsx';
 import { arrumarDitado } from '../lib/ditado.js';
+import { marcarPonto } from '../lib/pontos.js';
 import { marcarTopico, marcarTrecho, pedacosDoTexto, semMarcas } from '../lib/marcas.js';
 
 /**
@@ -22,6 +23,7 @@ export function Linha({ texto }) {
 
 const MARCAS = [
   { tipo: 'topico', rotulo: '📌 Tópico', feito: '✓ Marcado como tópico: virou título.', tirado: '✓ Deixou de ser tópico.' },
+  { tipo: 'ponto', rotulo: '🔢 Ponto', feito: '✓ Marcado como ponto, em negrito e sublinhado.', tirado: '✓ Deixou de ser ponto.' },
   { tipo: 'autor', rotulo: '👤 Autor', feito: '✓ Marcado como autor, em negrito.', tirado: '✓ Deixou de ser autor.' },
   { tipo: 'amarelo', rotulo: '🖍️ Amarelo', feito: '✓ Grifado de amarelo.', tirado: '✓ Amarelo retirado.' },
   { tipo: 'sublinhado', rotulo: 'S̲ Sublinhar', feito: '✓ Sublinhado.', tirado: '✓ Sublinhado retirado.' },
@@ -37,7 +39,8 @@ function FundoMarcado({ texto }) {
       if (t.startsWith('**')) return <span key={k} className="f-negrito">{t}</span>;
       const amarelo = t.startsWith('==');
       const dentro = amarelo ? /__(?:(?!__)[\s\S])+__/.test(t) : false;
-      return <span key={k} className={`${amarelo ? 'f-amarelo' : 'f-sublinhado'}${dentro ? ' f-sublinhado' : ''}`}>{t}</span>;
+      const forte = /^(?:==)?__\*\*[^*]+\*\*__(?:==)?$/.test(t); // ponto da lista: negrito e sublinhado
+      return <span key={k} className={`${amarelo ? 'f-amarelo' : 'f-sublinhado'}${dentro ? ' f-sublinhado' : ''}${forte ? ' f-negrito' : ''}`}>{t}</span>;
     });
     // o mesmo critério do texto pronto: tópico marcado com # ou reconhecido ("Tópico 4.1 – …")
     return lerTopico(par) ? <span key={i} className="f-topico">{partes}</span> : <span key={i}>{partes}</span>;
@@ -150,7 +153,9 @@ export default function EditorTexto({ valor, aoMudar, aoSalvar, aoCancelar, salv
     const el = campo.current;
     if (!el) return;
     const { selectionStart: ini, selectionEnd: fim } = el;
-    const r = tipo === 'topico' ? marcarTopico(valor, ini, fim) : ini !== fim && marcarTrecho(valor, ini, fim, tipo);
+    let r;
+    if (tipo === 'topico') r = marcarTopico(valor, ini, fim);
+    else if (ini !== fim) r = tipo === 'ponto' ? marcarPonto(valor, ini, fim) : marcarTrecho(valor, ini, fim, tipo);
     if (!r) {
       setAviso({ texto: 'Selecione antes, no texto, o trecho que você quer marcar.' });
       return;
@@ -233,7 +238,7 @@ export default function EditorTexto({ valor, aoMudar, aoSalvar, aoCancelar, salv
         + (r.autores.length ? ` · ${r.autores.length} nome${r.autores.length === 1 ? '' : 's'} de autor em negrito` : '')
         + '.',
       lista: r.correcoes,
-      semMudanca: 'Não achei pontuação ditada, inciso em número nem nome de autor para arrumar.',
+      semMudanca: 'Não achei pontuação ditada, ponto de lista, inciso em número nem nome de autor para arrumar.',
     });
   };
 
@@ -249,7 +254,7 @@ export default function EditorTexto({ valor, aoMudar, aoSalvar, aoCancelar, salv
       <div className="linha" style={{ gap: 6, marginBottom: 6 }}>
         <button type="button" className="btn peq" onClick={organizar}>¶ Organizar em parágrafos</button>
         <button type="button" className="btn peq" onClick={tirarRepeticoes}>🔁 Tirar palavras repetidas</button>
-        <button type="button" className="btn peq" onClick={arrumar} title="Vírgula, dois pontos, parêntese, inciso em romano, artigo com º e nome de autor em negrito">🎙️ Arrumar o ditado</button>
+        <button type="button" className="btn peq" onClick={arrumar} title="Vírgula, dois pontos, parêntese, número um em romano, inciso em romano, artigo com º e nome de autor em negrito">🎙️ Arrumar o ditado</button>
         <button type="button" className="btn peq" onMouseDown={(e) => e.preventDefault()} onClick={() => { setVerComo(false); setRevisor(!revisor); }} aria-expanded={revisor}>🔎 Revisar palavras</button>
         <button type="button" className="btn peq" onClick={desfazer} disabled={!anteriores.length}>↩ Desfazer</button>
         <button type="button" className="btn peq" onClick={() => setVerComo(!verComo)} aria-pressed={verComo}>

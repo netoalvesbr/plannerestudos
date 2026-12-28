@@ -1,6 +1,6 @@
 // 🎙️➜✍️ Arrumação do ditado: transforma o que o navegador ESCREVEU no que a pessoa QUIS escrever.
 //
-// Três trabalhos, que podem ser ligados e desligados em separado na tela da leitura:
+// Quatro trabalhos, que podem ser ligados e desligados em separado na tela da leitura:
 //
 //  1. Pontuação ditada — quem lê em voz alta diz "vírgula", "dois pontos", "abre parêntese".
 //     O navegador escreve a palavra; aqui ela vira o sinal de verdade.
@@ -8,14 +8,16 @@
 //     "parágrafo segundo" vira "§ 2º", "letra a" vira "a)".
 //  3. Nomes de autores — conserta a grafia pela lista de `autores.js` e deixa o nome em
 //     negrito (**assim**), para a pessoa conferir depois.
+//  4. Pontos da lista — "número um" vira "I –", em negrito e sublinhado (ver `pontos.js`).
 //
 // Nada aqui inventa conteúdo. Tudo o que muda é anotado em `correcoes`, para a pessoa ver
 // o que a plataforma mexeu e desfazer se quiser.
 
 import { comMarcasProtegidas } from './marcas.js';
+import { destacarPontos } from './pontos.js';
 import { AUTORES, AUTORES_CURTOS, GRAFIAS, NAO_AUTOR } from './autores.js';
 
-export const PADRAO_DITADO = { pontuacao: true, juridico: true, autores: true };
+export const PADRAO_DITADO = { pontuacao: true, pontos: true, juridico: true, autores: true };
 
 const semAcento = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const chave = (t) => semAcento(t).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -509,17 +511,23 @@ export function trocarAutor(texto, de, para) {
 // ------------------------------------------------------------------ tudo junto
 /**
  * Arruma um texto ditado. `op` liga e desliga cada parte (ver PADRAO_DITADO).
+ * `antes` é o que já foi lido, para continuar a contagem dos pontos (I, II, III…).
  * Devolve { texto, correcoes, autores }.
  */
-export const arrumarDitado = (texto, op = PADRAO_DITADO) => comMarcasProtegidas(texto, (t) => arrumar(t, op));
+export const arrumarDitado = (texto, op = PADRAO_DITADO, antes = '') => comMarcasProtegidas(texto, (t) => arrumar(t, op, antes));
 
-function arrumar(texto, op) {
+function arrumar(texto, op, antes) {
   const cfg = { ...PADRAO_DITADO, ...(op || {}) };
   let t = String(texto || '');
   const correcoes = [];
   let autores = [];
   if (cfg.pontuacao) {
     const r = aplicarPontuacao(t);
+    t = r.texto;
+    correcoes.push(...r.correcoes);
+  }
+  if (cfg.pontos) {
+    const r = destacarPontos(t, antes);
     t = r.texto;
     correcoes.push(...r.correcoes);
   }

@@ -2,6 +2,7 @@
 // Nada aqui inventa conteúdo: só junta, separa e tira repetições óbvias da transcrição.
 
 import { distancia } from './ditado.js';
+import { comecaPorPonto, separarPontos, soOPonto } from './pontos.js';
 import { comMarcasProtegidas, repartirMarcas } from './marcas.js';
 
 const FRASES = /[^.!?…]+(?:[.!?…]+(?:["”’)]|==|__|\*\*)*|$)/g;
@@ -28,7 +29,8 @@ function agrupar(frases) {
   const pars = [];
   let atual = [];
   let tam = 0;
-  for (const f of frases) {
+  // cada ponto da lista (I, II, a), Primeiro) começa um parágrafo
+  for (const f of frases.flatMap(separarPontos)) {
     const topico = lerTopico(f);
     if (topico) {
       if (atual.length) pars.push(atual.join(' '));
@@ -38,7 +40,7 @@ function agrupar(frases) {
       tam = topico.resto ? topico.resto.length + 1 : 0;
       continue;
     }
-    if (atual.length && (atual.length >= MAX_FRASES || tam + f.length > MAX_PARAGRAFO)) {
+    if (atual.length && (comecaPorPonto(f) || atual.length >= MAX_FRASES || tam + f.length > MAX_PARAGRAFO)) {
       pars.push(atual.join(' '));
       atual = [];
       tam = 0;
@@ -65,7 +67,7 @@ function juntarNomes(pars) {
       continue;
     }
     const [nome, ...resto] = frasesDe(prox);
-    if (!nome || nome.split(/\s+/).length > MAX_NOME_SEPARADO) {
+    if (!nome || comecaPorPonto(nome) || nome.split(/\s+/).length > MAX_NOME_SEPARADO) {
       fora.push(pars[i]);
       continue;
     }
@@ -73,6 +75,17 @@ function juntarNomes(pars) {
     fora.push(textoDoTopico({ rotulo: pars[i].startsWith('#') ? `# ${top.rotulo}` : top.rotulo, titulo: titulo.charAt(0).toUpperCase() + titulo.slice(1) }));
     if (resto.length) fora.push(resto.join(' '));
     i += 1;
+  }
+  return fora;
+}
+
+/** "Número um", uma pausa longa, "a soberania": o anúncio e o texto ficam no mesmo parágrafo. */
+function juntarPontos(pars) {
+  const fora = [];
+  for (const p of pars) {
+    const ant = fora[fora.length - 1];
+    if (ant && soOPonto(ant) && !comecaPorPonto(p) && !lerTopico(p)) fora[fora.length - 1] = `${ant} ${p}`;
+    else fora.push(p);
   }
   return fora;
 }
@@ -103,6 +116,55 @@ const soltarTitulos = (texto) => String(texto || '')
   .replace(/([^\n])\n(?=[ \t]*#)/g, '$1\n\n')
   .replace(/^([ \t]*#[^\n]*)\n(?=[^\n])/gm, '$1\n\n');
 
+/** Parágrafos do que foi lido em seguida, usando as pausas da leitura como separação. */
+function paragrafosDosTrechos(trechos) {
+  const blocos = [];
+  let atual = [];
+  trechos.forEach((t, i) => {
+    if (i && t.em - trechos[i - 1].em > PAUSA_PARAGRAFO && atual.length) {
+      blocos.push(atual.join(' '));
+      atual = [];
+    }
+    if (t.texto) atual.push(t.texto);
+  });
+  if (atual.length) blocos.push(atual.join(' '));
+  return blocos.flatMap((b) => agrupar(frasesDe(b)));
+}
+
+/** Junta o que foi lido depois da edição ao último parágrafo dela, quando é continuação. */
+function emendar(pars, novos, editado) {
+  const ant = pars[pars.length - 1];
+  const [primeiro, ...resto] = novos;
+  const continua = ant && primeiro && editado?.fixo && !editado.fechado
+    && !lerTopico(ant) && !lerTopico(primeiro) && !comecaPorPonto(primeiro)
+    && (!/[.!?…][*_=]*$/.test(ant) || ant.length + primeiro.length <= MAX_PARAGRAFO);
+  if (continua) pars.splice(-1, 1, `${ant} ${primeiro}`, ...resto);
+  else pars.push(...novos);
+}
+
+/**
+ * O texto corrigido na pausa volta a ser trechos da leitura, um por parágrafo. `fixo` diz
+ * que o parágrafo é da pessoa e não deve ser rearrumado; `fechado`, que ela deixou uma linha
+ * em branco no fim e quer continuar em outro parágrafo.
+ */
+export function trechosDoTexto(texto, antigos = [], em = Date.now()) {
+  const pars = paragrafosDe(texto);
+  const autores = antigos.flatMap((t) => t.autores || []);
+  return pars.map((par, i) => ({
+    texto: par,
+    bruto: '',
+    // o que já tinha sido arrumado continua na lista de conferência
+    correcoes: i ? [] : antigos.flatMap((t) => t.correcoes || []),
+    autores: autores.filter((a) => par.includes(`**${a.nome}**`)
+      && !pars.slice(0, i).some((p) => p.includes(`**${a.nome}**`))),
+    confianca: null,
+    alternativas: [],
+    em,
+    fixo: true,
+    fechado: i === pars.length - 1 && /\n[ \t]*\n\s*$/.test(texto),
+  }));
+}
+
 /**
  * Organiza o texto em parágrafos (separados por uma linha em branco).
  * Com os trechos da sessão (texto + hora `em`), usa as pausas da leitura como troca de
@@ -111,22 +173,25 @@ const soltarTitulos = (texto) => String(texto || '')
  */
 export function organizarParagrafos(texto, trechos = null) {
   if (trechos?.length && trechos.every((t) => typeof t.em === 'number')) {
-    const blocos = [];
-    let atual = [];
-    trechos.forEach((t, i) => {
-      if (i && t.em - trechos[i - 1].em > PAUSA_PARAGRAFO && atual.length) {
-        blocos.push(atual.join(' '));
-        atual = [];
-      }
-      if (t.texto) atual.push(t.texto);
-    });
-    if (atual.length) blocos.push(atual.join(' '));
-    return juntarNomes(blocos.flatMap((b) => agrupar(frasesDe(b)))).join('\n\n');
+    const pars = [];
+    let seguidos = [];
+    const fecharSeguidos = () => {
+      if (seguidos.length) emendar(pars, paragrafosDosTrechos(seguidos), trechos[trechos.indexOf(seguidos[0]) - 1]);
+      seguidos = [];
+    };
+    for (const t of trechos) {
+      if (t.fixo) {
+        fecharSeguidos();
+        if (t.texto) pars.push(t.texto);
+      } else seguidos.push(t);
+    }
+    fecharSeguidos();
+    return juntarPontos(juntarNomes(pars)).join('\n\n');
   }
-  return juntarNomes(soltarTitulos(texto)
+  return juntarPontos(juntarNomes(soltarTitulos(texto)
     .split(/\n\s*\n/)
     // título marcado pela pessoa: fica exatamente como ela deixou
-    .flatMap((bloco) => (/^\s*#/.test(bloco) ? [limpo(bloco)] : agrupar(frasesDe(bloco.replace(/\n/g, ' '))))))
+    .flatMap((bloco) => (/^\s*#/.test(bloco) ? [limpo(bloco)] : agrupar(frasesDe(bloco.replace(/\n/g, ' ')))))))
     .join('\n\n');
 }
 
@@ -214,7 +279,7 @@ export function lerTopico(frase) {
   let t = String(frase || '').trim();
   const manual = /^#+\s*/.test(t);
   t = t.replace(/^#+\s*/, '').replace(/[.!?…:]+$/, '').trim();
-  if (!t) return null;
+  if (!t || (!manual && comecaPorPonto(t))) return null;
   const palavras = t.replace(/(\d),(\d)/g, '$1.$2').replace(/[–—]/g, ' ').split(/\s+/);
 
   let i = 0;

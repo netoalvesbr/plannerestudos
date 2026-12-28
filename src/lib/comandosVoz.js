@@ -79,7 +79,7 @@ function padraoDaReferencia(tipo, bruto) {
     if (!letra) return null;
     const l = letra[1].toLowerCase();
     return {
-      regex: new RegExp(`(?:\\bal[íi]neas?\\s*${l}\\b|(?:^|\\s)${l}\\))`, 'gi'),
+      regex: new RegExp(`(?:\\bal[íi]neas?\\s*${l}\\b|(?:^|\\s)(?:__\\*\\*)?${l}\\))`, 'gi'),
       descricao: `alínea ${l}`,
       resto: String(bruto).trim().slice(1),
     };
