@@ -13,7 +13,7 @@ const ABAS = [
   ['voz', '🎙️ Leitura em voz alta'],
 ];
 
-export default function Estudar({ ctx }) {
+export default function Estudar({ ctx, treinarLei = null }) {
   const aba = ctx.prefs.estudarAba || 'pdf';
   return (
     <div>
@@ -23,7 +23,7 @@ export default function Estudar({ ctx }) {
         ))}
       </div>
       {aba === 'pdf' && <PdfInterativo ctx={ctx} />}
-      {aba === 'leis' && <Leis ctx={ctx} />}
+      {aba === 'leis' && <Leis ctx={ctx} treinar={treinarLei} />}
       {aba === 'flash' && <Flashcards ctx={ctx} />}
       {aba === 'mapas' && <ListaMapas ctx={ctx} />}
       {aba === 'voz' && <LeituraVoz ctx={ctx} />}

@@ -15,6 +15,7 @@ import { EscolhaArea, EscolhaCargo, EscolhaFase, Ficha, Login, MeusConcursos, No
 import Questao, { Conclusao } from './components/Questao.jsx';
 import Painel from './components/Painel.jsx';
 import Revisao from './components/Revisao.jsx';
+import { useAgendaDeAvisos } from './components/Lembretes.jsx';
 import { depoisDaTentativa } from './lib/refazer.js';
 import Opinioes from './components/Opinioes.jsx';
 import Rodape from './components/Rodape.jsx';
@@ -60,6 +61,17 @@ function retornoDoPagamento() {
   return ['ok', 'cancelada', 'expirada'].includes(r) ? r : null;
 }
 const RETORNO = retornoDoPagamento();
+// tocou em um lembrete do celular: /?ir=revisao | calendario
+function telaDoAviso() {
+  const p = new URLSearchParams(window.location.search);
+  const ir = p.get('ir');
+  if (!ir) return null;
+  p.delete('ir');
+  const resto = p.toString();
+  window.history.replaceState(null, '', window.location.pathname + (resto ? `?${resto}` : '') + window.location.hash);
+  return ['revisao', 'calendario'].includes(ir) ? { nome: ir } : null;
+}
+const DO_AVISO = telaDoAviso();
 
 export default function App() {
   const [carregando, setCarregando] = useState(true);
@@ -68,7 +80,7 @@ export default function App() {
   const [prefsSalvas, setPrefsState] = useState({});
   const [somenteLocal, setSomenteLocal] = useState(false);
   const [plano, setPlano] = useState(null);
-  const [tela, setTela] = useState(RETORNO ? { nome: 'planos', retorno: RETORNO } : { nome: 'dashboard' });
+  const [tela, setTela] = useState(RETORNO ? { nome: 'planos', retorno: RETORNO } : DO_AVISO || { nome: 'dashboard' });
   const [recuperando, setRecuperando] = useState(false);
   const [bancoVersao, setBancoVersao] = useState(0);
   const [bancoOk, setBancoOk] = useState(false);
@@ -136,6 +148,14 @@ export default function App() {
     document.addEventListener('visibilitychange', aoMudar);
     return () => document.removeEventListener('visibilitychange', aoMudar);
   }, [usuario, somenteLocal]);
+
+  // tocou em um lembrete com o site já aberto
+  useEffect(() => {
+    const aoAvisar = (e) => ['revisao', 'calendario'].includes(e.data?.ir) && setTela({ nome: e.data.ir });
+    navigator.serviceWorker?.addEventListener('message', aoAvisar);
+    return () => navigator.serviceWorker?.removeEventListener('message', aoAvisar);
+  }, []);
+  useAgendaDeAvisos({ prefs, respostas, pronto: !!usuario && bancoOk && !carregando });
 
   // acabou de pagar: o aviso do Asaas leva alguns segundos, então confere o plano por até 2 minutos
   const usuarioId = usuario?.id;
@@ -539,7 +559,7 @@ export default function App() {
       />
     );
   } else if (tela.nome === 'revisao') {
-    conteudo = <Revisao ctx={ctx} abrirFlashcards={() => { setPrefs({ estudarAba: 'flash' }); setTela({ nome: 'mapas' }); }} />;
+    conteudo = <Revisao ctx={ctx} abrirFlashcards={() => { setPrefs({ estudarAba: 'flash' }); setTela({ nome: 'mapas' }); }} treinarLei={(id) => { setPrefs({ estudarAba: 'leis' }); setTela({ nome: 'mapas', treinarLei: id }); }} />;
   } else if (tela.nome === 'cronograma' && !concurso.todos) {
     conteudo = <Cronograma key={[concurso.id, fase, area].join('|')} ctx={ctx} voltar={() => setTela({ nome: 'cronograma' })} />;
   } else if (tela.nome === 'conteudo') {
@@ -547,7 +567,7 @@ export default function App() {
   } else if (tela.nome === 'painel') {
     conteudo = <Painel ctx={ctx} />;
   } else if (tela.nome === 'mapas') {
-    conteudo = <Estudar ctx={ctx} />;
+    conteudo = <Estudar key={tela.treinarLei || ''} ctx={ctx} treinarLei={tela.treinarLei} />;
   } else if (tela.nome === 'mapa') {
     conteudo = <Mapa ctx={ctx} disciplina={tela.disciplina} />;
   } else {

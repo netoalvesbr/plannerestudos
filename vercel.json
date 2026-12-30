@@ -42,5 +42,11 @@
       "destination": "https://netraxistech.com.br",
       "permanent": true
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/enviar-avisos",
+      "schedule": "0 12 * * *"
+    }
   ]
 }

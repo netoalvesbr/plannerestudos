@@ -172,7 +172,7 @@ td.erro { color: var(--erro); }
   max-height: calc(100vh - 80px); overflow: auto; background: var(--card); border: 1px solid var(--borda);
   border-radius: var(--raio); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25); padding: 14px;
 }
-.abas { display: flex; gap: 6px; margin-bottom: 10px; }
+.abas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .abas button { flex: 1; min-height: 40px; border: 1px solid var(--borda); background: var(--bg); border-radius: 10px; }
 .abas button[aria-selected='true'] { background: var(--pri); color: var(--pri-txt); border-color: var(--pri); font-weight: 600; }
 .mini { display: inline-block; width: 60px; height: 6px; background: var(--borda); border-radius: 4px; vertical-align: middle; margin-left: 6px; overflow: hidden; }
@@ -750,3 +750,15 @@ body:has(.vt) { overflow-x: clip; }
 .abnt p { margin: 0 0 0.5em; text-align: justify; text-indent: 1.25cm; }
 .abnt p:last-child { margin-bottom: 0; }
 .abnt-curto { font-family: 'Times New Roman', Times, serif; font-size: 1.07rem; line-height: 1.5; text-align: justify; hyphens: auto; }
+
+/* treino de lei seca */
+.treino-tela { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; padding: 12px max(14px, calc(50vw - 380px)) 0; background: var(--bg); color: var(--txt); overflow: auto; }
+.treino-tela > :last-child { margin-bottom: 14px; }
+.treino-lei .linha-lei { text-align: left; line-height: 2; }
+.lacuna { border: 0; border-bottom: 2px dashed var(--pri); background: var(--pri-claro); color: var(--txt); font: inherit; border-radius: 6px 6px 0 0; padding: 2px 8px; min-height: 30px; text-align: left; }
+.lacuna small { font-weight: 700; color: var(--sub); }
+button.lacuna[aria-current='true'] { outline: 2px solid var(--pri); border-bottom-style: solid; font-weight: 600; }
+.lacuna.certa { background: var(--ok-bg); border-bottom: 2px solid var(--ok); }
+.lacuna.errada { background: var(--erro-bg); border-bottom: 2px solid var(--erro); }
+.opcoes-lacuna { position: sticky; bottom: 8px; z-index: 5; background: var(--card); box-shadow: 0 -6px 18px rgb(0 0 0 / .18); border: 1px solid var(--borda); border-radius: 12px; padding: 12px; display: grid; gap: 10px; }
+.opcoes-lacuna .chip { min-height: 44px; padding: 8px 14px; font-size: 1rem; }

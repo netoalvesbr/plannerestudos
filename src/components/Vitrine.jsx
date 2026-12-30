@@ -56,7 +56,7 @@ const DESTAQUES = [
 const MAIS_RECURSOS = [
   ['camadas', 'Mais de um concurso', 'num cronograma só, com prioridade'],
   ['datas', 'Datas do edital', 'no calendário, no seu fuso'],
-  ['leis', 'Leis artigo por artigo', 'com o texto do Planalto'],
+  ['leis', 'Lei seca', 'com treino de completar os artigos'],
   ['cartoes', 'Flashcards', 'que voltam na hora de revisar'],
   ['rotina', 'Revisões espaçadas', 'em 1, 7, 14 e 30 dias'],
   ['conteudo', 'Edital por tópico', 'para marcar o que já estudou'],
@@ -65,7 +65,7 @@ const MAIS_RECURSOS = [
   ['importar', 'Sua prova em PDF', 'vira questões para resolver'],
   ['discursiva', '2ª fase da OAB', '70 treinos de Constitucional'],
   ['receita', 'Receita Federal', '140 questões inéditas'],
-  ['celular', 'No celular', 'abre como aplicativo'],
+  ['celular', 'No celular', 'aplicativo com lembretes'],
 ];
 
 const PASSOS = [

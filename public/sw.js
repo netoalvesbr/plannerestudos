@@ -17,6 +17,29 @@ self.addEventListener('activate', (e) => {
   );
 });
 
+// 🔔 Lembretes: o servidor manda { t: título, c: texto, ir: tela }
+self.addEventListener('push', (e) => {
+  let a = {};
+  try { a = e.data?.json() || {}; } catch { /* aviso sem texto: usa o padrão */ }
+  e.waitUntil(self.registration.showNotification(a.t || 'EstudaAí', {
+    body: a.c || 'Você tem algo para revisar hoje.',
+    icon: '/app/icone-192.png',
+    lang: 'pt-BR',
+    tag: 'estudaai-dia', // um aviso novo troca o antigo, sem acumular
+    data: { ir: a.ir === 'calendario' ? 'calendario' : 'revisao' },
+  }));
+});
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const ir = e.notification.data?.ir || 'revisao';
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async (abas) => {
+    const aba = abas.find((c) => new URL(c.url).origin === self.location.origin);
+    if (!aba) return self.clients.openWindow(`/?ir=${ir}`);
+    aba.postMessage({ ir }); // já aberto: troca de tela sem recarregar
+    return aba.focus();
+  }));
+});
+
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
