@@ -63,7 +63,7 @@ export default function Rodape({ ir = null, aoCriarConta = null, compacto = fals
             <h2 style={colTitulo}>Institucional</h2>
             <ul style={listaEstilo}>
               <Item href="/sobre.html">Quem mantém o {NOME_PLATAFORMA}</Item>
-              <Item href="/netraxis.html">Grupo Netraxis Tech</Item>
+              <Item href="https://netraxistech.com.br">Grupo Netraxis Tech</Item>
               <Item href="/privacidade.html">Política de Privacidade</Item>
               <Item href="/termos.html">Termos de Uso</Item>
               <Item href="/privacidade.html#cookies">Política de Cookies</Item>
