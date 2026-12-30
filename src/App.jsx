@@ -14,6 +14,8 @@ import * as store from './lib/store.js';
 import { EscolhaArea, EscolhaCargo, EscolhaFase, Ficha, Login, MeusConcursos, NovaSenha } from './components/Concursos.jsx';
 import Questao, { Conclusao } from './components/Questao.jsx';
 import Painel from './components/Painel.jsx';
+import Revisao from './components/Revisao.jsx';
+import { depoisDaTentativa } from './lib/refazer.js';
 import Opinioes from './components/Opinioes.jsx';
 import Rodape from './components/Rodape.jsx';
 import Planos, { AvisoPlano } from './components/Planos.jsx';
@@ -277,11 +279,23 @@ export default function App() {
     });
   }
 
+  // nova tentativa de uma questão errada: a primeira resposta não muda (ver src/lib/refazer.js)
+  function tentarDeNovo(uid, acertou) {
+    setPrefsState((p) => {
+      const reg = depoisDaTentativa(respostas[uid], p.refazer?.[uid], acertou);
+      if (!reg) return p;
+      const n = { ...p, refazer: { ...(p.refazer || {}), [uid]: reg } };
+      store.salvarPrefs(n).then((ok) => store.getModo() !== 'local' && !ok && setSomenteLocal(true));
+      return n;
+    });
+  }
+
   async function zerar() {
     const uids = questoes.map((q) => q.uid);
     const n = { ...respostas };
     uids.forEach((u) => delete n[u]);
     setRespostas(n);
+    if (prefs.refazer) setPrefs({ refazer: Object.fromEntries(Object.entries(prefs.refazer).filter(([u]) => n[u])) });
     await store.zerarRespostas(n, uids);
   }
 
@@ -403,7 +417,9 @@ export default function App() {
         aoAnotar={anotar}
         marcadores={prefs.marcadores}
         aoMarcador={marcarQuestao}
-        aoSair={() => setTela({ nome: 'questoes', aba: ultimaAba })}
+        refazer={prefs.refazer}
+        aoTentar={tentarDeNovo}
+        aoSair={() => setTela(tela.sessao.voltar ? { nome: tela.sessao.voltar } : { nome: 'questoes', aba: ultimaAba })}
         aoConcluir={(info) => setTela({ nome: 'conclusao', sessao: tela.sessao, info })}
       />
     );
@@ -413,8 +429,8 @@ export default function App() {
         sessao={tela.sessao}
         info={tela.info}
         respostas={respostas}
-        aoRevisar={(i) => setTela({ nome: 'questao', sessao: { ...tela.sessao, modo: 'estudo', idx: i, titulo: tela.sessao.titulo.replace(/^Simulado · /, 'Revisão · ') } })}
-        aoVoltar={() => setTela({ nome: 'questoes', aba: ultimaAba })}
+        aoRevisar={(i) => setTela({ nome: 'questao', sessao: { ...tela.sessao, modo: tela.sessao.modo === 'refazer' ? 'refazer' : 'estudo', tentativas: tela.info?.tentativas, idx: i, titulo: tela.sessao.titulo.replace(/^Simulado · /, 'Revisão · ') } })}
+        aoVoltar={() => setTela(tela.sessao.voltar ? { nome: tela.sessao.voltar } : { nome: 'questoes', aba: ultimaAba })}
       />
     );
   } else if (tela.nome === 'ficha' && getConcurso(tela.id)) {
@@ -522,6 +538,8 @@ export default function App() {
         estudarConcurso={(id) => { setPrefs({ ativo: id }); setTela({ nome: 'questoes' }); }}
       />
     );
+  } else if (tela.nome === 'revisao') {
+    conteudo = <Revisao ctx={ctx} abrirFlashcards={() => { setPrefs({ estudarAba: 'flash' }); setTela({ nome: 'mapas' }); }} />;
   } else if (tela.nome === 'cronograma' && !concurso.todos) {
     conteudo = <Cronograma key={[concurso.id, fase, area].join('|')} ctx={ctx} voltar={() => setTela({ nome: 'cronograma' })} />;
   } else if (tela.nome === 'conteudo') {
@@ -573,7 +591,7 @@ export default function App() {
           </div>
           {concurso && (
             <nav className="nav" aria-label="Principal">
-              <button aria-current={tela.nome === 'dashboard'} onClick={() => ir('dashboard')}>🏠 Início</button>
+              <button aria-current={tela.nome === 'dashboard' || tela.nome === 'revisao'} onClick={() => ir('dashboard')}>🏠 Início</button>
               <button aria-current={naQuestoes} onClick={() => ir('questoes')}>📝 Questões</button>
               <button aria-current={tela.nome === 'cronograma'} onClick={() => ir('cronograma')}>📆 Cronograma</button>
               <button aria-current={tela.nome === 'calendario'} onClick={() => ir('calendario')}>📅 Calendário</button>

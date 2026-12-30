@@ -3,6 +3,7 @@ import { getConcurso, todosConcursos } from '../data/concursos.js';
 import { diasDo, POR_UID, QUESTOES } from '../lib/dados.js';
 import CartaoQuestao, { codigoDa, MARCADORES } from './CartaoQuestao.jsx';
 import { fmtPct, resumo } from '../lib/stats.js';
+import { bancaDesconta, daParaRefazer } from '../lib/refazer.js';
 import ImportarProva from './ImportarProva.jsx';
 import { excluirQuestoes } from '../lib/remoto.js';
 import { ProvasDiarias } from './Inicio.jsx';
@@ -460,7 +461,12 @@ function Praticar({ ctx, filtroInicial, aoImportar }) {
   const daPagina = resultado.slice(pagina * porPagina, (pagina + 1) * porPagina).map((u) => POR_UID[u]).filter(Boolean);
   const n = Math.max(1, Math.min(nSim, total));
   const irPagina = (p) => { setPagina(p); document.getElementById('lista-questoes')?.scrollIntoView({ block: 'start' }); };
-  const erradas = fonte.filter((q) => respostas[q.uid] && !respostas[q.uid][1]).length;
+  const uidsErradas = fonte.filter((q) => daParaRefazer(q) && respostas[q.uid] && !respostas[q.uid][1]).map((q) => q.uid);
+  const erradas = uidsErradas.length;
+  // desconto por erro no simulado: sugerido pela banca; a escolha da pessoa fica guardada por banca
+  const chaveBanca = bancaDesconta(concurso.banca) ? 'desconta' : 'outras';
+  const desconto = prefs.descontoSim?.[chaveBanca] ?? chaveBanca === 'desconta';
+  const refazer = (uids, t = 'Refazer meus erros') => abrirSessao({ titulo: t, uids, idx: 0, modo: 'refazer' });
 
   // sem questões: caminhos para achar provas na internet (sites oficiais das bancas) e importar
   const termoBusca = ['prova', 'gabarito', aplicado.banca || concurso.banca, aplicado.materia, aplicado.orgao, aplicado.ano].filter(Boolean).join(' ');
@@ -534,7 +540,8 @@ function Praticar({ ctx, filtroInicial, aoImportar }) {
             ))}
           </div>
           <div className="linha">
-            {erradas > 0 && <button className="praticar peq" onClick={() => aplicar({ ...FILTRO_VAZIO, escopo: f.escopo, minhas: ['erradas'] })}>🔁 Revisar meus erros ({erradas})</button>}
+            {erradas > 0 && <button className="praticar peq" onClick={() => aplicar({ ...FILTRO_VAZIO, escopo: f.escopo, minhas: ['erradas'] })}>🔁 Ver meus erros ({erradas})</button>}
+            {erradas > 0 && <button className="praticar peq" onClick={() => refazer(embaralhar(uidsErradas))}>↻ Refazer meus erros</button>}
             <button className="praticar peq" onClick={() => aplicar({ ...FILTRO_VAZIO, escopo: f.escopo })}>Limpar filtro</button>
             {nomeFiltro == null ? (
               <button className="praticar peq" onClick={() => setNomeFiltro('')}>💾 Salvar filtro</button>
@@ -554,10 +561,16 @@ function Praticar({ ctx, filtroInicial, aoImportar }) {
       <section className="card barra-q" id="lista-questoes">
         <span><b>{total.toLocaleString('pt-BR')}</b> {total === 1 ? 'questão encontrada' : 'questões encontradas'}</span>
         <span className="linha" style={{ gap: 6 }}>
-          <button className="praticar peq" disabled={!total} onClick={() => (!ctx.acesso.completo ? ctx.verPlanos('simulado') : abrirSessao({ titulo: `Simulado · ${titulo}`, uids: embaralhar(resultado).slice(0, n), idx: 0, modo: 'simulado', minutos: Math.ceil(n * 3) }))}>{ctx.acesso.completo ? '＋' : '🔒'} Gerar simulado com</button>
+          <button className="praticar peq" disabled={!total} onClick={() => (!ctx.acesso.completo ? ctx.verPlanos('simulado') : abrirSessao({ titulo: `Simulado · ${titulo}`, uids: embaralhar(resultado).slice(0, n), idx: 0, modo: 'simulado', minutos: Math.ceil(n * 3), desconto }))}>{ctx.acesso.completo ? '＋' : '🔒'} Gerar simulado com</button>
           <input type="number" min="1" max={total || 1} value={nSim} onChange={(e) => setNSim(Math.max(1, +e.target.value || 1))} aria-label="Número de questões do simulado" style={{ width: 64, minHeight: 36 }} />
           <span className="sub peq">questões</span>
         </span>
+        {ctx.acesso.completo && (
+          <label className="linha peq" style={{ gap: 6 }}>
+            <input type="checkbox" checked={desconto} onChange={(e) => setPrefs({ descontoSim: { ...(prefs.descontoSim || {}), [chaveBanca]: e.target.checked } })} />
+            Uma errada desconta uma certa
+          </label>
+        )}
         <button className="praticar peq" disabled={!total} onClick={() => abrirSessao({ titulo, uids: resultado, idx: 0, modo: 'estudo' })}>▶ Resolver uma por vez</button>
         <span className="linha" style={{ gap: 4 }}>
           <button className="btn peq" aria-label="Aumentar a letra" onClick={() => setPrefs({ fonteQ: Math.min(1.4, +(fonteQ + 0.1).toFixed(2)) })}>A+</button>
@@ -602,6 +615,7 @@ function Praticar({ ctx, filtroInicial, aoImportar }) {
             aoAnotar={(t) => ctx.anotar(q.uid, t)}
             marcadores={prefs.marcadores?.[q.uid] || []}
             aoMarcador={(k) => ctx.marcarQuestao(q.uid, k)}
+            aoRefazer={() => refazer([q.uid], 'Refazer questão')}
           />
         ))}
       </div>

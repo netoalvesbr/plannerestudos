@@ -18,7 +18,7 @@ export const codigoDa = (q) => 'Q' + String(q.uid).replace(/[^a-z0-9]/gi, '').sl
 const dataHora = (ts) => new Date(ts).toLocaleDateString('pt-BR');
 const fmtSeg = (s) => (s >= 60 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${s} s`);
 
-export default function CartaoQuestao({ q, numero, resp, respostas, modo = 'estudo', marcadaSim, aoResponder, aoMarcarSim, nota, aoAnotar, marcadores = [], aoMarcador }) {
+export default function CartaoQuestao({ q, numero, resp, respostas, modo = 'estudo', marcadaSim, aoResponder, aoMarcarSim, nota, aoAnotar, marcadores = [], aoMarcador, aoRefazer, avisoRefazer }) {
   const [sel, setSel] = useState(null);
   const [cortadas, setCortadas] = useState([]);
   const [aba, setAba] = useState(null);
@@ -117,12 +117,15 @@ export default function CartaoQuestao({ q, numero, resp, respostas, modo = 'estu
             <span role="status">
               {resp[1] ? <b className="sobe">✓ Certa!</b> : <><b className="desce">✗ Errada!</b> Opção correta: <b>{nomeLetra(q.gabarito)}</b></>}
               <span className="sub peq"> · respondida em {dataHora(resp[2])}</span>
+              {aoRefazer && !resp[1] && <button type="button" className="btn peq" style={{ marginLeft: 8 }} onClick={aoRefazer}>↻ Refazer</button>}
             </span>
           ) : (
             <span className="sub peq">{sel ? `Você marcou ${nomeLetra(sel)}. Clique em Responder para conferir.` : 'Marque uma alternativa. Use ✂ para riscar as que você eliminar.'}</span>
           )}
         </div>
       )}
+      {avisoRefazer && <p className="sub peq" role="status">{avisoRefazer}</p>}
+      {discursiva && resp && !resp[1] && aoRefazer && <p><button type="button" className="btn peq" onClick={aoRefazer}>↻ Refazer</button></p>}
       {simulado && resp && <p className="sub peq">Você já respondeu esta questão antes; vale a primeira resposta.</p>}
 
       <div className="q-abas" role="group" aria-label="Mais sobre a questão">
