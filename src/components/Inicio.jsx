@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { diasDo, POR_UID } from '../lib/dados.js';
+import { bancaDesconta } from '../lib/refazer.js';
 import { diasAte, fmtData, fmtDiaMes, resumo } from '../lib/stats.js';
 
 function Cabecalho({ concurso, fase }) {
@@ -71,7 +72,7 @@ export function ProvasDiarias({ ctx }) {
                       {completo ? 'Revisar' : s.resolvidas ? 'Continuar' : 'Começar'}
                     </button>
                     {!s.resolvidas && (
-                      <button className="btn" onClick={() => (ctx.acesso.completo ? abrirSessao({ titulo: `Simulado · Dia ${dia.dia} · ${p.titulo}`, uids: p.uids, idx: 0, modo: 'simulado', minutos: 50 }) : ctx.verPlanos('simulado'))}>
+                      <button className="btn" onClick={() => (ctx.acesso.completo ? abrirSessao({ titulo: `Simulado · Dia ${dia.dia} · ${p.titulo}`, uids: p.uids, idx: 0, modo: 'simulado', minutos: 50, desconto: ctx.prefs.descontoSim?.[bancaDesconta(concurso.banca) ? 'desconta' : 'outras'] ?? bancaDesconta(concurso.banca) }) : ctx.verPlanos('simulado'))}>
                         {ctx.acesso.completo ? '⏱' : '🔒'} Simulado
                       </button>
                     )}

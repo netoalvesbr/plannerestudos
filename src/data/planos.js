@@ -14,6 +14,7 @@ export const NO_GRATUITO = [
   '1 concurso por vez, com o edital importado em PDF',
   'Cronograma com replanejamento e calendário das datas',
   'Banco de questões e prova do dia, com comentário',
+  'Refazer as questões erradas e revisão do dia',
   'Leis, flashcards, mapas mentais e PDF interativo',
   'Cronômetro, registro de estudos e desempenho por matéria',
   'Biblioteca: abrir e baixar os materiais compartilhados',

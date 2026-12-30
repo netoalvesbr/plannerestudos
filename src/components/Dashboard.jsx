@@ -9,6 +9,7 @@ import { anteriorDe, eventosDoAluno, proximaDoAnterior } from '../lib/exameAnter
 import { tipoEvento } from './CalendarioGeral.jsx';
 import { concursosDoCalendario, cronogramaArquivado, estaArquivado } from '../lib/meusConcursos.js';
 import { situacao } from './Flashcards.jsx';
+import { CartaoRevisao } from './Revisao.jsx';
 import { BarrasAcerto, ColunasPorDia } from './Graficos.jsx';
 
 // 🏠 Visão geral: concursos, datas, cronograma de hoje e desempenho num lugar só
@@ -118,6 +119,8 @@ export default function Dashboard({ ctx, ir, abrirCrono, estudarConcurso }) {
           <div className="peq sub">dias seguidos com questões ou cronômetro</div>
         </div>
       </div>
+
+      <CartaoRevisao ctx={ctx} abrir={() => ir('revisao')} />
 
       <section className="card">
         <div className="linha entre" style={{ alignItems: 'center' }}>
@@ -272,7 +275,7 @@ export default function Dashboard({ ctx, ir, abrirCrono, estudarConcurso }) {
           <p style={{ marginTop: 0 }}>
             {fc.length ? (fcRevisar ? <><b>{fcRevisar}</b> {fcRevisar === 1 ? 'cartão' : 'cartões'} para revisar hoje (de {fc.length}).</> : <>✓ Nenhum cartão para revisar hoje (você tem {fc.length}).</>) : 'Você ainda não criou flashcards.'}
           </p>
-          <button className="btn peq" onClick={() => { setPrefs({ estudarAba: 'flashcards' }); ir('mapas'); }}>Abrir flashcards</button>
+          <button className="btn peq" onClick={() => { setPrefs({ estudarAba: 'flash' }); ir('mapas'); }}>Abrir flashcards</button>
           <h3>⏱ Tempo de estudo (7 dias)</h3>
           <p className="numero" style={{ margin: 0 }}>{fmtT(t7)}</p>
           <p className="peq sub">Registrado pelo cronômetro flutuante (botão ⏱ no topo).</p>
