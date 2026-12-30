@@ -15,6 +15,8 @@ export const NO_GRATUITO = [
   'Cronograma com replanejamento e calendário das datas',
   'Banco de questões e prova do dia, com comentário',
   'Refazer as questões erradas e revisão do dia',
+  'Treino de lei seca: completar os artigos com as palavras da lei',
+  'Lembretes no celular: revisão do dia e datas dos concursos',
   'Leis, flashcards, mapas mentais e PDF interativo',
   'Cronômetro, registro de estudos e desempenho por matéria',
   'Biblioteca: abrir e baixar os materiais compartilhados',

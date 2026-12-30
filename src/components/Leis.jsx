@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { getLei, leisPorMateria, PORTAL_LEGISLACAO, registrarLeisExtras } from '../data/leis.js';
 import { separarNotas } from '../lib/leiParser.js';
+import { ARTIGOS_POR_TREINO, artigosParaTreinar, leisParaTreinarHoje } from '../lib/treinoLei.js';
+import TreinoLei from './TreinoLei.jsx';
 import { anotacoesDaLei, excluirAnotacao, salvarAnotacoes, statusLeis, textoLei } from '../lib/remoto.js';
 
 // ⚖️ Leis: texto oficial do Planalto, artigo por artigo, com jurisprudência/doutrina ligada a cada artigo.
@@ -22,10 +24,10 @@ export const TIPOS_ANOTACAO = {
   nota: '💡 Dica de prova',
 };
 
-export default function Leis({ ctx }) {
+export default function Leis({ ctx, treinar = null }) {
   const { prefs, setPrefs } = ctx;
   const estado = prefs.leis || {};
-  const [aberta, setAberta] = useState(null); // { id, art }
+  const [aberta, setAberta] = useState(treinar && getLei(treinar) ? { id: treinar, treinar: true } : null); // { id, art, treinar }
   const [busca, setBusca] = useState('');
   const grupos = leisPorMateria(busca);
   const recentes = (estado.recentes || []).map((r) => ({ ...r, lei: getLei(r.id) })).filter((r) => r.lei);
@@ -46,13 +48,28 @@ export default function Leis({ ctx }) {
     window.scrollTo(0, 0);
   };
 
-  if (aberta) return <LeitorLei ctx={ctx} lei={getLei(aberta.id)} artInicial={aberta.art} voltar={() => setAberta(null)} />;
+  const treinos = leisParaTreinarHoje(prefs.treinoLei).map((t) => ({ ...t, lei: getLei(t.lei) })).filter((t) => t.lei);
+
+  if (aberta) return <LeitorLei ctx={ctx} lei={getLei(aberta.id)} artInicial={aberta.art} treinarJa={aberta.treinar} voltar={() => setAberta(null)} />;
 
   return (
     <div>
       <h2 style={{ marginTop: 0 }}>⚖️ Leis</h2>
       <p className="sub">Texto oficial e atualizado, copiado do site do Planalto (sem os trechos revogados). Navegue artigo por artigo e veja jurisprudência, súmulas e doutrina de cada artigo.</p>
       <p className="peq">🔎 Procurando outra lei? Consulte o <a href={PORTAL_LEGISLACAO} target="_blank" rel="noreferrer">Portal da Legislação do Planalto ↗</a> e peça a inclusão em 💡 Sugestões.</p>
+      <p className="peq">✍️ Abra uma lei e toque em <b>Treinar</b> para completar os artigos com as palavras exatas: prazos, penas, “poderá” ou “deverá”, exceções.</p>
+      {treinos.length > 0 && (
+        <section className="card">
+          <h3 style={{ marginTop: 0 }}>✍️ Artigos para treinar de novo hoje</h3>
+          <div className="linha">
+            {treinos.map((t) => (
+              <button key={t.lei.id} className="btn peq" onClick={() => { setAberta({ id: t.lei.id, treinar: true }); window.scrollTo(0, 0); }}>
+                {t.lei.curto || t.lei.nome.split(' – ')[0]} · {t.arts.length} {t.arts.length === 1 ? 'artigo' : 'artigos'} → Treinar
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
       {recentes.length > 0 && (
         <section className="card">
           <h3 style={{ marginTop: 0 }}>Abertos recentemente</h3>
@@ -98,7 +115,7 @@ export default function Leis({ ctx }) {
   );
 }
 
-function LeitorLei({ ctx, lei, artInicial, voltar }) {
+function LeitorLei({ ctx, lei, artInicial, treinarJa, voltar }) {
   const { prefs, setPrefs, usuario } = ctx;
   const estado = prefs.leis || {};
   const [doc, setDoc] = useState(null);
@@ -111,6 +128,7 @@ function LeitorLei({ ctx, lei, artInicial, voltar }) {
   const [aberto, setAberto] = useState(null); // artigo com o painel de jurisprudência aberto
   const [filtro, setFiltro] = useState('');
   const [fonte, setFonte] = useState(estado.fonte || 1);
+  const [treino, setTreino] = useState(null); // artigos do treino aberto
   const topo = useRef(null);
 
   useEffect(() => {
@@ -143,7 +161,36 @@ function LeitorLei({ ctx, lei, artInicial, voltar }) {
     return m;
   }, [anot]);
 
-  const artigos = doc ? doc.itens.filter((i) => i.tipo === 'artigo') : [];
+  const artigos = useMemo(() => (doc ? doc.itens.filter((i) => i.tipo === 'artigo') : []), [doc]);
+  const treinaveis = useMemo(() => artigosParaTreinar(lei.id, artigos), [lei, artigos]);
+  const podeTreinar = useMemo(() => new Set(treinaveis.map((a) => a.id)), [treinaveis]);
+  // primeiro os que vencem hoje; depois os que nunca treinou, a partir de onde parou de ler
+  const filaDaLei = (soVencidos = false) => {
+    const reg = prefs.treinoLei?.[lei.id] || {};
+    const vencem = (leisParaTreinarHoje(prefs.treinoLei).find((t) => t.lei === lei.id)?.arts || []).map((id) => treinaveis.find((a) => a.id === id)).filter(Boolean);
+    const onde = Math.max(0, artigos.findIndex((a) => a.id === estado.ultimo?.[lei.id]));
+    const novos = soVencidos ? [] : treinaveis.filter((a) => !reg[a.id]);
+    const depois = novos.filter((a) => artigos.indexOf(a) >= onde);
+    return [...vencem, ...depois, ...novos.filter((a) => !depois.includes(a))].slice(0, ARTIGOS_POR_TREINO);
+  };
+  const abrirTreino = (fila) => { if (fila.length) setTreino(fila); };
+  const sairDoTreino = (id) => {
+    setTreino(null);
+    setTimeout(() => (id ? document.getElementById(`a-${id}`)?.scrollIntoView({ block: 'start' }) : window.scrollTo(0, 0)), 50);
+  };
+  // a lei foi atualizada e o artigo saiu ou mudou: tira da lista de treino, senão ele venceria para sempre
+  useEffect(() => {
+    const reg = prefs.treinoLei?.[lei.id];
+    if (!doc || !reg || Object.keys(reg).every((id) => podeTreinar.has(id))) return;
+    setPrefs({ treinoLei: { ...prefs.treinoLei, [lei.id]: Object.fromEntries(Object.entries(reg).filter(([id]) => podeTreinar.has(id))) } });
+  }, [doc, podeTreinar]); // eslint-disable-line react-hooks/exhaustive-deps
+  // veio da Revisão do dia: abre direto o treino do que vence hoje
+  const [jaAbriu, setJaAbriu] = useState(false);
+  if (treinarJa && doc && !jaAbriu) {
+    setJaAbriu(true);
+    const f = filaDaLei(true);
+    if (f.length) setTreino(f);
+  }
   const termo = filtro.trim().toLowerCase();
   const visiveis = doc ? doc.itens.filter((i) => !termo || (i.tipo === 'artigo' && `${i.rotulo} ${i.rubrica || ''} ${i.linhas.join(' ')}`.toLowerCase().includes(termo))) : [];
 
@@ -166,7 +213,10 @@ function LeitorLei({ ctx, lei, artInicial, voltar }) {
   };
 
   const cabecalhos = doc ? doc.itens.filter((i) => i.tipo === 'cabecalho' && i.nivel <= 3) : [];
+  const treinados = Object.keys(prefs.treinoLei?.[lei.id] || {}).filter((id) => podeTreinar.has(id)).length;
   const pct = artigos.length ? Math.round((artigos.filter((a) => lidos.has(a.id)).length / artigos.length) * 100) : 0;
+
+  if (treino) return <TreinoLei ctx={ctx} lei={lei} fila={treino} voltar={() => sairDoTreino(treino.length === 1 ? treino[0].id : null)} />;
 
   return (
     <div ref={topo}>
@@ -179,6 +229,18 @@ function LeitorLei({ ctx, lei, artInicial, voltar }) {
       <p className="peq sub" style={{ marginTop: 0 }}>
         Fonte oficial: <a href={lei.url} target="_blank" rel="noreferrer">Planalto ↗</a> · texto compilado, sem os trechos revogados{doc?.atualizado ? ` · atualizado em ${new Date(doc.atualizado).toLocaleDateString('pt-BR')}` : ''}.
       </p>
+
+      {treinaveis.length > 0 && (
+        <section className="card linha entre" style={{ alignItems: 'center' }}>
+          <div style={{ flex: 1, minWidth: 200 }}>
+            <b>✍️ Treinar a letra da lei</b>
+            <div className="peq sub">Complete os artigos com as palavras exatas. {treinados} de {treinaveis.length} artigos já treinados.</div>
+          </div>
+          {filaDaLei().length > 0
+            ? <button className="btn pri" onClick={() => abrirTreino(filaDaLei())}>Treinar {filaDaLei().length} {filaDaLei().length === 1 ? 'artigo' : 'artigos'}</button>
+            : <span className="peq">✓ Nada para treinar hoje</span>}
+        </section>
+      )}
 
       <div className="barra-lei">
         <form onSubmit={irPara} className="linha" style={{ gap: 6 }}>
@@ -230,6 +292,7 @@ function LeitorLei({ ctx, lei, artInicial, voltar }) {
               notas={notas}
               lido={lidos.has(it.id)}
               marcar={() => marcarLido(it.id)}
+              treinar={podeTreinar.has(it.id) ? () => abrirTreino([it]) : null}
               anotacoes={porArt[it.id] || []}
               aberto={aberto === it.id}
               alternar={() => setAberto(aberto === it.id ? null : it.id)}
@@ -282,7 +345,7 @@ function Linha({ texto, notas, termo, primeira, rotulo }) {
   );
 }
 
-function Artigo({ lei, art, notas, lido, marcar, anotacoes, aberto, alternar, usuario, aoMudar, termo }) {
+function Artigo({ lei, art, notas, lido, marcar, treinar, anotacoes, aberto, alternar, usuario, aoMudar, termo }) {
   const n = anotacoes.length;
   return (
     <article id={`a-${art.id}`} className={`artigo-lei${lido ? ' lido' : ''}`}>
@@ -292,6 +355,7 @@ function Artigo({ lei, art, notas, lido, marcar, anotacoes, aberto, alternar, us
       ))}
       <div className="acoes-art">
         <button className="praticar peq" aria-pressed={lido} onClick={marcar}>{lido ? '✓ Lido' : '○ Marcar como lido'}</button>
+        {treinar && <button className="praticar peq" onClick={treinar} aria-label={`Treinar o ${art.rotulo}`}>✍️ Treinar</button>}
         <button className="praticar peq" aria-expanded={aberto} onClick={alternar}>⚖️ Jurisprudência e doutrina{n ? ` (${n})` : ''}</button>
       </div>
       {aberto && <PainelArtigo lei={lei} art={art} anotacoes={anotacoes} usuario={usuario} aoMudar={aoMudar} />}

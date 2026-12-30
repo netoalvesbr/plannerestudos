@@ -5,11 +5,14 @@ import { sessoesDoCronograma } from '../lib/cronogramaSalvo.js';
 import { cronogramaArquivado, estaArquivado } from '../lib/meusConcursos.js';
 import { fmtData } from '../lib/stats.js';
 import { hojeIso, paraRefazerHoje, POR_SESSAO } from '../lib/refazer.js';
+import { leisParaTreinarHoje } from '../lib/treinoLei.js';
+import { getLei } from '../data/leis.js';
 import { situacao } from './Flashcards.jsx';
+import Lembretes from './Lembretes.jsx';
 
 // 🔁 Revisão do dia: questões erradas, flashcards e tópicos do cronograma que vencem hoje, num lugar só
 
-const soDeArquivado = (q, prefs) => !!q.concursos?.length && q.concursos.every((id) => estaArquivado(prefs, id));
+export const soDeArquivado = (q, prefs) => !!q.concursos?.length && q.concursos.every((id) => estaArquivado(prefs, id));
 
 export function useRevisaoDoDia({ prefs, respostas, bancoVersao }) {
   const hoje = hojeIso();
@@ -32,7 +35,9 @@ export function useRevisaoDoDia({ prefs, respostas, bancoVersao }) {
     [prefs.cronogramas, prefs.arquivados, bancoVersao, hoje], // eslint-disable-line react-hooks/exhaustive-deps
   );
   const cartoes = (prefs.flashcards?.cartoes || []).filter((c) => situacao(c) === 'revisar').length;
-  return { questoes, cartoes, topicos, total: questoes.length + cartoes + topicos.length };
+  const leis = leisParaTreinarHoje(prefs.treinoLei, hoje);
+  const artigos = leis.reduce((s, l) => s + l.arts.length, 0);
+  return { questoes, cartoes, topicos, leis, artigos, total: questoes.length + cartoes + topicos.length + artigos };
 }
 
 const plural = (n, um, varios) => `${n.toLocaleString('pt-BR')} ${n === 1 ? um : varios}`;
@@ -43,6 +48,7 @@ export function CartaoRevisao({ ctx, abrir }) {
   const partes = [
     rev.questoes.length && plural(rev.questoes.length, 'questão para refazer', 'questões para refazer'),
     rev.cartoes && plural(rev.cartoes, 'flashcard', 'flashcards'),
+    rev.artigos && plural(rev.artigos, 'artigo de lei', 'artigos de lei'),
     rev.topicos.length && plural(rev.topicos.length, 'tópico do cronograma', 'tópicos do cronograma'),
   ].filter(Boolean);
   return (
@@ -60,9 +66,9 @@ export function CartaoRevisao({ ctx, abrir }) {
 
 const MAX_TOPICOS = 10;
 
-export default function Revisao({ ctx, abrirFlashcards }) {
+export default function Revisao({ ctx, abrirFlashcards, treinarLei }) {
   const { prefs, setPrefs, abrirSessao, abrirAvulsas } = ctx;
-  const { questoes, cartoes, topicos, total } = useRevisaoDoDia(ctx);
+  const { questoes, cartoes, topicos, leis, artigos, total } = useRevisaoDoDia(ctx);
   const n = Math.min(POR_SESSAO, questoes.length);
   // no celular, o botão que abre esta tela fica no meio da página
   useEffect(() => { window.scrollTo({ top: 0 }); }, []);
@@ -99,6 +105,20 @@ export default function Revisao({ ctx, abrirFlashcards }) {
       </section>
 
       <section className="card">
+        <h2 style={{ marginTop: 0 }}>✍️ Lei seca</h2>
+        {artigos ? (
+          <>
+            <p>{plural(artigos, 'artigo para completar', 'artigos para completar')} de novo hoje.</p>
+            <div className="linha">
+              {leis.map((l) => (
+                <button key={l.lei} className="btn pri" onClick={() => treinarLei(l.lei)}>{getLei(l.lei)?.curto || getLei(l.lei)?.nome.split(' – ')[0] || 'Lei'} · {l.arts.length}</button>
+              ))}
+            </div>
+          </>
+        ) : <p style={{ marginBottom: 0 }}>✓ Nenhum artigo para hoje. Os que você treinar em Estudar → Leis voltam aqui.</p>}
+      </section>
+
+      <section className="card">
         <h2 style={{ marginTop: 0 }}>📆 Tópicos do cronograma</h2>
         {topicos.length ? (
           <>
@@ -120,6 +140,8 @@ export default function Revisao({ ctx, abrirFlashcards }) {
           </>
         ) : <p style={{ marginBottom: 0 }}>✓ Nenhuma revisão do cronograma para hoje.</p>}
       </section>
+
+      <Lembretes ctx={ctx} />
     </div>
   );
 }

@@ -169,6 +169,7 @@ export async function definirNovaSenha(senha) {
 }
 
 export async function sair() {
+  if (supabase) await (await import('./avisosAparelho.js')).esquecerAparelho();
   if (supabase) await supabase.auth.signOut();
   else if (modo === 'claude') return;
   else localStorage.removeItem('estudaai:local:nome');
