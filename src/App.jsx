@@ -15,6 +15,7 @@ import { EscolhaArea, EscolhaCargo, EscolhaFase, Ficha, Login, MeusConcursos, No
 import Questao, { Conclusao } from './components/Questao.jsx';
 import Painel from './components/Painel.jsx';
 import Revisao from './components/Revisao.jsx';
+import EstudarAgora from './components/EstudarAgora.jsx';
 import { useAgendaDeAvisos } from './components/Lembretes.jsx';
 import { depoisDaTentativa } from './lib/refazer.js';
 import Opinioes from './components/Opinioes.jsx';
@@ -72,6 +73,9 @@ function telaDoAviso() {
   return ['revisao', 'calendario'].includes(ir) ? { nome: ir } : null;
 }
 const DO_AVISO = telaDoAviso();
+
+// para onde a sessão de questões volta: o nome da tela ou a tela inteira (com o que ela precisa lembrar)
+const telaDeVolta = (v) => (typeof v === 'string' ? { nome: v } : v);
 
 export default function App() {
   const [carregando, setCarregando] = useState(true);
@@ -223,7 +227,7 @@ export default function App() {
         const futura = !deHoje && reconstruido.sessoes.filter((s) => s.data > d && pendente(s)).sort((a, b) => a.data.localeCompare(b.data) || a.ini.localeCompare(b.ini))[0];
         const escolhida = deHoje || futura;
         if (escolhida) {
-          const novosFeitos = { ...feitosAtuais, [chaveSessao(escolhida)]: 1 };
+          const novosFeitos = { ...feitosAtuais, [chaveSessao(escolhida)]: d };
           cronogramasAtualizados = { ...(prefs.cronogramas || {}), [r.cronogramaK]: { ...entrada, feitos: novosFeitos } };
           resultadoBaixa = { achou: true, titulo: reconstruido.titulo, data: escolhida.data, hoje: escolhida.data === d };
         } else {
@@ -367,6 +371,7 @@ export default function App() {
       setTela({ nome: 'questao', sessao: s });
     },
     abrirAvulsas: (filtro) => setTela({ nome: 'questoes', aba: 'praticar', filtro, chave: Date.now() }),
+    irTela: setTela,
     abrirMapa: (d) => setTela({ nome: 'mapa', disciplina: d }),
     irAvulsas: () => setTela({ nome: 'questoes', aba: 'praticar' }),
     abrirFicha: (id) => setTela({ nome: 'ficha', id }),
@@ -439,7 +444,7 @@ export default function App() {
         aoMarcador={marcarQuestao}
         refazer={prefs.refazer}
         aoTentar={tentarDeNovo}
-        aoSair={() => setTela(tela.sessao.voltar ? { nome: tela.sessao.voltar } : { nome: 'questoes', aba: ultimaAba })}
+        aoSair={() => setTela(tela.sessao.voltar ? telaDeVolta(tela.sessao.voltar) : { nome: 'questoes', aba: ultimaAba })}
         aoConcluir={(info) => setTela({ nome: 'conclusao', sessao: tela.sessao, info })}
       />
     );
@@ -450,7 +455,7 @@ export default function App() {
         info={tela.info}
         respostas={respostas}
         aoRevisar={(i) => setTela({ nome: 'questao', sessao: { ...tela.sessao, modo: tela.sessao.modo === 'refazer' ? 'refazer' : 'estudo', tentativas: tela.info?.tentativas, idx: i, titulo: tela.sessao.titulo.replace(/^Simulado · /, 'Revisão · ') } })}
-        aoVoltar={() => setTela(tela.sessao.voltar ? { nome: tela.sessao.voltar } : { nome: 'questoes', aba: ultimaAba })}
+        aoVoltar={() => setTela(tela.sessao.voltar ? telaDeVolta(tela.sessao.voltar) : { nome: 'questoes', aba: ultimaAba })}
       />
     );
   } else if (tela.nome === 'ficha' && getConcurso(tela.id)) {
@@ -491,6 +496,9 @@ export default function App() {
     conteudo = <Opinioes ctx={{ ...ctx, telaAtual: tela.de || null }} />;
   } else if (tela.nome === 'admin' && usuario?.admin) {
     conteudo = <Admin />;
+  } else if (tela.nome === 'estudar-agora') {
+    semTopo = true; // tela de foco: no celular o menu tomaria metade do espaço
+    conteudo = <EstudarAgora ctx={ctx} tela={tela} irPara={setTela} voltar={() => setTela({ nome: tela.voltar || 'dashboard' })} />;
   } else if (tela.nome === 'cronograma' && !tela.abrir) {
     conteudo = <MeusCronogramas ctx={ctx} abrir={(a) => setTela({ nome: 'cronograma', abrir: a })} />;
   } else if (tela.nome === 'cronograma' && tela.abrir?.mix) {
@@ -611,7 +619,7 @@ export default function App() {
           </div>
           {concurso && (
             <nav className="nav" aria-label="Principal">
-              <button aria-current={tela.nome === 'dashboard' || tela.nome === 'revisao'} onClick={() => ir('dashboard')}>🏠 Início</button>
+              <button aria-current={['dashboard', 'revisao', 'estudar-agora'].includes(tela.nome)} onClick={() => ir('dashboard')}>🏠 Início</button>
               <button aria-current={naQuestoes} onClick={() => ir('questoes')}>📝 Questões</button>
               <button aria-current={tela.nome === 'cronograma'} onClick={() => ir('cronograma')}>📆 Cronograma</button>
               <button aria-current={tela.nome === 'calendario'} onClick={() => ir('calendario')}>📅 Calendário</button>

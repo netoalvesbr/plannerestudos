@@ -1,13 +1,14 @@
 import { getConcurso } from '../data/concursos.js';
 import { useEffect, useMemo, useState } from 'react';
 import { disciplinasDo } from '../lib/dados.js';
-import { blocosNoDia, chaveRevisao, chaveSessao, configPadrao, DIAS_SEMANA, gerarCronograma, gerarIcs, gerarRevisoes, gerarSessoesReforco, INTERVALOS_REVISAO, materiasAtivas, NIVEIS, pesoDa, somarDias, vespera } from '../lib/cronograma.js';
+import { blocosNoDia, chaveRevisao, chaveSessao, comHoraDeInicio, configPadrao, DIAS_SEMANA, gerarCronograma, gerarIcs, gerarRevisoes, gerarSessoesReforco, INTERVALOS_REVISAO, materiasAtivas, NIVEIS, pesoDa, somarDias, vespera } from '../lib/cronograma.js';
 import { REFORCOS } from '../data/reforcos.js';
 import { fmtData } from '../lib/stats.js';
 import { verticalizadoDe } from './EditalVerticalizado.jsx';
 import { ProximaData } from './Calendario.jsx';
 import { eventosDoAluno } from '../lib/exameAnterior.js';
 import { cronometrar } from './Cronometro.jsx';
+import { telaEstudar } from './EstudarAgora.jsx';
 
 const campo = { width: '100%', minHeight: 40, padding: '6px 9px', borderRadius: 9, border: '1px solid var(--borda)', background: 'var(--card)', color: 'var(--txt)', font: 'inherit' };
 const nomeDia = (iso) => DIAS_SEMANA[new Date(iso + 'T12:00:00').getDay()];
@@ -229,8 +230,8 @@ export default function Cronograma({ ctx, voltar, combinado = null }) {
     return combinado ? comOrigem(geradas, discs) : geradas;
   }, [usar, discs.length, discursiva, concurso.id, fase, area, cargosSel.join(), segmentos]);
   const fimParaRevisoes = segmentos ? segmentos.at(-1)?.fim || usar.fim : usar.fim;
-  const revisoesBlocos = useMemo(() => gerarRevisoes(sessoes, { ...usar, fim: fimParaRevisoes }), [sessoes, usar, fimParaRevisoes]);
   const feitos = salvo?.feitos || {};
+  const revisoesBlocos = useMemo(() => gerarRevisoes(sessoes, { ...usar, fim: fimParaRevisoes }, salvo?.feitos), [sessoes, usar, fimParaRevisoes, salvo?.feitos]);
   const hoje = new Date().toLocaleDateString('sv-SE');
 
   // 📋 Conteúdo programático: tópicos que você marcou como estudados fora dos blocos,
@@ -301,7 +302,8 @@ export default function Cronograma({ ctx, voltar, combinado = null }) {
   };
   const marcar = (k) => {
     const n = { ...feitos };
-    n[k] ? delete n[k] : (n[k] = 1);
+    // bloco de estudo guarda o dia da conclusão: é dele que as revisões contam
+    n[k] ? delete n[k] : (n[k] = k.startsWith('rev#') ? 1 : hoje);
     salvar({ ...salvo, feitos: n });
   };
 
@@ -334,8 +336,9 @@ export default function Cronograma({ ctx, voltar, combinado = null }) {
     // tópicos já estudados saem da fila; o restante é redistribuído a partir de hoje
     const pular = new Set(usar.pular || []);
     for (const s of sessoes) if (s.tipo === 'estudo' && feitos[chaveSessao(s)]) (s.itens || []).forEach((t) => pular.add(`${s.disciplina}|${t}`));
-    salvar({ ...salvo, cfg: { ...usar, inicio: hoje, pular: [...pular] } });
-    setCfg({ ...usar, inicio: hoje, pular: [...pular] });
+    const novo = comHoraDeInicio({ ...usar, inicio: hoje, pular: [...pular] });
+    salvar({ ...salvo, cfg: novo });
+    setCfg(novo);
   }
 
   const passos = ['Modo', ...(combinado ? ['Prioridade'] : []), ...PASSOS.slice(1).filter((p) => p !== 'Cargos' || temCargos)];
@@ -363,7 +366,7 @@ export default function Cronograma({ ctx, voltar, combinado = null }) {
     const ultimo = passo === passos.length - 1;
 
     // no combinado, guarda a data final real (a última das provas), pra lista e cards não mostrarem a primeira
-    const confirmar = () => { salvar({ cfg: combinado && !cfg.sequencial ? { ...cfg, fim: usar.fim } : cfg, feitos: salvo?.feitos || {} }, { limparIndividuais: true }); setEditando(false); };
+    const confirmar = () => { salvar({ cfg: comHoraDeInicio(combinado && !cfg.sequencial ? { ...cfg, fim: usar.fim } : cfg, salvo?.cfg), feitos: salvo?.feitos || {} }, { limparIndividuais: true }); setEditando(false); };
 
     return (
       <div>
@@ -737,7 +740,7 @@ export default function Cronograma({ ctx, voltar, combinado = null }) {
   }
   for (const r of revisoes) {
     if (!porDia.has(r.data)) {
-      if (!r.deConteudo) continue; // revisão de bloco só aparece em dia que já tem bloco
+      if (!r.deConteudo && !r.deConclusao) continue; // revisão de bloco só aparece em dia que já tem bloco
       porDia.set(r.data, { s: [], r: [], f: [] });
     }
     porDia.get(r.data).r.push(r);
@@ -762,6 +765,7 @@ export default function Cronograma({ ctx, voltar, combinado = null }) {
           <div className="peq">{s.tema}</div>
         </div>
         <div className="acoes-sessao">
+          {!ok && <button className="btn pri peq" onClick={() => ctx.irTela({ ...telaEstudar(chave, s), voltar: 'cronograma' })}>▶ Estudar agora</button>}
           <button className="praticar peq" onClick={() => cronometrar(s.disciplina, s.tema, chave)} title="Abre o cronômetro já com esta matéria e este cronograma selecionado, pra dar baixa automática ao salvar">⏱ cronometrar</button>
           <button className="praticar peq" onClick={() => abrirAvulsas({ materia: s.disciplina, mostrar: 'nao' })}>✎ questões</button>
         </div>

@@ -13,6 +13,7 @@ export const TREINOS_OAB_GRATIS = 3;
 export const NO_GRATUITO = [
   '1 concurso por vez, com o edital importado em PDF',
   'Cronograma com replanejamento e calendário das datas',
+  'Estudar agora: aula, resumo, questões e revisão em sequência, com opção de ouvir a aula',
   'Banco de questões e prova do dia, com comentário',
   'Refazer as questões erradas e revisão do dia',
   'Treino de lei seca: completar os artigos com as palavras da lei',

@@ -139,7 +139,9 @@ export function gerarCronograma(cfg, disciplinas, { discursiva = false } = {}) {
     const d = new Date(t);
     if (!cfg.dias.includes(d.getDay())) continue;
     // não agenda horário que já passou (blocos sem hora marcada continuam valendo o dia todo)
-    const horarios = horariosDo(cfg, d.getDay()).filter((h) => !(h && paraIso(d) === hojeIso && h[0] < agora));
+    // só no dia em que o cronograma começa: nos outros, o bloco de hoje continua na lista mesmo depois da hora
+    const corte = cfg.inicioMin ?? (cfg.inicio === hojeIso ? agora : null);
+    const horarios = horariosDo(cfg, d.getDay()).filter((h) => !(h && corte != null && paraIso(d) === cfg.inicio && h[0] < corte));
     if (horarios.length) diasEstudo.push({ data: paraIso(d), dow: d.getDay(), horarios });
   }
   if (!diasEstudo.length) return sessoes;
@@ -284,8 +286,20 @@ export function gerarCronograma(cfg, disciplinas, { discursiva = false } = {}) {
   return sessoes;
 }
 
+// Guarda a que horas o cronograma foi criado: sem isso, os blocos do primeiro dia sumiriam (e os
+// temas mudariam de lugar) conforme as horas passam.
+export function comHoraDeInicio(cfg, anterior) {
+  const { inicioMin, ...resto } = cfg; // eslint-disable-line no-unused-vars
+  if (anterior?.inicio === cfg.inicio) return anterior.inicioMin == null ? resto : { ...resto, inicioMin: anterior.inicioMin };
+  const agora = new Date();
+  return cfg.inicio === paraIso(agora) ? { ...resto, inicioMin: agora.getHours() * 60 + agora.getMinutes() } : resto;
+}
+
 // Revisões espaçadas: cada conteúdo estudado volta 1, 7, 14, 30... dias depois (revisão curta, fora dos blocos)
-export function gerarRevisoes(sessoes, cfg) {
+// feitos: { chave do bloco: 'AAAA-MM-DD' }. Com a data em que o bloco foi concluído, a contagem parte dela;
+// sem data (não concluído, ou marcado antes desta regra), parte do dia planejado.
+export const diaDaConclusao = (v) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null);
+export function gerarRevisoes(sessoes, cfg, feitos = {}) {
   const ints = cfg.revisoes || [];
   if (!ints.length) return [];
   const fim = cfg.fim;
@@ -294,10 +308,12 @@ export function gerarRevisoes(sessoes, cfg) {
     if (s.tipo !== 'estudo') continue;
     // no combinado, a revisão de uma matéria não passa da prova do concurso dela
     const fimMateria = cfg.fimPorMateria?.[s.disciplina] || fim;
+    const concluido = diaDaConclusao(feitos[chaveSessao(s)]);
+    const base = concluido || s.data;
     for (const i of ints) {
-      const data = paraIso(new Date(paraData(s.data).getTime() + i * DIA));
+      const data = paraIso(new Date(paraData(base).getTime() + i * DIA));
       if (data > fim || data > fimMateria) break;
-      out.push({ data, disciplina: s.disciplina, tema: s.tema, intervalo: i, origem: s.data, ...(s.origemSigla ? { origemSigla: s.origemSigla } : {}) });
+      out.push({ data, disciplina: s.disciplina, tema: s.tema, intervalo: i, origem: base, ...(concluido ? { deConclusao: true } : {}), ...(s.origemSigla ? { origemSigla: s.origemSigla } : {}) });
     }
   }
   return out.sort((a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1 : 0));
