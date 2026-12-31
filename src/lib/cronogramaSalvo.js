@@ -30,7 +30,7 @@ export function sessoesDoCronograma(k, v, prefs) {
         return gerarCronograma(cfgSeg, discSeg, { discursiva: discursivaSeg }).map((s) => ({ ...s, origemCid: seg.cid, origemSigla: c?.sigla }));
       });
       const fim = segmentos.at(-1)?.fim || cfg.fim;
-      return { k, titulo, abrir, sessoes, revisoes: gerarRevisoes(sessoes, { ...cfg, fim }), feitos: v.feitos || {} };
+      return { k, titulo, abrir, sessoes, revisoes: gerarRevisoes(sessoes, { ...cfg, fim }, v.feitos), feitos: v.feitos || {} };
     }
     // mesma regra do assistente: cada matéria vale até a prova do concurso dela e o
     // concurso marcado como prioridade entra primeiro no dia
@@ -52,5 +52,5 @@ export function sessoesDoCronograma(k, v, prefs) {
   }
   const geradas = gerarCronograma(cfg, discs, { discursiva });
   const sessoes = k.startsWith('mix|') ? comOrigem(geradas, discs) : geradas;
-  return { k, titulo, abrir, sessoes, revisoes: gerarRevisoes(sessoes, cfg), feitos: v.feitos || {} };
+  return { k, titulo, abrir, sessoes, revisoes: gerarRevisoes(sessoes, cfg, v.feitos), feitos: v.feitos || {} };
 }

@@ -333,6 +333,12 @@ mark { background: #ffe082; color: #000; border-radius: 2px; }
 .sumario-pdf a { color: var(--txt); text-decoration: none; }
 .secao-pdf { scroll-margin-top: 20px; padding-bottom: 8px; border-bottom: 1px dashed var(--borda); }
 .secao-pdf h2 { font-size: 1.2em; color: var(--pri); }
+.ouvir { max-width: 780px; margin: 10px auto; padding: 10px 14px; background: var(--card); border: 1px solid var(--borda); border-radius: 12px; }
+.estudar-foco .ouvir { position: sticky; top: 6px; z-index: 5; box-shadow: var(--sombra); }
+.ouvir select { width: auto; max-width: 180px; }
+.secao-pdf.ouvindo { outline: 2px solid var(--destaque); outline-offset: 8px; border-radius: 6px; }
+.estudar-ja { border-left: 6px solid var(--destaque); }
+@media print { .ouvir { display: none; } }
 .caixa { border-left: 4px solid var(--pri); background: var(--pri-claro); padding: 8px 14px; border-radius: 8px; margin: 12px 0; }
 .caixa p { margin: 4px 0; }
 .caixa-tit { font-weight: 700; margin-bottom: 4px; }

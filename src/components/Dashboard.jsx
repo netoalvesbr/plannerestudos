@@ -3,6 +3,7 @@ import { getConcurso } from '../data/concursos.js';
 import { siteDaBanca } from '../lib/bancas.js';
 import { QUESTOES, questoesDo } from '../lib/dados.js';
 import { chaveRevisao, chaveSessao } from '../lib/cronograma.js';
+import { CartaoEstudar, telaEstudar } from './EstudarAgora.jsx';
 import { sessoesDoCronograma } from '../lib/cronogramaSalvo.js';
 import { descreverRegistro, diasAte, fmtData, fmtPct, porCampo, porDia, resumo } from '../lib/stats.js';
 import { anteriorDe, eventosDoAluno, proximaDoAnterior } from '../lib/exameAnterior.js';
@@ -78,7 +79,7 @@ export default function Dashboard({ ctx, ir, abrirCrono, estudarConcurso }) {
   const marcar = (k, chave) => {
     const reg = prefs.cronogramas[k];
     const n = { ...(reg.feitos || {}) };
-    n[chave] ? delete n[chave] : (n[chave] = 1);
+    n[chave] ? delete n[chave] : (n[chave] = hoje); // o dia da conclusão: as revisões contam dele
     setPrefs({ cronogramas: { ...prefs.cronogramas, [k]: { ...reg, feitos: n } } });
   };
 
@@ -120,6 +121,7 @@ export default function Dashboard({ ctx, ir, abrirCrono, estudarConcurso }) {
         </div>
       </div>
 
+      <CartaoEstudar cronos={cronos} abrir={(k, s) => ctx.irTela(telaEstudar(k, s))} />
       <CartaoRevisao ctx={ctx} abrir={() => ir('revisao')} />
 
       <section className="card">
@@ -240,7 +242,10 @@ export default function Dashboard({ ctx, ir, abrirCrono, estudarConcurso }) {
                           <b>{s.disciplina}</b>
                           <div className="peq">{s.tema}</div>
                         </div>
-                        <button className="praticar peq" onClick={() => abrirAvulsas({ materia: s.disciplina, mostrar: 'nao' })}>✎ questões</button>
+                        <div className="acoes-sessao">
+                          {!ok && <button className="btn pri peq" onClick={() => ctx.irTela(telaEstudar(cr.k, s))}>▶ Estudar agora</button>}
+                          <button className="praticar peq" onClick={() => abrirAvulsas({ materia: s.disciplina, mostrar: 'nao' })}>✎ questões</button>
+                        </div>
                       </li>
                     );
                   })}

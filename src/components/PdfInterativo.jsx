@@ -2,12 +2,14 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { disciplinasDo } from '../lib/dados.js';
 import { todosConcursos } from '../data/concursos.js';
 import { excluirEstudo, lerEstudo, listarEstudos, salvarEstudo } from '../lib/remoto.js';
+import { temVoz } from '../lib/ouvir.js';
 import { imprimir, escapar } from '../lib/materiais.js';
+import OuvirAula from './OuvirAula.jsx';
 import exemploPenal from '../data/estudos/lei-penal-no-tempo.js';
 
 // 📘 PDF interativo: texto de estudo por tópico, com caixas de lei seca, doutrina,
 // jurisprudência, caso concreto, pegadinhas e perguntas de fixação.
-const BASE = [exemploPenal];
+export const AULAS_BASE = [exemploPenal];
 const combina = (a, b) => {
   const x = norm(a);
   const y = norm(b);
@@ -25,6 +27,7 @@ export const CAIXAS = {
   resumo: ['📝', 'Resumo'],
   pergunta: ['❓', 'Pergunta'],
 };
+const ROTULOS = Object.fromEntries(Object.entries(CAIXAS).map(([k, [, rot]]) => [k, rot]));
 
 export default function PdfInterativo({ ctx }) {
   const { prefs, setPrefs, concurso, cargo, fase, area } = ctx;
@@ -46,7 +49,7 @@ export default function PdfInterativo({ ctx }) {
     recarregar();
   }, []);
 
-  const todos = useMemo(() => [...BASE, ...remotos], [remotos]);
+  const todos = useMemo(() => [...AULAS_BASE, ...remotos], [remotos]);
   const porMateria = (m) => todos.filter((e) => combina(e.materia, m));
   const materias = [...new Set([...discs.map((d) => d.nome), ...todos.map((e) => e.materia).filter((m) => !discs.some((d) => combina(d.nome, m)))])];
   const matSel = materia || materias[0];
@@ -201,7 +204,7 @@ const inline = (t) => {
   return partes;
 };
 
-function Texto({ linhas }) {
+export function Texto({ linhas }) {
   const out = [];
   let lista = null;
   linhas.forEach((l, k) => {
@@ -247,11 +250,13 @@ function Caixa({ c }) {
   );
 }
 
-function Leitor({ estudo, progresso, salvarProgresso, voltar, usuario, aoExcluir }) {
+export function Leitor({ estudo, progresso, salvarProgresso, voltar, usuario, aoExcluir, embutido = false }) {
   const { titulo, secoes } = useMemo(() => blocos(estudo.conteudo), [estudo]);
   const [fonte, setFonte] = useState(1);
   const [conf, setConf] = useState(false);
   const corpo = useRef(null);
+  const [pedido, setPedido] = useState(null); // ouvir a partir de uma seção
+  const [ouvindo, setOuvindo] = useState(null);
   const lidas = new Set(progresso.lidas || []);
   const pct = secoes.length ? Math.round((lidas.size / secoes.length) * 100) : 0;
   const marcar = (i) => {
@@ -264,13 +269,13 @@ function Leitor({ estudo, progresso, salvarProgresso, voltar, usuario, aoExcluir
     window.scrollTo(0, 0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const podeExcluir = !estudo.id.startsWith('base:') && (estudo.criado_por === usuario?.id || estudo.criado_por === 'local' || usuario?.admin);
+  const podeExcluir = !embutido && !estudo.id.startsWith('base:') && (estudo.criado_por === usuario?.id || estudo.criado_por === 'local' || usuario?.admin);
   const baixar = () => imprimir(titulo || estudo.topico, `<style>.caixa{border-left:4px solid #1d3f9e;background:#f3f6fd;padding:8px 12px;margin:10px 0;border-radius:6px}.caixa-lei{border-color:#2e7d32;background:#eef7ef}.caixa-jurisprudencia{border-color:#6a1b9a;background:#f6eefa}.caixa-atencao{border-color:#c62828;background:#fdeeee}.caixa-caso{border-color:#ef6c00;background:#fff4e8}.caixa-tit{font-weight:700;margin-bottom:4px}details .resposta{display:block}.acoes-sec,.peq.sub{display:none}</style><h1>${escapar(titulo || estudo.topico)}</h1>${corpo.current.innerHTML.replace(/<details/g, '<div').replace(/<\/details>/g, '</div>').replace(/<summary/g, '<div').replace(/<\/summary>/g, '</div>')}`);
 
   return (
     <div>
       <div className="linha entre" style={{ alignItems: 'center' }}>
-        <button className="btn peq" onClick={voltar}>← PDF interativo</button>
+        {embutido ? <span /> : <button className="btn peq" onClick={voltar}>← PDF interativo</button>}
         <div className="linha">
           <label className="peq" style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
             <input type="checkbox" checked={!!progresso.concluido} onChange={() => salvarProgresso({ concluido: !progresso.concluido })} style={{ width: 20, height: 20 }} /> Concluído
@@ -282,6 +287,7 @@ function Leitor({ estudo, progresso, salvarProgresso, voltar, usuario, aoExcluir
       </div>
       <div className="barra" style={{ margin: '8px 0' }} aria-label={`${pct}% lido`}><i style={{ width: `${pct}%` }} /></div>
       <p className="peq sub" style={{ margin: 0 }}>{estudo.materia} · {pct}% lido{estudo.id.startsWith('base:') ? ' · conteúdo da plataforma' : ' · criado com o Claude por um usuário – confira as fontes'}</p>
+      <OuvirAula secoes={secoes} rotulos={ROTULOS} pedido={pedido} aoMudarSecao={setOuvindo} />
       <div className="pdf-folha" style={{ fontSize: `${fonte}rem` }} ref={corpo}>
         <h1>{titulo || estudo.topico}</h1>
         <nav className="sumario-pdf" aria-label="Sumário">
@@ -292,7 +298,7 @@ function Leitor({ estudo, progresso, salvarProgresso, voltar, usuario, aoExcluir
           ))}
         </nav>
         {secoes.map((s, i) => (
-          <section key={i} id={`sec-${i}`} className="secao-pdf">
+          <section key={i} id={`sec-${i}`} className={`secao-pdf${ouvindo === i ? ' ouvindo' : ''}`}>
             <h2>{s.titulo}</h2>
             {(() => {
               const out = [];
@@ -310,6 +316,7 @@ function Leitor({ estudo, progresso, salvarProgresso, voltar, usuario, aoExcluir
             })()}
             <div className="acoes-sec">
               <button className="praticar peq" aria-pressed={lidas.has(i)} onClick={() => marcar(i)}>{lidas.has(i) ? '✓ Seção lida' : '○ Marcar seção como lida'}</button>
+              {temVoz() && <button className="praticar peq" onClick={() => setPedido({ secao: i })}>🔊 Ouvir desta parte</button>}
             </div>
           </section>
         ))}
@@ -331,7 +338,7 @@ function Leitor({ estudo, progresso, salvarProgresso, voltar, usuario, aoExcluir
 }
 
 // ---------- criação com o Claude ----------
-function Gerar({ alvo, concurso, voltar, aoSalvar }) {
+export function Gerar({ alvo, concurso, voltar, aoSalvar, rotuloVoltar = 'PDF interativo' }) {
   const [resposta, setResposta] = useState('');
   const [msg, setMsg] = useState(null);
   const pedido = `Você é um professor especialista em ${alvo.materia} para concursos públicos no Brasil${concurso ? ` (foco: ${concurso.nome}${concurso.banca ? `, banca ${concurso.banca}` : ''})` : ''}.
@@ -389,7 +396,7 @@ Inclua pelo menos: 3 caixas de lei, 2 de jurisprudência, 2 casos concretos e 4 
 
   return (
     <div>
-      <button className="btn peq" onClick={voltar}>← PDF interativo</button>
+      <button className="btn peq" onClick={voltar}>← {rotuloVoltar}</button>
       <h2>✨ Criar PDF interativo</h2>
       <p><b>{alvo.materia}</b> · {alvo.topico}</p>
       <ol className="peq">
