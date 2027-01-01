@@ -5,9 +5,10 @@ import { sessoesDoCronograma } from '../lib/cronogramaSalvo.js';
 import { cronogramaArquivado } from '../lib/meusConcursos.js';
 import { aulasDaSessao, proximoBloco, questoesDaSessao, resumoDaAula } from '../lib/estudarAgora.js';
 import { hojeIso } from '../lib/refazer.js';
-import { lerEstudo, listarEstudos } from '../lib/remoto.js';
+import { listarEstudos } from '../lib/remoto.js';
 import { fmtData } from '../lib/stats.js';
-import { AULAS_BASE, Gerar, Leitor, Texto } from './PdfInterativo.jsx';
+import { AULAS_BASE } from '../data/estudos/index.js';
+import { abrirAula, Gerar, Leitor, Texto } from './PdfInterativo.jsx';
 
 // ▶ Estudar agora: aula → resumo → questões → concluir (que agenda as revisões), numa tela só
 const ETAPAS = [['aula', 'Aula'], ['resumo', 'Resumo'], ['questoes', 'Questões'], ['concluir', 'Concluir']];
@@ -59,7 +60,7 @@ export default function EstudarAgora({ ctx, tela, irPara, voltar }) {
     const e = aulas.find((x) => x.id === idAula);
     if (!e) { setAula(null); return undefined; }
     let vale = true;
-    (e.conteudo ? Promise.resolve(e) : lerEstudo(e.id)).then((x) => vale && setAula(x)).catch((x) => vale && setErro(x.message));
+    abrirAula(e).then((x) => vale && setAula(x)).catch((x) => vale && setErro(x.message));
     return () => { vale = false; };
   }, [aulas, idAula]);
 

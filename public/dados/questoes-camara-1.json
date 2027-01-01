@@ -1,0 +1,1712 @@
+{
+ "versao_esquema": "2.0",
+ "concursoRef": "CD",
+ "banca": "Cebraspe",
+ "origem": "inédita",
+ "formato": "CE",
+ "lote": 1,
+ "questoes": [
+  {
+   "uid": "a22cc6ce36a305fd",
+   "materia": "Língua Portuguesa",
+   "assunto": "Emprego do sinal indicativo de crase",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "No trecho “A comissão visitou à sede do órgão para conhecer as instalações”, o sinal indicativo de crase está empregado corretamente, visto que o verbo visitar exige complemento preposicionado.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. “Visitar”, no sentido de ir ver, é transitivo direto: visita-se algo. Sem a preposição “a” não há crase, e o correto é “visitou a sede”. Fundamentação: Regência de “visitar” (transitivo direto); crase exige preposição “a” + artigo “a”.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "d04ec95161d46fa8",
+   "materia": "Língua Portuguesa",
+   "assunto": "Emprego do sinal indicativo de crase",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "Em “As inscrições vão de segunda a sexta-feira”, a ausência do sinal indicativo de crase é correta, pois não há artigo antes do primeiro nem do segundo elemento da expressão.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. A correlação é “de… a…”: como o primeiro termo vem só com preposição (“de segunda”), o segundo também vem só com preposição (“a sexta”). Haveria crase em “da segunda à sexta-feira”. Fundamentação: Paralelismo na correlação de preposições e artigos.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "89a6db1c9fe554d4",
+   "materia": "Língua Portuguesa",
+   "assunto": "Concordância verbal e nominal",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "No período “Devem haver alternativas menos onerosas para a aquisição dos equipamentos”, a forma verbal “Devem” está no plural para concordar com “alternativas menos onerosas”.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. “Haver” no sentido de existir é impessoal e transmite a impessoalidade ao auxiliar: “Deve haver alternativas”. O termo “alternativas menos onerosas” é objeto direto, e não sujeito. Fundamentação: Verbo “haver” impessoal e locução verbal.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "b3cd35e868f59ef3",
+   "materia": "Língua Portuguesa",
+   "assunto": "Concordância verbal e nominal",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "No trecho “Seguem anexas as planilhas de custos”, a substituição de “anexas” por “anexo” manteria a correção gramatical, pois a palavra, nesse emprego, é invariável.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. “Anexo” é adjetivo e concorda com o substantivo a que se refere: “planilhas anexas”, “documentos anexos”. Fundamentação: Concordância do adjetivo “anexo”.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "db5a9c7886a2eab7",
+   "materia": "Língua Portuguesa",
+   "assunto": "Regência verbal e nominal",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "A frase “Os servidores assistiram a palestra com atenção e, em seguida, obedeceram as orientações da mesa” atende à regência da norma-padrão quanto aos verbos assistir e obedecer.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. No sentido de presenciar, “assistir” pede a preposição “a”, e “obedecer” também. O correto é “assistiram à palestra” e “obedeceram às orientações”. Fundamentação: Regência de “assistir” (presenciar) e de “obedecer”: transitivos indiretos com “a”.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "ea634e854caba386",
+   "materia": "Língua Portuguesa",
+   "assunto": "Colocação dos pronomes átonos",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "Em “Jamais se admitiria tal hipótese”, a próclise é obrigatória, mesmo com o verbo no futuro do pretérito, em razão da palavra de sentido negativo.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. Palavra de sentido negativo atrai o pronome. Sem palavra atrativa, com o verbo no futuro do pretérito no início da frase, caberia a mesóclise (“Admitir-se-ia tal hipótese”). Fundamentação: Próclise obrigatória com palavras negativas.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "c6ea2c3c1497db5c",
+   "materia": "Língua Portuguesa",
+   "assunto": "Emprego dos sinais de pontuação",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "No período “Os relatórios enviados pela auditoria no mês passado, foram analisados pela diretoria”, a vírgula está corretamente empregada, porque isola um sujeito longo.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. Não se separa o sujeito do predicado por vírgula, por mais longo que ele seja. O sujeito é “Os relatórios enviados pela auditoria no mês passado”. Fundamentação: Vedação de vírgula entre sujeito e verbo.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "74685b04e35956a1",
+   "materia": "Língua Portuguesa",
+   "assunto": "Emprego dos sinais de pontuação",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "fácil",
+   "enunciado": "Em “O objetivo é um só: reduzir o prazo de resposta ao cidadão”, os dois-pontos introduzem um esclarecimento do que foi anunciado antes e poderiam ser substituídos por travessão, sem prejuízo da correção gramatical.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. Os dois-pontos anunciam a explicação de “um só”. O travessão também pode introduzir esse aposto explicativo no fim do período. Fundamentação: Emprego de dois-pontos e de travessão em aposto.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "818fc8205b77651b",
+   "materia": "Língua Portuguesa",
+   "assunto": "Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "No trecho “A norma foi publicada ontem; o prazo de adaptação, porém, só começará em março”, o conector “porém” poderia ser substituído por “contudo”, sem alteração do sentido nem prejuízo da correção gramatical.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. “Porém” e “contudo” são conjunções adversativas e aceitam a posição deslocada, entre vírgulas. Fundamentação: Conjunções coordenativas adversativas.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "552698d569449bf0",
+   "materia": "Língua Portuguesa",
+   "assunto": "Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "difícil",
+   "enunciado": "Em “O projeto foi arquivado, conquanto tivesse parecer favorável”, a substituição de “conquanto” por “porquanto” manteria o sentido original do período.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. “Conquanto” é concessivo (embora); “porquanto” é causal ou explicativo (porque). A troca transformaria a ressalva em causa do arquivamento. Fundamentação: Valor das conjunções “conquanto” e “porquanto”.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "288b5c7b3dbf2bac",
+   "materia": "Língua Portuguesa",
+   "assunto": "Emprego de tempos e modos verbais",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "A correção gramatical do período “Quando o deputado propor a emenda, o relator terá de se manifestar” está garantida pelo emprego do futuro do subjuntivo na primeira oração.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. O futuro do subjuntivo de “propor” segue o de “pôr”: “Quando o deputado propuser”. “Propor” é a forma do infinitivo. Fundamentação: Conjugação dos derivados de “pôr” no futuro do subjuntivo.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "31714a78a88b5dfb",
+   "materia": "Língua Portuguesa",
+   "assunto": "Domínio da estrutura morfossintática do período",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "difícil",
+   "enunciado": "No período “É necessário que os dados sejam conferidos”, a oração “que os dados sejam conferidos” exerce a função de sujeito da oração “É necessário”.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. Trata-se de oração subordinada substantiva subjetiva: o que é necessário? “Que os dados sejam conferidos”, isto é, a conferência dos dados. Fundamentação: Oração subordinada substantiva subjetiva.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "5050ffd575f7bdfe",
+   "materia": "Língua Portuguesa",
+   "assunto": "Significação das palavras",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "fácil",
+   "enunciado": "Na frase “O juiz deferiu o pedido de adiamento”, a substituição de “deferiu” por “diferiu” preservaria o sentido original, visto que se trata de variantes gráficas da mesma palavra.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. São parônimos. “Deferir” é atender, conceder; “diferir” é adiar ou ser diferente. Fundamentação: Parônimos “deferir” e “diferir”.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "a976fa318aa0f05a",
+   "materia": "Língua Portuguesa",
+   "assunto": "Domínio da ortografia",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "Estão grafadas de acordo com a ortografia oficial as palavras “autoestima”, “antissocial”, “micro-ondas” e “sub-relator”.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. “Autoestima” junta vogais diferentes; “antissocial” dobra o “s”; “micro-ondas” tem hífen porque o prefixo termina com a vogal que inicia o segundo elemento; “sub-” pede hífen antes de “r”. Fundamentação: Acordo Ortográfico da Língua Portuguesa, Base XVI.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "ea091bc32cc7b8aa",
+   "materia": "Língua Portuguesa",
+   "assunto": "Compreensão e interpretação de textos de gêneros variados",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "Leia o texto a seguir.\n\n“Durante décadas, medir a participação popular resumiu-se a contar quantas pessoas compareciam às audiências. A conta é útil, mas enganosa: uma sala cheia pode abrigar um único ponto de vista, e uma sala quase vazia, a divergência que faltava ao debate.”\n\nInfere-se do texto que a quantidade de participantes, sozinha, não é suficiente para avaliar a participação popular.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. O texto reconhece que a contagem é útil, mas a chama de enganosa, porque o número de presentes nada diz sobre a diversidade de pontos de vista. Fundamentação: Interpretação de texto: inferência autorizada.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "c0935c938614378b",
+   "materia": "Língua Inglesa",
+   "assunto": "Compreensão de textos variados: domínio do vocabulário e da estrutura da língua, ideias principais e secundárias",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "Read the text below.\n\n“Parliaments around the world are adopting automated transcription to publish debates faster. Speed, however, is not the only goal: official records must also be faithful to what was said, which is why human editors still review every page before publication.”\n\nAccording to the text, human review is still necessary because official records must be faithful to what was said.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. O trecho “which is why human editors still review every page” liga a revisão humana à exigência de fidelidade do registro oficial. Fundamentação: Compreensão de texto: relação de causa.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "7f23555cec4cfe48",
+   "materia": "Língua Inglesa",
+   "assunto": "Compreensão de textos variados: domínio do vocabulário e da estrutura da língua, ideias principais e secundárias",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "Read the text below.\n\n“Although the new system reduced costs, it failed to meet users’ expectations, and the committee decided to replace it within two years.”\n\nIt can be inferred from the text that the committee was fully satisfied with the new system.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. O sistema reduziu custos, mas não atendeu às expectativas (“failed to meet users’ expectations”), e a comissão decidiu substituí-lo. Fundamentação: Compreensão de texto: “although” e “fail to”.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "42509d022f54fe05",
+   "materia": "Língua Inglesa",
+   "assunto": "Itens gramaticais relevantes para compreensão de conteúdos semânticos",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "In the sentence “The report must have been sent yesterday”, the structure “must have been sent” expresses a logical deduction about a past event.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. “Must have” + particípio indica conclusão quase certa sobre o passado: o relatório deve ter sido enviado ontem. Fundamentação: Modal perfect: “must have” + past participle.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "2ffc09c83d993e2e",
+   "materia": "Língua Inglesa",
+   "assunto": "Itens gramaticais relevantes para compreensão de conteúdos semânticos",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "In the sentence “Members may not leave the room during the vote”, the expression “may not” indicates that members are unlikely to leave the room.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. No contexto de regra, “may not” expressa proibição: os membros não podem sair da sala durante a votação. Fundamentação: Modal “may not” com valor de proibição.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "1b3f45f85dce312b",
+   "materia": "Língua Inglesa",
+   "assunto": "Itens gramaticais relevantes para compreensão de conteúdos semânticos",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "difícil",
+   "enunciado": "In “Unless the amendment is approved, the bill will be rejected”, the word “Unless” could be replaced by “If”, with no other changes, without altering the meaning of the sentence.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. “Unless” equivale a “if… not”. A troca simples por “if” inverteria o sentido: a aprovação da emenda passaria a causar a rejeição do projeto. Fundamentação: Conditional “unless” = “if not”.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "5c0cddb6adfea125",
+   "materia": "Língua Inglesa",
+   "assunto": "Compreensão de textos variados: domínio do vocabulário e da estrutura da língua, ideias principais e secundárias",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "In the sentence “The secretary pretends to read the minutes before the meeting”, the verb “pretends” means the same as “intends”.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. “Pretend” é falso cognato: significa fingir. Pretender, ter a intenção, é “intend”. Fundamentação: Falsos cognatos: “pretend” e “intend”.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "afe3fa9a757117bc",
+   "materia": "Língua Inglesa",
+   "assunto": "Itens gramaticais relevantes para compreensão de conteúdos semânticos",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "fácil",
+   "enunciado": "In “The chair adjourned the session because it had become unproductive”, the pronoun “it” refers to “the session”.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. O que se tornou improdutivo foi a sessão. “Chair” designa a pessoa que preside e seria retomada por “he”, “she” ou “they”. Fundamentação: Referência pronominal.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "939ee8ea8333e1b4",
+   "materia": "Língua Inglesa",
+   "assunto": "Conhecimento e uso das formas contemporâneas da linguagem inglesa",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "fácil",
+   "enunciado": "In the message “Please RSVP by Friday and let us know ASAP if you can’t make it”, the expression “can’t make it” means that the person will not be able to attend.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. “Make it”, nesse uso informal, é conseguir comparecer. “ASAP” abrevia “as soon as possible”. Fundamentação: Inglês contemporâneo: expressões e abreviações.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "e587d965f0b74de7",
+   "materia": "Língua Inglesa",
+   "assunto": "Itens gramaticais relevantes para compreensão de conteúdos semânticos",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "difícil",
+   "enunciado": "The sentence “They are reviewing the proposal” can be correctly rewritten in the passive voice as “The proposal is being reviewed”.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. Presente contínuo na passiva: “is/are being” + particípio. O agente “they” pode ser omitido. Fundamentação: Passive voice: present continuous.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "e2d8dcd638543623",
+   "materia": "Noções de Direito Administrativo e Administração Pública",
+   "assunto": "Organização administrativa: administração direta e indireta; centralização, descentralização, concentração e desconcentração",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "A criação de um novo ministério, com distribuição de competências dentro da mesma pessoa jurídica, é exemplo de descentralização administrativa.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. Distribuir competências entre órgãos da mesma pessoa jurídica é desconcentração. Na descentralização, a atividade passa a outra pessoa jurídica ou física. Fundamentação: Doutrina: desconcentração e descentralização; Decreto-Lei nº 200/1967, art. 4º.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "a79187fe2296c75b",
+   "materia": "Noções de Direito Administrativo e Administração Pública",
+   "assunto": "Organização administrativa: administração direta e indireta; centralização, descentralização, concentração e desconcentração",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "A autarquia é criada diretamente por lei específica, ao passo que a empresa pública tem a sua instituição autorizada por lei específica.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. É a distinção do texto constitucional: a lei cria a autarquia e autoriza a instituição da empresa pública, da sociedade de economia mista e da fundação. Fundamentação: Constituição Federal, art. 37, XIX.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "2bf008e3be9ccc42",
+   "materia": "Noções de Direito Administrativo e Administração Pública",
+   "assunto": "Conceito, requisitos, atributos, classificação e espécies, extinção, nulidades e revogação",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "A revogação de ato administrativo por motivo de conveniência e oportunidade produz efeitos retroativos à data da edição do ato.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. A revogação atinge ato válido e produz efeitos a partir dela (ex nunc), respeitados os direitos adquiridos. Quem retroage, em regra, é a anulação. Fundamentação: Lei nº 9.784/1999, art. 53; Súmula 473 do STF.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "0df6cf0daf3b545c",
+   "materia": "Noções de Direito Administrativo e Administração Pública",
+   "assunto": "Conceito, requisitos, atributos, classificação e espécies, extinção, nulidades e revogação",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "difícil",
+   "enunciado": "Pela teoria dos motivos determinantes, a falsidade do motivo declarado invalida a exoneração de ocupante de cargo em comissão, ainda que a lei não exigisse motivação para esse ato.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. A exoneração de cargo em comissão dispensa motivação. Se a autoridade, porém, declara um motivo, a validade do ato fica vinculada à existência e à veracidade dele. Fundamentação: Teoria dos motivos determinantes (doutrina e jurisprudência do STJ).",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "25451da9c32ec8ce",
+   "materia": "Noções de Direito Administrativo e Administração Pública",
+   "assunto": "Discricionário, hierárquico, disciplinar, regulamentar e de polícia",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "A aplicação de multa a particular que descumpre regra sanitária, sem vínculo específico com a administração, decorre do poder disciplinar.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. Sanção a particular em geral decorre do poder de polícia. O poder disciplinar alcança servidores e particulares com vínculo específico, como os contratados. Fundamentação: Doutrina: poderes disciplinar e de polícia.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "34c6b33ec0cbdc66",
+   "materia": "Noções de Direito Administrativo e Administração Pública",
+   "assunto": "Uso e abuso do poder",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "Há desvio de poder quando o agente, embora competente, pratica o ato com finalidade diversa da prevista em lei.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. O abuso de poder é gênero. No excesso, o agente vai além da competência; no desvio, atua dentro dela, mas com outra finalidade. Fundamentação: Lei nº 4.717/1965, art. 2º, parágrafo único, alínea e.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "8cf1da81de31696c",
+   "materia": "Noções de Direito Administrativo e Administração Pública",
+   "assunto": "Regime jurídico dos servidores públicos federais (Lei 8.112/1990 e suas alterações)",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "De acordo com a Lei nº 8.112/1990, a suspensão disciplinar pode ser aplicada por até cento e vinte dias e não admite conversão em multa.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. O limite é de noventa dias. Havendo conveniência para o serviço, a suspensão pode ser convertida em multa de 50% por dia de vencimento ou remuneração, e o servidor permanece trabalhando. Fundamentação: Lei nº 8.112/1990, art. 130, caput e § 2º.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "b745381f91a20662",
+   "materia": "Noções de Direito Administrativo e Administração Pública",
+   "assunto": "Direito administrativo disciplinar",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "difícil",
+   "enunciado": "No regime da Lei nº 8.112/1990, a ação disciplinar quanto a infrações puníveis com demissão prescreve, em regra, em cinco anos, contados da data em que o fato se tornou conhecido.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. São cinco anos para demissão, cassação de aposentadoria ou disponibilidade e destituição de cargo em comissão; dois anos para suspensão; e cento e oitenta dias para advertência. Se a infração também for crime, valem os prazos da lei penal (§ 2º). Fundamentação: Lei nº 8.112/1990, art. 142, I e §§ 1º e 2º.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "97363712fabc4637",
+   "materia": "Noções de Direito Administrativo e Administração Pública",
+   "assunto": "Processo Administrativo Federal (Lei nº 9.784/1999 e suas alterações)",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "Conforme a Lei nº 9.784/1999, a decisão de recursos administrativos pode ser delegada, desde que o ato de delegação seja publicado no meio oficial.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. A decisão de recursos administrativos não pode ser delegada, assim como a edição de atos normativos e as matérias de competência exclusiva. Fundamentação: Lei nº 9.784/1999, art. 13, II.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "1571883651a64d1f",
+   "materia": "Noções de Direito Administrativo e Administração Pública",
+   "assunto": "Processo Administrativo Federal (Lei nº 9.784/1999 e suas alterações)",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "fácil",
+   "enunciado": "Salvo disposição legal específica, o prazo para interpor recurso administrativo, no âmbito federal, é de dez dias, contado da ciência ou da divulgação oficial da decisão recorrida.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. É a regra geral da lei de processo administrativo. O recurso, por sua vez, deve ser decidido em até trinta dias, prorrogáveis por igual período com justificativa explícita. Fundamentação: Lei nº 9.784/1999, art. 59, caput e §§ 1º e 2º.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "72d5c1dcce783538",
+   "materia": "Noções de Direito Administrativo e Administração Pública",
+   "assunto": "Responsabilidade civil do Estado no direito brasileiro",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "A responsabilidade do agente público perante o Estado, na ação de regresso, é objetiva e independe da comprovação de dolo ou culpa.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. Objetiva é a responsabilidade do Estado perante a vítima. O regresso contra o agente exige dolo ou culpa. Fundamentação: Constituição Federal, art. 37, § 6º.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "8cfdaae1eff566c6",
+   "materia": "Noções de Direito Administrativo e Administração Pública",
+   "assunto": "Improbidade Administrativa (Lei nº 8.429/1992 e suas alterações)",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "difícil",
+   "enunciado": "Com a redação dada pela Lei nº 14.230/2021, a ação para aplicação das sanções por improbidade prescreve em oito anos, contados da ocorrência do fato ou, nas infrações permanentes, do dia em que cessou a permanência.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. A reforma de 2021 unificou o prazo em oito anos e fixou como marco inicial o fato, e não mais o término do mandato ou do cargo. Fundamentação: Lei nº 8.429/1992, art. 23, caput, com a redação da Lei nº 14.230/2021.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "4f4f9c32877d09bb",
+   "materia": "Noções de Direito Administrativo e Administração Pública",
+   "assunto": "Decreto Federal nº 9.203/2017 e suas alterações (política de governança da administração pública federal direta, autárquica e fundacional)",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "Segundo o Decreto nº 9.203/2017, são mecanismos para o exercício da governança pública a liderança, a estratégia e o controle.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. A liderança reúne práticas humanas ou comportamentais; a estratégia define diretrizes, objetivos, planos e ações; o controle estrutura processos para mitigar riscos. Fundamentação: Decreto nº 9.203/2017, art. 5º, I a III.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "0b073d1cb4e37d76",
+   "materia": "Noções de Direito Administrativo e Administração Pública",
+   "assunto": "Decreto Federal nº 9.203/2017 e suas alterações (política de governança da administração pública federal direta, autárquica e fundacional)",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "difícil",
+   "enunciado": "A legalidade, a impessoalidade e a eficiência figuram expressamente no rol de princípios da governança pública do Decreto nº 9.203/2017.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. O rol do decreto traz capacidade de resposta, integridade, confiabilidade, melhoria regulatória, prestação de contas e responsabilidade, e transparência. Os princípios citados estão no art. 37 da Constituição. Fundamentação: Decreto nº 9.203/2017, art. 3º.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "b663260b5638003d",
+   "materia": "Noções de Direito Administrativo e Administração Pública",
+   "assunto": "Licitação Pública: conceito, princípios, finalidade do procedimento licitatório, modalidades, dispensa e inexigibilidade de licitação",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "A Lei nº 14.133/2021 autoriza o administrador a combinar duas modalidades de licitação quando a complexidade do objeto justificar.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. A lei veda criar outras modalidades e combinar as existentes: pregão, concorrência, concurso, leilão e diálogo competitivo. Fundamentação: Lei nº 14.133/2021, art. 28, § 2º.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "55bff89c488bfe6d",
+   "materia": "Noções de Direito Administrativo e Administração Pública",
+   "assunto": "Papel do fiscalizador do contrato",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "A administração pode contratar terceiros para auxiliar o fiscal do contrato, sem que isso exima o fiscal de responsabilidade, nos limites das informações recebidas do terceiro.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. A contratação de terceiros serve para assistir e subsidiar o fiscal, que continua responsável. O terceiro não pode exercer atribuição própria e exclusiva de fiscal. Fundamentação: Lei nº 14.133/2021, art. 117, caput e § 4º.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "70339925ad4c1705",
+   "materia": "Noções de Direito Administrativo e Administração Pública",
+   "assunto": "Lei de Acesso à Informação (Lei nº 12.527/2011 e suas alterações)",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "Se não for possível o acesso imediato, o órgão deve responder ao pedido de informação em até vinte dias, prorrogáveis por mais dez, mediante justificativa expressa comunicada ao requerente.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. A regra é o acesso imediato. Não sendo possível, aplica-se o prazo de vinte dias, com prorrogação justificada de dez. Fundamentação: Lei nº 12.527/2011, art. 11, §§ 1º e 2º.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "acc1ceab8b7231a7",
+   "materia": "Noções de Direito Constitucional e de Regimento Interno da Câmara dos Deputados",
+   "assunto": "Princípios fundamentais. Direitos e garantias fundamentais: direitos e deveres individuais e coletivos, direitos sociais, nacionalidade, direitos políticos e partidos políticos",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "A idade mínima para concorrer ao cargo de deputado federal é de dezoito anos, a mesma exigida do candidato a vereador.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. Para deputado federal, a idade mínima é de vinte e um anos. Dezoito anos é a exigência para vereador. Fundamentação: Constituição Federal, art. 14, § 3º, VI, c e d.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "0a942d311ab3fe77",
+   "materia": "Noções de Direito Constitucional e de Regimento Interno da Câmara dos Deputados",
+   "assunto": "Princípios fundamentais. Direitos e garantias fundamentais: direitos e deveres individuais e coletivos, direitos sociais, nacionalidade, direitos políticos e partidos políticos",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "A Constituição Federal veda as coligações partidárias nas eleições proporcionais, mas permite a sua celebração nas eleições majoritárias.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. Desde a Emenda Constitucional nº 97/2017, os partidos podem coligar-se nas eleições majoritárias, e é vedada a coligação nas proporcionais. Fundamentação: Constituição Federal, art. 17, § 1º.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "756facba1e7c43e1",
+   "materia": "Noções de Direito Constitucional e de Regimento Interno da Câmara dos Deputados",
+   "assunto": "Princípios fundamentais. Direitos e garantias fundamentais: direitos e deveres individuais e coletivos, direitos sociais, nacionalidade, direitos políticos e partidos políticos",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "difícil",
+   "enunciado": "O voto é facultativo para os analfabetos, que, no entanto, são inelegíveis.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. O analfabeto pode alistar-se e votar, de forma facultativa, mas não pode ser eleito. Fundamentação: Constituição Federal, art. 14, § 1º, II, a, e § 4º.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "dd623fa8b91636b1",
+   "materia": "Noções de Direito Constitucional e de Regimento Interno da Câmara dos Deputados",
+   "assunto": "Organização do Estado: organização político- administrativa, União, estados, municípios, Distrito Federal e territórios. Intervenção Federal",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "Os territórios federais são entes federativos dotados de autonomia política, ao lado da União, dos estados, do Distrito Federal e dos municípios.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. Os territórios integram a União e não são entes federativos autônomos. Compõem a organização político-administrativa, como autônomos, a União, os estados, o Distrito Federal e os municípios. Fundamentação: Constituição Federal, art. 18, caput e § 2º.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "eab792c5bec1f0bd",
+   "materia": "Noções de Direito Constitucional e de Regimento Interno da Câmara dos Deputados",
+   "assunto": "Administração pública: disposições gerais, servidores públicos civis e militares",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "Extinto o cargo, o servidor estável que o ocupava ficará em disponibilidade, com remuneração proporcional ao tempo de serviço, até o seu adequado aproveitamento em outro cargo.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. A extinção do cargo não leva à perda do vínculo do servidor estável: ele fica em disponibilidade, com remuneração proporcional. Fundamentação: Constituição Federal, art. 41, § 3º.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "8b7c9a2061bb4410",
+   "materia": "Noções de Direito Constitucional e de Regimento Interno da Câmara dos Deputados",
+   "assunto": "Administração pública: disposições gerais, servidores públicos civis e militares",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "As funções de confiança podem ser exercidas por pessoas sem vínculo efetivo com a administração, desde que se destinem a atribuições de direção, chefia e assessoramento.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. Funções de confiança são exclusivas de servidores ocupantes de cargo efetivo. São os cargos em comissão que admitem pessoas sem vínculo efetivo, respeitados os percentuais previstos em lei. Fundamentação: Constituição Federal, art. 37, V.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "91a03944133c6e73",
+   "materia": "Noções de Direito Constitucional e de Regimento Interno da Câmara dos Deputados",
+   "assunto": "Poder Legislativo: o Congresso Nacional e suas Casas (atribuições, competências, reuniões e comissões)",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "A sessão legislativa ordinária pode ser interrompida em 17 de julho, ainda que o projeto de lei de diretrizes orçamentárias não tenha sido aprovado.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. Sem a aprovação do projeto de lei de diretrizes orçamentárias, a sessão legislativa não é interrompida. Fundamentação: Constituição Federal, art. 57, caput e § 2º.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "611a336b09ab8883",
+   "materia": "Noções de Direito Constitucional e de Regimento Interno da Câmara dos Deputados",
+   "assunto": "Poder Legislativo: o Congresso Nacional e suas Casas (atribuições, competências, reuniões e comissões)",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "difícil",
+   "enunciado": "A Mesa do Congresso Nacional é presidida pelo presidente do Senado Federal, e os demais cargos são ocupados exclusivamente por senadores.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. A presidência cabe ao presidente do Senado, mas os demais cargos são exercidos, alternadamente, pelos ocupantes de cargos equivalentes na Câmara e no Senado. Fundamentação: Constituição Federal, art. 57, § 5º.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "106ce304be420103",
+   "materia": "Noções de Direito Constitucional e de Regimento Interno da Câmara dos Deputados",
+   "assunto": "Poder Legislativo: o Congresso Nacional e suas Casas (atribuições, competências, reuniões e comissões)",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "Cabe às comissões das Casas do Congresso Nacional discutir e votar projeto de lei que dispensar, na forma do regimento, a competência do plenário, salvo se houver recurso de um décimo dos membros da Casa.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. É o chamado poder conclusivo ou terminativo das comissões, afastado pelo recurso de um décimo dos membros da Casa. Fundamentação: Constituição Federal, art. 58, § 2º, I.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "ddd3d25468c798f7",
+   "materia": "Noções de Direito Constitucional e de Regimento Interno da Câmara dos Deputados",
+   "assunto": "Regime jurídico- constitucional dos parlamentares",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "Recebida a denúncia contra deputado por crime ocorrido após a diplomação, a Câmara dos Deputados poderá, por iniciativa de partido político nela representado e pelo voto da maioria de seus membros, sustar o andamento da ação até a decisão final.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. O STF dá ciência à Casa, que pode sustar a ação. O pedido de sustação é apreciado em até quarenta e cinco dias, e a sustação suspende a prescrição enquanto durar o mandato. Fundamentação: Constituição Federal, art. 53, §§ 3º a 5º.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "3d2ccedf7a9b0182",
+   "materia": "Noções de Direito Constitucional e de Regimento Interno da Câmara dos Deputados",
+   "assunto": "Regime jurídico- constitucional dos parlamentares",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "difícil",
+   "enunciado": "A perda do mandato do deputado que deixar de comparecer, sem licença, à terça parte das sessões ordinárias da sessão legislativa depende de decisão do plenário, por maioria absoluta.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. Nesse caso, a perda é declarada pela Mesa, de ofício ou mediante provocação. A decisão do plenário por maioria absoluta vale para a infração às proibições do art. 54, a quebra de decoro e a condenação criminal transitada em julgado. Fundamentação: Constituição Federal, art. 55, III e §§ 2º e 3º.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "21c4a79383893a55",
+   "materia": "Noções de Direito Constitucional e de Regimento Interno da Câmara dos Deputados",
+   "assunto": "Regime jurídico- constitucional dos parlamentares",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "Os deputados não são obrigados a testemunhar sobre informações recebidas em razão do exercício do mandato nem sobre as pessoas que lhes confiaram essas informações.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. É a prerrogativa de sigilo da fonte do parlamentar, que protege também a pessoa de quem recebeu ou a quem prestou a informação. Fundamentação: Constituição Federal, art. 53, § 6º.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "8ff6a15cef5d0564",
+   "materia": "Noções de Direito Constitucional e de Regimento Interno da Câmara dos Deputados",
+   "assunto": "Sessões da Câmara (arts. 65 a 94 e suas alterações)",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "No Regimento Interno da Câmara dos Deputados, as sessões deliberativas do Plenário podem ser ordinárias ou extraordinárias, ao passo que as sessões solenes não se destinam à votação de proposições.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. As deliberativas, ordinárias ou extraordinárias, servem para discutir e votar proposições. As solenes são para homenagens e comemorações e, com as de debates, formam o grupo das não deliberativas. Fundamentação: Regimento Interno da Câmara dos Deputados (Resolução nº 17/1989), art. 65.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "29c07e9dedac2ec3",
+   "materia": "Noções de Direito Constitucional e de Regimento Interno da Câmara dos Deputados",
+   "assunto": "Disposições preliminares e Órgãos da Câmara (arts. 1º a 24 e suas alterações)",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "Segundo o Regimento Interno da Câmara dos Deputados, as comissões temporárias extinguem-se somente ao término da legislatura, ainda que já tenham alcançado o fim a que se destinam.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. A comissão temporária extingue-se ao término da legislatura ou antes dele, quando alcançado o fim a que se destina ou expirado o seu prazo de duração. Fundamentação: Regimento Interno da Câmara dos Deputados (Resolução nº 17/1989), art. 22, II.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "eff3e3e258c95545",
+   "materia": "Noções de Direito Constitucional e de Regimento Interno da Câmara dos Deputados",
+   "assunto": "Disposições preliminares e Órgãos da Câmara (arts. 1º a 24 e suas alterações)",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "difícil",
+   "enunciado": "Um projeto de lei complementar pode ser discutido e votado conclusivamente por comissão permanente da Câmara dos Deputados, com dispensa da competência do plenário.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. Projetos de lei complementar, de código, de iniciativa popular e de comissão, entre outros, não podem ser votados conclusivamente pelas comissões: dependem do plenário. Fundamentação: Regimento Interno da Câmara dos Deputados (Resolução nº 17/1989), art. 24, II, a.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "c1dfe9c448560fe3",
+   "materia": "Tecnologia da Informação e Dados",
+   "assunto": "MSOffice 365 (Word, Excel, PowerPoint e OneDrive)",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "No Excel, ao se copiar a fórmula =$A1+B$1 da célula C1 para a célula D2, a fórmula resultante será =$A2+C$1.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. O cifrão trava a parte que o segue. Uma coluna à direita e uma linha abaixo: em $A1 muda só a linha (A2); em B$1 muda só a coluna (C1). Fundamentação: Excel: referências absolutas, relativas e mistas.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "4835b99d35dc3dd9",
+   "materia": "Tecnologia da Informação e Dados",
+   "assunto": "MSOffice 365 (Word, Excel, PowerPoint e OneDrive)",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "No Word, o recurso Controlar Alterações grava as modificações já aceitas, de modo que o autor do documento não pode mais rejeitá-las.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. As alterações controladas ficam marcadas como sugestões e podem ser aceitas ou rejeitadas, uma a uma ou todas de uma vez. Fundamentação: Word: guia Revisão, Controlar Alterações.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "b00839ca8c598c73",
+   "materia": "Tecnologia da Informação e Dados",
+   "assunto": "MSOffice 365 (Word, Excel, PowerPoint e OneDrive)",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "fácil",
+   "enunciado": "O OneDrive permite restaurar uma versão anterior de um arquivo do Word nele armazenado.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. O histórico de versões do OneDrive permite ver e restaurar versões anteriores dos arquivos. Fundamentação: OneDrive: histórico de versões.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "591ea72224118f87",
+   "materia": "Tecnologia da Informação e Dados",
+   "assunto": "Redes de computadores",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "O protocolo DNS tem a função de atribuir automaticamente endereços IP aos computadores que se conectam a uma rede local.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. Quem distribui endereços IP automaticamente é o DHCP. O DNS traduz nomes de domínio em endereços IP. Fundamentação: Protocolos DNS e DHCP.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "882a2a19b811e344",
+   "materia": "Tecnologia da Informação e Dados",
+   "assunto": "Conceitos básicos, ferramentas, aplicativos e procedimentos de Internet e intranet",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "O uso do HTTPS cifra os dados trocados entre o navegador e o sítio, mas não garante, por si só, que o conteúdo do sítio seja legítimo.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. O HTTPS protege a comunicação em trânsito. Um sítio fraudulento também pode ter certificado e exibir o cadeado. Fundamentação: HTTPS (TLS): alcance da proteção.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "3fe2a0e3d2e37562",
+   "materia": "Tecnologia da Informação e Dados",
+   "assunto": "Ferramentas de comunicação e colaboração: correio eletrônico (webmail, cliente de e-mail), aplicativos de comunicação (Microsoft Teams, Google Meet)",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "fácil",
+   "enunciado": "Em uma mensagem de correio eletrônico, os endereços inseridos no campo Cco ficam visíveis para todos os destinatários incluídos nos campos Para e Cc.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. Cco é a cópia oculta: os demais destinatários não veem os endereços colocados nesse campo. Fundamentação: Correio eletrônico: campos Para, Cc e Cco.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "1f26e8c1af94e07d",
+   "materia": "Tecnologia da Informação e Dados",
+   "assunto": "Segurança da informação: procedimentos de cópia de segurança (backup), noções de vírus, worms e pragas virtuais",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "Diferentemente do vírus, o worm é capaz de se propagar pela rede sem precisar se anexar a um arquivo hospedeiro.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. O vírus depende de um arquivo ou programa hospedeiro e de sua execução. O worm é autônomo e se replica explorando a rede e vulnerabilidades. Fundamentação: Códigos maliciosos: vírus e worm.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "60b7f48a106853d3",
+   "materia": "Tecnologia da Informação e Dados",
+   "assunto": "Segurança da informação: procedimentos de cópia de segurança (backup), noções de vírus, worms e pragas virtuais",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "difícil",
+   "enunciado": "Na restauração baseada em backup diferencial, são necessários o último backup completo e todos os backups diferenciais feitos desde então.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. Cada backup diferencial contém tudo o que mudou desde o último completo. Bastam, portanto, o completo e o diferencial mais recente. O incremental é que exige toda a sequência. Fundamentação: Backup completo, diferencial e incremental.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "2cb02aa5bfeb682c",
+   "materia": "Tecnologia da Informação e Dados",
+   "assunto": "Programas de proteção (antivírus, firewall, antispyware)",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "O firewall pessoal substitui o antivírus, pois examina o conteúdo dos arquivos armazenados no disco em busca de códigos maliciosos.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. O firewall filtra o tráfego de rede segundo regras. Examinar arquivos em busca de código malicioso é tarefa do antivírus. Os dois se complementam. Fundamentação: Firewall e antivírus.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "98b6076e2c3e648d",
+   "materia": "Tecnologia da Informação e Dados",
+   "assunto": "IA generativa: conceitos, exemplos e casos de uso",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "Em modelos de linguagem, denomina-se alucinação a geração de conteúdo que parece plausível, mas é falso ou não tem apoio nos dados de origem.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. O modelo produz texto provável, e não necessariamente verdadeiro. Por isso, o resultado precisa ser conferido, sobretudo em citações e números. Fundamentação: IA generativa: limitações.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "1f07f67cb46d02c2",
+   "materia": "Tecnologia da Informação e Dados",
+   "assunto": "Engenharia de prompts",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "A técnica denominada few-shot prompting consiste em pedir a tarefa ao modelo sem fornecer nenhum exemplo.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. Sem exemplos, tem-se o zero-shot. No few-shot, o comando traz alguns exemplos do resultado esperado. Fundamentação: Engenharia de prompts: zero-shot e few-shot.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "e41e2d3a5708b77a",
+   "materia": "Tecnologia da Informação e Dados",
+   "assunto": "Tipos de gráficos (histograma, linha, barra, dispersão, box plot)",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "O box plot representa a mediana e os quartis de um conjunto de dados e permite identificar possíveis valores discrepantes.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. A caixa vai do primeiro ao terceiro quartil, com a mediana marcada dentro dela. Os pontos além dos limites indicam possíveis outliers. Fundamentação: Visualização de dados: box plot.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "c5ba475f9411e887",
+   "materia": "Tecnologia da Informação e Dados",
+   "assunto": "Princípios de visualização de dados",
+   "bloco": "Conhecimentos Básicos",
+   "cargos": null,
+   "dificuldade": "média",
+   "enunciado": "Em um gráfico de barras que compara quantidades, iniciar o eixo de valores em um número maior que zero é boa prática, pois torna as diferenças proporcionais aos dados.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. No gráfico de barras, o comprimento representa o valor. Cortar o eixo exagera as diferenças e distorce a proporção, por isso ele deve começar no zero. Fundamentação: Visualização de dados: integridade da escala.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "b1536c7d868b5654",
+   "materia": "Ciência Política",
+   "assunto": "Sistemas e formas de governo",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-1",
+    "cargo-2",
+    "cargo-3",
+    "cargo-10",
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "No parlamentarismo, as funções de chefe de Estado e de chefe de governo são reunidas na mesma pessoa, eleita para mandato fixo.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. Essa é a característica do presidencialismo. No parlamentarismo, as chefias são separadas, e o chefe de governo depende da confiança do parlamento. Fundamentação: Sistemas de governo: presidencialismo e parlamentarismo.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "4bf0ea3816c50f0a",
+   "materia": "Ciência Política",
+   "assunto": "Sistemas e formas de governo",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-1",
+    "cargo-2",
+    "cargo-3",
+    "cargo-10",
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "República e monarquia são formas de governo, ao passo que presidencialismo e parlamentarismo são sistemas de governo.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. A forma de governo trata de como se chega ao poder e por quanto tempo nele se permanece; o sistema trata da relação entre Executivo e Legislativo. Fundamentação: Classificação: forma e sistema de governo.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "47e64fc8e41ede74",
+   "materia": "Ciência Política",
+   "assunto": "Representação política",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-1",
+    "cargo-2",
+    "cargo-3",
+    "cargo-10",
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "Na concepção de mandato livre, defendida por Edmund Burke, o representante deve decidir segundo o próprio juízo sobre o interesse geral, e não como mero executor de instruções dos eleitores.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. No discurso aos eleitores de Bristol, de 1774, Burke sustenta que o parlamento é assembleia deliberativa de uma nação, e não congresso de embaixadores de interesses locais. Fundamentação: BURKE, E. Discurso aos eleitores de Bristol (1774).",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "decb8d73752a4c56",
+   "materia": "Ciência Política",
+   "assunto": "Sistemas eleitorais",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-1",
+    "cargo-2",
+    "cargo-3",
+    "cargo-10",
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "No Brasil, os deputados federais e os senadores são eleitos pelo sistema proporcional.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. Os deputados federais são eleitos pelo sistema proporcional; os senadores, pelo princípio majoritário. Fundamentação: Constituição Federal, arts. 45 e 46.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "a33be06ba9e109cf",
+   "materia": "Ciência Política",
+   "assunto": "Sistemas eleitorais",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-1",
+    "cargo-2",
+    "cargo-3",
+    "cargo-10",
+    "cargo-11"
+   ],
+   "dificuldade": "difícil",
+   "enunciado": "Em um sistema proporcional de lista aberta, como o adotado no Brasil para a Câmara dos Deputados, os votos nominais dados aos candidatos influenciam a ordem de preenchimento das cadeiras obtidas pelo partido.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. Primeiro se calculam as cadeiras de cada partido ou federação. Dentro delas, são chamados os candidatos mais votados, e não uma ordem definida antes pelo partido, como na lista fechada. Fundamentação: Sistema proporcional de lista aberta; Código Eleitoral, arts. 106 a 109.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "b9bd64697a60fe30",
+   "materia": "Ciência Política",
+   "assunto": "Teoria dos partidos políticos",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-1",
+    "cargo-2",
+    "cargo-3",
+    "cargo-10",
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "A chamada lei de ferro da oligarquia, formulada por Robert Michels, sustenta que as organizações, mesmo as de ideário democrático, tendem a ser dirigidas por uma minoria.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. Michels estudou partidos socialistas europeus e concluiu que a própria organização gera a dominação dos dirigentes sobre os filiados. Fundamentação: MICHELS, R. Sociologia dos partidos políticos (1911).",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "0fd752828912ae43",
+   "materia": "Ciência Política",
+   "assunto": "Teoria do Estado e formação dos Estados nacionais",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-1",
+    "cargo-2",
+    "cargo-3",
+    "cargo-10",
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "Para Thomas Hobbes, o estado de natureza é uma condição pacífica, regida pela razão, em que os indivíduos já desfrutam com segurança da propriedade.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. Hobbes descreve o estado de natureza como guerra de todos contra todos. A descrição com leis naturais e propriedade anterior ao Estado aproxima-se de John Locke. Fundamentação: HOBBES, T. Leviatã (1651); LOCKE, J. Segundo tratado sobre o governo civil.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "c298cfa937987bf4",
+   "materia": "Ciência Política",
+   "assunto": "História do voto e dos partidos no Brasil",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-1",
+    "cargo-2",
+    "cargo-3",
+    "cargo-10",
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "O Código Eleitoral de 1932 instituiu o voto secreto e o voto feminino e criou a Justiça Eleitoral no Brasil.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. O Decreto nº 21.076/1932 trouxe essas inovações depois da Revolução de 1930, em reação às fraudes da Primeira República. Fundamentação: Decreto nº 21.076, de 24 de fevereiro de 1932.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "5e0feddd9944ee29",
+   "materia": "Ciência Política",
+   "assunto": "História do voto e dos partidos no Brasil",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-1",
+    "cargo-2",
+    "cargo-3",
+    "cargo-10",
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "O Ato Institucional nº 2, de 1965, restabeleceu o pluripartidarismo no Brasil.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. O AI-2 extinguiu os partidos existentes e abriu caminho para o bipartidarismo (ARENA e MDB). O pluripartidarismo voltou com a reforma partidária de 1979. Fundamentação: Ato Institucional nº 2/1965, art. 18; Lei nº 6.767/1979.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "096da11fde1e9085",
+   "materia": "Ciência Política",
+   "assunto": "Política internacional contemporânea",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-1",
+    "cargo-2",
+    "cargo-3",
+    "cargo-10",
+    "cargo-11"
+   ],
+   "dificuldade": "difícil",
+   "enunciado": "No Conselho de Segurança da ONU, as decisões sobre questões de fundo exigem a unanimidade dos quinze membros.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. Exigem o voto afirmativo de nove membros, incluídos os votos de todos os permanentes, o que dá a estes o poder de veto. Fundamentação: Carta das Nações Unidas, art. 27, 3.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "cb6bd2723bf5b72f",
+   "materia": "Linguística",
+   "assunto": "Teoria do signo linguístico. Linguagem, língua e fala. Significante e significado; significação. Arbitrariedade e motivação; linearidade",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "Para Saussure, a arbitrariedade do signo significa que cada falante pode escolher livremente o significante que associará a um significado.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. Arbitrário quer dizer imotivado: não há laço natural entre significante e significado. O indivíduo não pode mudar o signo já estabelecido pela comunidade. Fundamentação: SAUSSURE, F. de. Curso de linguística geral.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "5af7f94ef2fa39a9",
+   "materia": "Linguística",
+   "assunto": "Denotação e conotação",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "fácil",
+   "enunciado": "Em “O orçamento do órgão sangrou durante todo o ano”, o emprego de “sangrou” ilustra o uso conotativo da linguagem.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. “Sangrou” está no lugar de perder recursos, sentido figurado. No sentido denotativo, seria perder sangue. Fundamentação: Denotação e conotação.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "4e9bf3d71c2a2555",
+   "materia": "Linguística",
+   "assunto": "Categorias semânticas: gênero, número, pessoa, tempo, modo, aspecto e papéis semânticos",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "difícil",
+   "enunciado": "Em “A porta abriu com o vento” e “O vento abriu a porta”, o termo “a porta” mantém o mesmo papel semântico, embora exerça funções sintáticas diferentes.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. Nas duas frases, “a porta” é a entidade afetada (paciente ou tema). Sintaticamente, é sujeito na primeira e objeto direto na segunda. Fundamentação: Papéis semânticos e funções sintáticas.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "f714d5795a99d6e6",
+   "materia": "Linguística",
+   "assunto": "Relações coesivas: referência, substituição, elipse, repetição",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "No trecho “O deputado apresentou duas emendas; o senador, três”, ocorre coesão por elipse da forma verbal e do substantivo.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. Ficam subentendidos “apresentou” e “emendas”: “o senador apresentou três emendas”. A vírgula marca a omissão do verbo. Fundamentação: Coesão por elipse (HALLIDAY e HASAN; KOCH).",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "30c4ad217ad8d0af",
+   "materia": "Linguística",
+   "assunto": "Palavras homônimas, parônimas e cognatas. Relações de sentido entre palavras: sinonímia, antonímia, hiperonímia, hiponímia, campo semântico",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "As palavras “ratificar” e “retificar” são sinônimas e podem ser empregadas uma pela outra em atas e discursos.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. São parônimas: “ratificar” é confirmar; “retificar” é corrigir. Fundamentação: Parônimos.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "5e4eeef0571720f8",
+   "materia": "Linguística",
+   "assunto": "Palavras homônimas, parônimas e cognatas. Relações de sentido entre palavras: sinonímia, antonímia, hiperonímia, hiponímia, campo semântico",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "Na relação entre “proposição” e “projeto de lei”, tal como empregadas no processo legislativo, a primeira palavra é hiperônimo da segunda.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. O hiperônimo tem sentido mais amplo. Proposição abrange projetos, emendas, indicações, requerimentos e outras espécies. Fundamentação: Hiperonímia e hiponímia.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "bf8442a8ae825a60",
+   "materia": "Linguística",
+   "assunto": "Conceitos de texto e discurso; dialogismo e polifonia; esferas sociais de comunicação",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "difícil",
+   "enunciado": "Para Bakhtin, o dialogismo restringe-se aos textos em forma de diálogo face a face, com alternância de interlocutores.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. O dialogismo é constitutivo de todo enunciado: qualquer texto responde a outros e antecipa respostas, mesmo que seja escrito por uma só pessoa. Fundamentação: BAKHTIN, M. Estética da criação verbal.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "2d891927ccea54a9",
+   "materia": "Linguística",
+   "assunto": "Situação de comunicação; enunciação e enunciado; a teoria da enunciação na produção do texto escrito",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "Segundo Benveniste, a enunciação é o ato individual de colocar a língua em funcionamento, e o enunciado é o produto desse ato.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. Benveniste define a enunciação como o pôr em funcionamento a língua por um ato individual de utilização, distinguindo o ato do texto que dele resulta. Fundamentação: BENVENISTE, É. Problemas de linguística geral II.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "6d2f655bda9deeb9",
+   "materia": "Linguística",
+   "assunto": "Gêneros do discurso e tipos textuais; aspectos de macro e microestrutura; construção composicional, conteúdo temático e estilo",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "Narração, descrição e argumentação são gêneros do discurso, ao passo que ata, discurso parlamentar e requerimento são tipos textuais.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. A classificação está invertida. Narração, descrição e argumentação são tipos textuais; ata, discurso parlamentar e requerimento são gêneros. Fundamentação: MARCUSCHI, L. A. Gêneros textuais: definição e funcionalidade.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "9ff1ca37ce6af76d",
+   "materia": "Linguística",
+   "assunto": "Intertextualidade; processos de retextualização; reescritura e paráfrase",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "A paráfrase reformula um texto com outras palavras, preservando as ideias essenciais do original.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. A paráfrase mantém o sentido e muda a forma. Ela difere da paródia, que altera a intenção do texto original, em geral com efeito crítico ou de humor. Fundamentação: Intertextualidade: paráfrase e paródia.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "adb12caf8d5ab888",
+   "materia": "Linguística",
+   "assunto": "Oralidade e escrita. Formalidade e informalidade. Normas linguísticas",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "difícil",
+   "enunciado": "Na perspectiva do contínuo entre oralidade e escrita, toda produção oral é informal e toda produção escrita é formal.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. Marcuschi propõe um contínuo de gêneros: há fala muito formal, como o discurso solene, e escrita informal, como a mensagem instantânea. Fundamentação: MARCUSCHI, L. A. Da fala para a escrita: atividades de retextualização.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "23e70545412112e0",
+   "materia": "Linguística",
+   "assunto": "Funções da linguagem",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "Na função conativa ou apelativa da linguagem, a mensagem centra-se no destinatário, o que favorece o emprego de imperativos e vocativos.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. No modelo de Jakobson, a função conativa volta-se ao destinatário. Exemplo: “Senhores deputados, votem sim!”. Fundamentação: JAKOBSON, R. Linguística e comunicação.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "cf75a926833c8bf8",
+   "materia": "Linguística",
+   "assunto": "Retórica e figuras de linguagem",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "Na frase “O Planalto enviou a proposta ao Congresso”, o emprego de “Planalto” constitui exemplo de metáfora.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. Há metonímia: o lugar designa a instituição que nele funciona, por relação de proximidade. A metáfora se baseia em semelhança. Fundamentação: Figuras de linguagem: metonímia e metáfora.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "f23f7531a11036df",
+   "materia": "Linguística",
+   "assunto": "Comunicações oficiais, introduções e fechos apropriados. Pronomes de Tratamento",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "Conforme o Manual de Redação da Presidência da República, o fecho “Atenciosamente” é empregado para autoridades de hierarquia superior à do remetente.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. “Respeitosamente” é usado para autoridades de hierarquia superior, inclusive o presidente da República. “Atenciosamente” é para autoridades de mesma hierarquia, de hierarquia inferior ou demais casos. Fundamentação: Manual de Redação da Presidência da República, 3ª edição, fechos para comunicações.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "71abd52039aa734c",
+   "materia": "Linguística",
+   "assunto": "Técnica Legislativa: Lei Complementar Federal nº 95/1998 e suas alterações (dispõe sobre a elaboração, a redação, a alteração e a consolidação das leis)",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "De acordo com a Lei Complementar nº 95/1998, os artigos desdobram-se em parágrafos ou em incisos; os parágrafos, em incisos; os incisos, em alíneas; e as alíneas, em itens.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. É a articulação da lei. Os incisos são indicados por algarismos romanos; as alíneas, por letras minúsculas; e os itens, por algarismos arábicos. Fundamentação: Lei Complementar nº 95/1998, art. 10, II e IV.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "a7ce509d2b5f247f",
+   "materia": "Linguística",
+   "assunto": "Técnica Legislativa: Lei Complementar Federal nº 95/1998 e suas alterações (dispõe sobre a elaboração, a redação, a alteração e a consolidação das leis)",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "difícil",
+   "enunciado": "Quando uma lei é alterada, o número de dispositivo revogado pode ser aproveitado por dispositivo novo, para evitar lacunas na numeração.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. É vedado aproveitar o número de dispositivo revogado. A lei alterada deve manter essa indicação, seguida da expressão “revogado”. Fundamentação: Lei Complementar nº 95/1998, art. 12, III, c.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "4c0b41bdacc04caf",
+   "materia": "Reconhecimento de Fala, Transcrição e Inteligência Artificial",
+   "assunto": "Reconhecimento automático de fala (ASR – Automatic Speech Recognition)",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "A taxa de erro de palavras (WER) de um sistema de reconhecimento de fala considera as substituições, as inserções e as supressões em relação a uma transcrição de referência.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. WER = (substituições + supressões + inserções) ÷ número de palavras da referência. Quanto menor, melhor. Fundamentação: Métrica WER (word error rate).",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "26f8492e26bf0434",
+   "materia": "Reconhecimento de Fala, Transcrição e Inteligência Artificial",
+   "assunto": "Reconhecimento automático de fala (ASR – Automatic Speech Recognition)",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "difícil",
+   "enunciado": "A taxa de erro de palavras (WER) nunca ultrapassa 100%, porque não é possível errar mais palavras do que as existentes na transcrição de referência.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. Como as inserções também contam como erro e o divisor é o número de palavras da referência, o WER pode passar de 100%. Fundamentação: Métrica WER (word error rate).",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "18bc0c6c90bdb2e7",
+   "materia": "Reconhecimento de Fala, Transcrição e Inteligência Artificial",
+   "assunto": "Diarização de falantes: identificação e separação de múltiplos oradores",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "A diarização de falantes converte a fala em texto, com correção automática de pontuação e de concordância.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. A diarização responde a “quem falou quando”: segmenta o áudio e agrupa os trechos por falante. Converter fala em texto é tarefa do reconhecimento de fala. Fundamentação: Diarização de falantes.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "650e254f34294f3e",
+   "materia": "Reconhecimento de Fala, Transcrição e Inteligência Artificial",
+   "assunto": "Modelos de fala end-to-end",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "difícil",
+   "enunciado": "Os modelos de reconhecimento de fala do tipo end-to-end mapeiam o áudio diretamente para o texto em uma única rede, sem exigir o treinamento separado de modelo acústico, dicionário de pronúncia e modelo de linguagem.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. Essa é a diferença em relação aos sistemas tradicionais, montados em módulos. Um modelo de linguagem externo ainda pode ser acrescentado, mas não é requisito. Fundamentação: ASR end-to-end (CTC, transdutores e codificador-decodificador com atenção).",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "6e6a6e73150405bd",
+   "materia": "Reconhecimento de Fala, Transcrição e Inteligência Artificial",
+   "assunto": "Ferramentas e APIs: Whisper (Open AI), Google Speech-to-text, Azure Speech, AWS Transcribe",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "O Whisper, da OpenAI, é um modelo multilíngue com código e pesos publicados, o que permite a sua execução em infraestrutura própria, sem o envio do áudio a serviço externo.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. A OpenAI publicou o código e os pesos do Whisper com licença aberta. Executá-lo localmente pode ajudar quando o áudio é sigiloso. Fundamentação: OpenAI, repositório e artigo do Whisper (2022).",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "5bd99527cb479f21",
+   "materia": "Reconhecimento de Fala, Transcrição e Inteligência Artificial",
+   "assunto": "Diferença entre transcrição automática, degravação e revisão humana",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "No fluxo de degravação assistida por IA do tipo human in the loop, a saída do sistema automático é publicada diretamente, e a intervenção humana ocorre apenas em caso de reclamação.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. No human in the loop, a pessoa participa do fluxo: revisa, corrige e valida o texto gerado antes da publicação. Fundamentação: Fluxo de degravação com participação humana.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "214e71714afa04df",
+   "materia": "Reconhecimento de Fala, Transcrição e Inteligência Artificial",
+   "assunto": "Vocabulário técnico parlamentar e vocabulário adaptado (language model adaptation)",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "Fornecer ao sistema de reconhecimento de fala uma lista com nomes de parlamentares e siglas de comissões tende a reduzir os erros de transcrição desses termos.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. Nomes próprios e siglas são pouco frequentes nos dados de treinamento. A adaptação de vocabulário aumenta a chance de o sistema reconhecê-los. Fundamentação: Adaptação de vocabulário e de modelo de linguagem em ASR.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "2794638d66847612",
+   "materia": "Reconhecimento de Fala, Transcrição e Inteligência Artificial",
+   "assunto": "Controle de qualidade: revisão em dupla, auditorias de amostras, SLA",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "O acordo de nível de serviço (SLA) de uma atividade de transcrição é a técnica estatística usada para escolher a amostra de áudios que será auditada.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. O SLA é o acordo que define níveis esperados do serviço, como prazo de entrega e taxa máxima de erro. Escolher amostra é tarefa da auditoria por amostragem. Fundamentação: Controle de qualidade: SLA e amostragem.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "16dfaaa28297db0e",
+   "materia": "Reconhecimento de Fala, Transcrição e Inteligência Artificial",
+   "assunto": "Sistemas de busca semântica em acervos parlamentares",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "Em um sistema de busca semântica baseado em vetores (embeddings), uma consulta por “merenda escolar” pode recuperar discursos que tratem de “alimentação de estudantes”, ainda que não contenham as palavras da consulta.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. A busca semântica compara a proximidade de sentido entre vetores, e não apenas a coincidência exata de palavras, como faz a busca lexical. Fundamentação: Busca semântica e embeddings.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "226a18f39e087ca9",
+   "materia": "Reconhecimento de Fala, Transcrição e Inteligência Artificial",
+   "assunto": "LGPD e proteção de dados em sistemas de transcrição e IA",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "A voz usada para identificar de forma inequívoca um orador, por meio de biometria, constitui dado pessoal sensível nos termos da Lei Geral de Proteção de Dados Pessoais.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. O dado biométrico vinculado a pessoa natural está no rol de dados sensíveis, que têm hipóteses de tratamento mais restritas. Fundamentação: Lei nº 13.709/2018, arts. 5º, II, e 11.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "d8274274ae093cd8",
+   "materia": "Reconhecimento de Fala, Transcrição e Inteligência Artificial",
+   "assunto": "LGPD e proteção de dados em sistemas de transcrição e IA",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "difícil",
+   "enunciado": "Empresa contratada pela administração para transcrever áudios, que trata os dados pessoais segundo as instruções do órgão contratante, atua como controladora desses dados.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. Quem decide sobre o tratamento é o controlador, no caso, o contratante. A empresa que trata os dados em nome dele é operadora. Fundamentação: Lei nº 13.709/2018, art. 5º, VI e VII.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "f91e02b143946eee",
+   "materia": "Processo Legislativo e Regimento Interno da Câmara dos Deputados, Regimento Comum do Congresso Nacional",
+   "assunto": "Comissões, pareceres, deliberação, votação, sanção e veto",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "O presidente da República pode vetar apenas uma palavra ou expressão de um artigo, desde que justifique o veto por inconstitucionalidade.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. O veto parcial só pode abranger texto integral de artigo, de parágrafo, de inciso ou de alínea. Fundamentação: Constituição Federal, art. 66, § 2º.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "778d51f4535a1333",
+   "materia": "Processo Legislativo e Regimento Interno da Câmara dos Deputados, Regimento Comum do Congresso Nacional",
+   "assunto": "Comissões, pareceres, deliberação, votação, sanção e veto",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "Se o veto não for mantido, o projeto será enviado ao presidente da República para promulgação; se este não promulgar a lei em quarenta e oito horas, caberá ao presidente do Senado Federal fazê-lo.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. Se o presidente do Senado também não promulgar em igual prazo, a tarefa cabe ao vice-presidente do Senado. Fundamentação: Constituição Federal, art. 66, §§ 5º e 7º.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "fb7a7ea3a85be9cb",
+   "materia": "Processo Legislativo e Regimento Interno da Câmara dos Deputados, Regimento Comum do Congresso Nacional",
+   "assunto": "Medida provisória",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "difícil",
+   "enunciado": "Aprovado projeto de lei de conversão que altere o texto original de medida provisória, esta perde imediatamente a vigência, e seus efeitos ficam suspensos até a sanção ou o veto.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. Nessa situação, a medida provisória mantém-se integralmente em vigor até que o projeto de lei de conversão seja sancionado ou vetado. Fundamentação: Constituição Federal, art. 62, § 12.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "894130254ca81af5",
+   "materia": "Processo Legislativo e Regimento Interno da Câmara dos Deputados, Regimento Comum do Congresso Nacional",
+   "assunto": "Medida provisória",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "Medida provisória rejeitada ou que tenha perdido a eficácia por decurso de prazo não pode ser reeditada na mesma sessão legislativa.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. A vedação vale para a mesma sessão legislativa, isto é, para o período anual de trabalhos do Congresso Nacional. Fundamentação: Constituição Federal, art. 62, § 10.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "9c0a14ef274cdac7",
+   "materia": "Processo Legislativo e Regimento Interno da Câmara dos Deputados, Regimento Comum do Congresso Nacional",
+   "assunto": "Projeto de lei ordinária, complementar e delegada",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "A delegação ao presidente da República para elaborar lei delegada é formalizada por decreto legislativo do Congresso Nacional.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. A delegação tem a forma de resolução do Congresso Nacional, que especifica o seu conteúdo e os termos do seu exercício. Fundamentação: Constituição Federal, art. 68, § 2º.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "9902525ae7a16676",
+   "materia": "Processo Legislativo e Regimento Interno da Câmara dos Deputados, Regimento Comum do Congresso Nacional",
+   "assunto": "Proposta de Emenda à Constituição (PEC)",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "A emenda à Constituição não é submetida a sanção ou veto do presidente da República e é promulgada pelas Mesas da Câmara dos Deputados e do Senado Federal.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. Aprovada em dois turnos em cada Casa, por três quintos dos votos dos respectivos membros, a emenda é promulgada pelas duas Mesas, com o respectivo número de ordem. Fundamentação: Constituição Federal, art. 60, §§ 2º e 3º.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "997b713a3c8fbfb2",
+   "materia": "Processo Legislativo e Regimento Interno da Câmara dos Deputados, Regimento Comum do Congresso Nacional",
+   "assunto": "Iniciativa Legislativa: Presidência da República, Congresso Nacional, tribunais e cidadãos",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "Lei que disponha sobre o regime jurídico dos servidores públicos da União pode ter origem em projeto de qualquer deputado federal.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. A matéria é de iniciativa privativa do presidente da República. Projeto de origem parlamentar teria vício de iniciativa. Fundamentação: Constituição Federal, art. 61, § 1º, II, c.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "98b9d57793c38caf",
+   "materia": "Processo Legislativo e Regimento Interno da Câmara dos Deputados, Regimento Comum do Congresso Nacional",
+   "assunto": "Tipos de procedimento, ordinário, abreviado, sumário, sumaríssimo, especial e concentrado; Etapas e noções básicas",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "No procedimento sumário, decorrente de pedido de urgência do presidente da República para projeto de sua iniciativa, a Câmara dos Deputados e o Senado Federal têm, cada qual sucessivamente, até quarenta e cinco dias para se manifestar, sob pena de sobrestamento das demais deliberações legislativas da respectiva Casa, com exceção das que tenham prazo constitucional determinado.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. É a chamada urgência constitucional. Os prazos não correm nos períodos de recesso nem se aplicam aos projetos de código. Fundamentação: Constituição Federal, art. 64, §§ 1º, 2º e 4º.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "c395d05f4a128731",
+   "materia": "Processo Legislativo e Regimento Interno da Câmara dos Deputados, Regimento Comum do Congresso Nacional",
+   "assunto": "Resolução nº 17/1989 da Câmara dos Deputados e suas alterações (arts. 25 a 64; arts. 95 a 200)",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "difícil",
+   "enunciado": "Conforme o Regimento Interno da Câmara dos Deputados, o recurso contra a apreciação conclusiva de um projeto pelas comissões exige a assinatura de um terço dos membros da Casa.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. O recurso exige, no mínimo, um décimo dos membros da Casa, o que corresponde a cinquenta e dois deputados, e deve ser apresentado em cinco sessões. Fundamentação: Regimento Interno da Câmara dos Deputados (Resolução nº 17/1989), arts. 58 e 132, § 2º; Constituição Federal, art. 58, § 2º, I.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "efc01347ae232530",
+   "materia": "Processo Legislativo e Regimento Interno da Câmara dos Deputados, Regimento Comum do Congresso Nacional",
+   "assunto": "Resolução nº 17/1989 da Câmara dos Deputados e suas alterações (arts. 25 a 64; arts. 95 a 200)",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "difícil",
+   "enunciado": "A chamada urgência urgentíssima permite incluir proposição sobre matéria de relevante e inadiável interesse nacional automaticamente na Ordem do Dia para discussão e votação imediata, desde que o requerimento, subscrito pela maioria absoluta dos deputados ou por líderes que representem esse número, seja aprovado também por maioria absoluta.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. A regra exige maioria absoluta nos dois momentos: na apresentação do requerimento, diretamente ou por meio dos líderes, e na sua aprovação. Fundamentação: Regimento Interno da Câmara dos Deputados (Resolução nº 17/1989), art. 155.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "840101200dcdb58e",
+   "materia": "Processo Legislativo e Regimento Interno da Câmara dos Deputados, Regimento Comum do Congresso Nacional",
+   "assunto": "Resolução nº 17/1989 da Câmara dos Deputados e suas alterações (arts. 25 a 64; arts. 95 a 200)",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "As subcomissões das comissões permanentes da Câmara dos Deputados têm poder decisório e podem aprovar projetos de lei em substituição ao plenário da comissão.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. As subcomissões não têm poder decisório. A matéria nelas apreciada conclui-se por relatório, sujeito à deliberação do plenário da comissão. Fundamentação: Regimento Interno da Câmara dos Deputados (Resolução nº 17/1989), arts. 29 e 31.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "021f6dc17f6b6414",
+   "materia": "Processo Legislativo e Regimento Interno da Câmara dos Deputados, Regimento Comum do Congresso Nacional",
+   "assunto": "Resolução nº 1/1970 – CN e suas alterações (arts. 1º a 71)",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "Nas sessões conjuntas do Congresso Nacional, os votos da Câmara dos Deputados e do Senado Federal são computados separadamente, e o voto contrário de uma das Casas importa a rejeição da matéria.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. Embora reunidas na mesma sessão, as Casas deliberam de forma separada, e a aprovação depende das duas. Fundamentação: Regimento Comum do Congresso Nacional (Resolução nº 1/1970-CN), art. 43.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "8806f1d137550b78",
+   "materia": "Processo Legislativo e Regimento Interno da Câmara dos Deputados, Regimento Comum do Congresso Nacional",
+   "assunto": "Resolução nº 1/1970 – CN e suas alterações (arts. 1º a 71)",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "difícil",
+   "enunciado": "A comissão parlamentar mista de inquérito requerida por um terço dos deputados e um terço dos senadores depende, para ser criada, de aprovação da maioria absoluta do Congresso Nacional.",
+   "alternativas": null,
+   "gabarito": "E",
+   "comentario": "Errado. Com o apoio de um terço dos membros de cada Casa, a criação é automática, em sessão conjunta, sem votação. É garantia da minoria parlamentar. Fundamentação: Regimento Comum do Congresso Nacional (Resolução nº 1/1970-CN), art. 21; Constituição Federal, art. 58, § 3º.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  },
+  {
+   "uid": "e9b58e7ce961a376",
+   "materia": "Processo Legislativo e Regimento Interno da Câmara dos Deputados, Regimento Comum do Congresso Nacional",
+   "assunto": "Resolução nº 1/1970 – CN e suas alterações (arts. 1º a 71)",
+   "bloco": "Conhecimentos Específicos",
+   "cargos": [
+    "cargo-11"
+   ],
+   "dificuldade": "média",
+   "enunciado": "As sessões conjuntas do Congresso Nacional realizam-se no Plenário da Câmara dos Deputados, salvo escolha prévia de outro local devidamente anunciado.",
+   "alternativas": null,
+   "gabarito": "C",
+   "comentario": "Certo. É a regra do Regimento Comum, ainda que a direção dos trabalhos caiba à Mesa do Congresso Nacional, presidida pelo presidente do Senado Federal. Fundamentação: Regimento Comum do Congresso Nacional (Resolução nº 1/1970-CN), art. 3º.",
+   "fonte": "Inédita EstudaAí – Câmara dos Deputados, lote 1, 01/2027"
+  }
+ ]
+}
