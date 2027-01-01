@@ -77,6 +77,20 @@ p { margin: 0 0 0.6rem; }
   padding: 7px 14px; min-height: 40px;
 }
 .nav button[aria-current='true'] { background: var(--pri); color: var(--pri-txt); border-color: var(--pri); font-weight: 600; }
+.nav .mais { display: none; }
+/* celular: uma linha com os principais; o resto abre em "Mais" (MenuPrincipal.jsx) */
+@media (max-width: 640px) {
+  .nav.com-mais { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .nav.com-mais button {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    border-radius: 12px; padding: 4px 2px; min-height: 48px; font-size: 0.72rem; line-height: 1.15; text-align: center;
+  }
+  .nav.com-mais .sempre, .nav.com-mais .mais { order: 0; }
+  .nav.com-mais .extra { display: none; order: 1; }
+  .nav.com-mais .mais { display: flex; }
+  .nav.com-mais.aberto .extra { display: flex; }
+  .nav.com-mais .sempre { overflow: hidden; }
+}
 
 .card { background: var(--card); border: 1px solid var(--borda); border-radius: var(--raio); padding: 16px; box-shadow: var(--sombra); margin-bottom: 14px; }
 .grade { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }

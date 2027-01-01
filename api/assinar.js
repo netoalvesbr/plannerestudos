@@ -56,6 +56,24 @@ async function guardarCheckout(userId, checkoutId) {
   });
 }
 
+// Já existe uma assinatura cobrando esta pessoa? Evita pagar duas vezes por clicar de novo.
+// Se não der para conferir, segue: ninguém fica sem conseguir assinar por causa disso.
+async function jaAssina(userId) {
+  try {
+    const r = await fetch(`${env('SUPABASE_URL')}/rest/v1/assinaturas?user_id=eq.${userId}&select=assinatura_id`, {
+      headers: { apikey: env('SUPABASE_SERVICE_ROLE_KEY'), Authorization: `Bearer ${env('SUPABASE_SERVICE_ROLE_KEY')}` },
+    });
+    const id = r.ok ? (await r.json())[0]?.assinatura_id : null;
+    if (!/^sub_\w+$/.test(id || '')) return false;
+    const a = await fetch(`${baseAsaas()}/v3/subscriptions/${id}`, { headers: { accept: 'application/json', access_token: env('ASAAS_API_KEY') } });
+    if (!a.ok) return false;
+    const dados = await a.json();
+    return dados.status === 'ACTIVE' && !dados.deleted;
+  } catch {
+    return false;
+  }
+}
+
 // O Asaas espera a data no formato "AAAA-MM-DD HH:MM:SS".
 function quando(data) {
   const d = new Date(data);
@@ -77,6 +95,10 @@ export default async function handler(req, res) {
 
   const usuario = await usuarioDoToken(token);
   if (!usuario) return res.status(401).json({ erro: 'Sessão expirada. Entre de novo e tente outra vez.' });
+
+  if (await jaAssina(usuario.id)) {
+    return res.status(409).json({ erro: 'Você já tem uma assinatura ativa, então não abrimos outra cobrança. Se o acesso não foi liberado, fale com o suporte.' });
+  }
 
   const origem = String(req.headers.origin || '').startsWith('http') ? req.headers.origin : SITE;
 

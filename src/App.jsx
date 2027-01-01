@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { getConcurso, registrarConcursos, TODOS } from './data/concursos.js';
 import InstalarApp from './components/InstalarApp.jsx';
 import { POR_UID, questoesDo, registrarQuestoesRemotas } from './lib/dados.js';
@@ -11,6 +11,7 @@ import Questoes from './components/Questoes.jsx';
 import ErroTela from './components/ErroTela.jsx';
 import NovaVersao from './components/NovaVersao.jsx';
 import * as store from './lib/store.js';
+import { mesclar } from './lib/sincronia.js';
 import { EscolhaArea, EscolhaCargo, EscolhaFase, Ficha, Login, MeusConcursos, NovaSenha } from './components/Concursos.jsx';
 import Questao, { Conclusao } from './components/Questao.jsx';
 import Painel from './components/Painel.jsx';
@@ -19,6 +20,7 @@ import EstudarAgora from './components/EstudarAgora.jsx';
 import { useAgendaDeAvisos } from './components/Lembretes.jsx';
 import { depoisDaTentativa } from './lib/refazer.js';
 import Opinioes from './components/Opinioes.jsx';
+import MenuPrincipal from './components/MenuPrincipal.jsx';
 import Rodape from './components/Rodape.jsx';
 import Planos, { AvisoPlano } from './components/Planos.jsx';
 import { lerPlano } from './lib/plano.js';
@@ -108,8 +110,26 @@ export default function App() {
     setBancoVersao((v) => v + 1);
   }, []);
 
+  // Toda mudança nas preferências é salva aqui, depois de aparecer na tela. O que veio da conta não volta para ela.
+  const daConta = useRef(prefsSalvas);
+  const aberta = useRef(false); // enquanto a conta abre, quem põe as preferências na tela é "iniciar"
+  const receber = useCallback((origem, novas) => {
+    if (!aberta.current) return;
+    setPrefsState((p) => {
+      if (p === origem) { daConta.current = novas; return novas; }
+      return mesclar(origem, p, novas); // mudou algo na tela enquanto a conta respondia: junta
+    });
+  }, []);
+  useLayoutEffect(() => {
+    if (prefsSalvas === daConta.current) return;
+    daConta.current = prefsSalvas;
+    store.salvarPrefs(prefsSalvas).then((ok) => store.getModo() === 'claude' && !ok && setSomenteLocal(true));
+  }, [prefsSalvas]);
+  useEffect(() => store.ouvirSincronia({ aoReceber: receber, aoMudarEstado: (ok) => setSomenteLocal(!ok) }), [receber]);
+
   const iniciar = useCallback(async () => {
     setCarregando(true);
+    aberta.current = false;
     const u = await store.obterUsuario();
     setUsuario(u);
     if (u) {
@@ -120,7 +140,9 @@ export default function App() {
       }
       const d = await store.carregarDados();
       setRespostas(d.respostas);
+      daConta.current = d.prefs;
       setPrefsState(d.prefs);
+      aberta.current = true;
       setSomenteLocal(d.somenteLocal);
       // Se a consulta do plano falhar, meuPlano() devolve ativo: true de propósito:
       // uma falha de rede ou um banco sem a função nova não pode trancar ninguém
@@ -138,20 +160,21 @@ export default function App() {
 
   // estudou no celular e voltou ao computador (ou o contrário): ao voltar para a aba, busca o que mudou na conta
   useEffect(() => {
-    if (!usuario || store.getModo() !== 'conta' || somenteLocal) return undefined; // com algo ainda não salvo na conta, não troca nada
+    if (!usuario || store.getModo() !== 'conta') return undefined;
     let saiu = 0;
     const aoMudar = async () => {
       if (document.visibilityState === 'hidden') { saiu = Date.now(); return; }
       if (!saiu || Date.now() - saiu < 60000) return;
       saiu = 0;
-      const d = await store.carregarDados();
+      const desde = Date.now();
+      const d = await store.carregarDados(); // as preferências chegam por "receber"
       if (d.somenteLocal) return; // sem conexão: mantém o que está na tela
-      setRespostas(d.respostas);
-      setPrefsState(d.prefs);
+      // respondeu alguma enquanto buscava: continua valendo
+      setRespostas((r) => ({ ...d.respostas, ...Object.fromEntries(Object.entries(r).filter(([u, v]) => v[2] >= desde && !d.respostas[u])) }));
     };
     document.addEventListener('visibilitychange', aoMudar);
     return () => document.removeEventListener('visibilitychange', aoMudar);
-  }, [usuario, somenteLocal]);
+  }, [usuario]);
 
   // tocou em um lembrete com o site já aberto
   useEffect(() => {
@@ -183,11 +206,7 @@ export default function App() {
   }, [tema]);
 
   const setPrefs = useCallback((parcial) => {
-    setPrefsState((p) => {
-      const n = { ...p, ...parcial };
-      store.salvarPrefs(n).then((ok) => store.getModo() !== 'local' && !ok && setSomenteLocal(true));
-      return n;
-    });
+    setPrefsState((p) => ({ ...p, ...parcial }));
   }, []);
   // tempo estudado com o cronômetro: { 'AAAA-MM-DD': { matéria: segundos } }
   const registrarTempo = useCallback((disc, seg) => {
@@ -195,9 +214,7 @@ export default function App() {
       const d = new Date().toLocaleDateString('sv-SE');
       const t = { ...(p.tempos || {}) };
       t[d] = { ...(t[d] || {}), [disc]: (t[d]?.[disc] || 0) + seg };
-      const n = { ...p, tempos: t };
-      store.salvarPrefs(n);
-      return n;
+      return { ...p, tempos: t };
     });
   }, []);
   // registros salvos pelo botão "Salvar registro" do cronômetro: { 'AAAA-MM-DD': [{ materia, tema, seg, hora }] } (guarda 90 dias)
@@ -240,9 +257,7 @@ export default function App() {
       const limite = new Date(Date.now() - 90 * 86400000).toLocaleDateString('sv-SE');
       const todos = Object.fromEntries(Object.entries(p.sessoesEstudo || {}).filter(([dia]) => dia >= limite));
       todos[d] = [...(todos[d] || []), r];
-      const n = { ...p, sessoesEstudo: todos, ...(cronogramasAtualizados ? { cronogramas: cronogramasAtualizados } : {}) };
-      store.salvarPrefs(n);
-      return n;
+      return { ...p, sessoesEstudo: todos, ...(cronogramasAtualizados ? { cronogramas: cronogramasAtualizados } : {}) };
     });
     return resultadoBaixa;
   }, [prefs]);
@@ -308,9 +323,7 @@ export default function App() {
     setPrefsState((p) => {
       const reg = depoisDaTentativa(respostas[uid], p.refazer?.[uid], acertou);
       if (!reg) return p;
-      const n = { ...p, refazer: { ...(p.refazer || {}), [uid]: reg } };
-      store.salvarPrefs(n).then((ok) => store.getModo() !== 'local' && !ok && setSomenteLocal(true));
-      return n;
+      return { ...p, refazer: { ...(p.refazer || {}), [uid]: reg } };
     });
   }
 
@@ -594,6 +607,33 @@ export default function App() {
   const naInicio = tela.nome === 'dashboard' || tela.nome === 'questoes';
   const naQuestoes = tela.nome === 'questoes';
   const seguindo = (prefs.seguindo || []).filter(getConcurso);
+  const oab = [
+    { id: 'oab2', icone: '⚖️', nome: '2ª fase OAB', ativo: tela.nome === 'oab2' },
+    { id: 'oab1', icone: '📘', nome: '1ª fase OAB', nota: '(em breve)', ativo: tela.nome === 'oab1' },
+  ];
+  const itensMenu = concurso
+    ? [
+        { id: 'dashboard', icone: '🏠', nome: 'Início', sempre: true, ativo: ['dashboard', 'revisao', 'estudar-agora'].includes(tela.nome) },
+        { id: 'questoes', icone: '📝', nome: 'Questões', sempre: true, ativo: naQuestoes },
+        { id: 'cronograma', icone: '📆', nome: 'Cronograma', sempre: true, ativo: tela.nome === 'cronograma' },
+        { id: 'calendario', icone: '📅', nome: 'Calendário', ativo: tela.nome === 'calendario' },
+        { id: 'conteudo', icone: '📋', nome: 'Conteúdo', ativo: tela.nome === 'conteudo' },
+        { id: 'painel', icone: '📊', nome: 'Painel', ativo: tela.nome === 'painel' },
+        { id: 'mapas', icone: '📖', nome: 'Estudar', sempre: true, ativo: tela.nome.startsWith('mapa') },
+        { id: 'biblioteca', icone: '📚', nome: 'Biblioteca', ativo: tela.nome === 'biblioteca' },
+        { id: 'concursos', icone: '🏆', nome: 'Concursos', ativo: tela.nome === 'concursos' || tela.nome === 'ficha' },
+        ...oab,
+      ]
+    : [
+        ...(arquivados.length
+          ? [
+              { id: 'calendario', icone: '📅', nome: 'Calendário', ativo: tela.nome === 'calendario' },
+              { id: 'biblioteca', icone: '📚', nome: 'Biblioteca', ativo: tela.nome === 'biblioteca' },
+            ]
+          : []),
+        { id: 'concursos', icone: '🏆', nome: 'Concursos', ativo: !['calendario', 'biblioteca', 'oab2', 'oab1', 'planos'].includes(tela.nome) },
+        ...oab,
+      ].map((i) => ({ ...i, sempre: true }));
 
   return (
     <div className="app">
@@ -617,43 +657,21 @@ export default function App() {
             </button>
             {store.getModo() !== 'claude' && <button className="btn peq" onClick={() => store.sair().then(iniciar)}>Sair</button>}
           </div>
-          {concurso && (
-            <nav className="nav" aria-label="Principal">
-              <button aria-current={['dashboard', 'revisao', 'estudar-agora'].includes(tela.nome)} onClick={() => ir('dashboard')}>🏠 Início</button>
-              <button aria-current={naQuestoes} onClick={() => ir('questoes')}>📝 Questões</button>
-              <button aria-current={tela.nome === 'cronograma'} onClick={() => ir('cronograma')}>📆 Cronograma</button>
-              <button aria-current={tela.nome === 'calendario'} onClick={() => ir('calendario')}>📅 Calendário</button>
-              <button aria-current={tela.nome === 'conteudo'} onClick={() => ir('conteudo')}>📋 Conteúdo</button>
-              <button aria-current={tela.nome === 'painel'} onClick={() => ir('painel')}>📊 Painel</button>
-              <button aria-current={tela.nome.startsWith('mapa')} onClick={() => ir('mapas')}>📖 Estudar</button>
-              <button aria-current={tela.nome === 'biblioteca'} onClick={() => ir('biblioteca')}>📚 Biblioteca</button>
-              <button aria-current={tela.nome === 'concursos' || tela.nome === 'ficha'} onClick={() => ir('concursos')}>🏆 Concursos</button>
-              <button aria-current={tela.nome === 'oab2'} onClick={() => ir('oab2')}>⚖️ 2ª fase OAB</button>
-              <button aria-current={tela.nome === 'oab1'} onClick={() => ir('oab1')}>📘 1ª fase OAB <small>(em breve)</small></button>
-            </nav>
-          )}
-          {!concurso && (
-            <nav className="nav" aria-label="Principal">
-              {arquivados.length > 0 && <button aria-current={tela.nome === 'calendario'} onClick={() => ir('calendario')}>📅 Calendário</button>}
-              {arquivados.length > 0 && <button aria-current={tela.nome === 'biblioteca'} onClick={() => ir('biblioteca')}>📚 Biblioteca</button>}
-              <button aria-current={!['calendario', 'biblioteca', 'oab2', 'oab1', 'planos'].includes(tela.nome)} onClick={() => ir('concursos')}>🏆 Concursos</button>
-              <button aria-current={tela.nome === 'oab2'} onClick={() => ir('oab2')}>⚖️ 2ª fase OAB</button>
-              <button aria-current={tela.nome === 'oab1'} onClick={() => ir('oab1')}>📘 1ª fase OAB <small>(em breve)</small></button>
-            </nav>
-          )}
+          <MenuPrincipal ir={ir} itens={itensMenu} />
         </header>
       )}
       <NovaVersao />
       {!semTopo && tela.nome !== 'planos' && <AvisoPlano acesso={acesso} plano={plano} naInicial={['dashboard', 'concursos'].includes(tela.nome)} aoVerPlanos={() => verPlanos()} />}
       {!semTopo && ['dashboard', 'concursos'].includes(tela.nome) && <InstalarApp faixa className="btn pri peq" />}
-      {somenteLocal && !semTopo && naInicio && <p className="aviso">Respostas salvas apenas neste aparelho.</p>}
+      {somenteLocal && store.getModo() !== 'conta' && !semTopo && naInicio && <p className="aviso">Respostas salvas apenas neste aparelho.</p>}
+      {somenteLocal && store.getModo() === 'conta' && <p className="aviso" role="status">⚠️ Sem conexão com a sua conta. O que você fizer agora fica guardado neste aparelho e sobe sozinho quando a conexão voltar. Não limpe os dados do navegador antes disso.</p>}
       {avisoBanco && !semTopo && <p className="aviso">{avisoBanco}</p>}
       {tela.nome === 'questoes' && tela.msg && <p className="aviso" role="status" style={{ background: 'var(--ok-bg)', color: 'var(--ok)' }}>{tela.msg}</p>}
       {!semTopo && bancoOk && (['dashboard', 'concursos'].includes(tela.nome) || (tela.nome === 'cronograma' && !tela.abrir)) && <AvisoArquivar ctx={ctx} />}
       <main><ErroTela chave={tela.nome} aoSair={() => setTela({ nome: 'concursos' })}>{conteudo}</ErroTela></main>
       {!semTopo && <Cronometro materias={materiasCrono} cronogramas={cronogramasParaCrono} hojeSeg={hojeSeg} registrosHoje={prefs.tempos?.[new Date().toLocaleDateString('sv-SE')] || {}} sessoesHoje={prefs.sessoesEstudo?.[new Date().toLocaleDateString('sv-SE')] || []} aoRegistrar={registrarTempo} aoSalvarSessao={registrarSessao} />}
       {!semTopo && <Rodape ir={(n) => setTela({ nome: n })} compacto={tela.nome !== 'dashboard'} />}
-      <LeituraFlutuante aoAbrirTela={() => setTela({ nome: 'estudar', aba: 'voz' })} />
+      <LeituraFlutuante aoAbrirTela={() => { setPrefs({ estudarAba: 'voz' }); setTela({ nome: 'mapas' }); }} />
       {concurso && !precisaCargo && !precisaFase && <MenuDesempenho questoes={questoes} respostas={respostas} aoAbrirPainel={() => ir('painel')} />}
     </div>
   );
