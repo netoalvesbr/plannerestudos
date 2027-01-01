@@ -5,11 +5,12 @@ import { excluirEstudo, lerEstudo, listarEstudos, salvarEstudo } from '../lib/re
 import { temVoz } from '../lib/ouvir.js';
 import { imprimir, escapar } from '../lib/materiais.js';
 import OuvirAula from './OuvirAula.jsx';
-import exemploPenal from '../data/estudos/lei-penal-no-tempo.js';
+import { AULAS_BASE } from '../data/estudos/index.js';
 
 // 📘 PDF interativo: texto de estudo por tópico, com caixas de lei seca, doutrina,
 // jurisprudência, caso concreto, pegadinhas e perguntas de fixação.
-export const AULAS_BASE = [exemploPenal];
+// aula da plataforma (arquivo do site) ou criada por alguém (banco)
+export const abrirAula = (e) => (e.conteudo ? Promise.resolve(e) : e.carregar ? e.carregar().then((m) => m.default) : lerEstudo(e.id));
 const combina = (a, b) => {
   const x = norm(a);
   const y = norm(b);
@@ -75,7 +76,7 @@ export default function PdfInterativo({ ctx }) {
   const extras = prontos.filter((e) => !topicos.some((t) => norm(t) === norm(e.topico)));
   const abrir = async (e) => {
     try {
-      setAberto(e.conteudo ? e : await lerEstudo(e.id));
+      setAberto(await abrirAula(e));
     } catch (er) {
       setErro(er.message);
     }

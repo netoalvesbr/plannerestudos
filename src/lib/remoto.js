@@ -105,7 +105,10 @@ export const questaoDoBanco = (r) => ({
 // ---------- bancos de questões prontos da plataforma ----------
 // Lotes inéditos publicados com o site (public/dados), gerados em ferramentas/. Só são baixados por quem
 // acompanha o concurso correspondente. Para publicar outro lote, basta acrescentar o arquivo à lista.
-const LOTES = [{ concurso: /receita federal/i, arquivos: ['/dados/questoes-rfb-1.json'] }];
+const LOTES = [
+  { concurso: /receita federal/i, arquivos: ['/dados/questoes-rfb-1.json'] },
+  { concurso: /c[âa]mara dos deputados/i, arquivos: ['/dados/questoes-camara-1.json'] },
+];
 async function questoesDosLotes(concursos) {
   const out = [];
   for (const l of LOTES) {

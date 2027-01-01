@@ -6,14 +6,14 @@
 - `pedExtra`: artigos dos pedidos deste caso que não estão no catálogo;
 - `anexoFund`: artigos citados no tópico dos fundamentos (DOS FUNDAMENTOS JURÍDICOS, DOS PRECEITOS
   FUNDAMENTAIS, DAS RAZÕES PARA A REFORMA; grifar de amarelo).
-Lê só o texto correto de cada tópico (steps[].ok) de public/dados/oab2fase-treinos.json.
+Lê só o texto correto de cada tópico (steps[].ok) de conteudo/oab2fase-treinos.json.
 Rode de novo sempre que mudar o texto de um desses tópicos:
     python3 ferramentas/oab2_artigos_grifos.py [--ver]
 """
 import json, re, sys
 from pathlib import Path
 
-ARQ = Path(__file__).resolve().parent.parent / 'public/dados/oab2fase-treinos.json'
+ARQ = Path(__file__).resolve().parent.parent / 'conteudo/oab2fase-treinos.json'
 NUM = r'\d+º?(?:-[A-Z])?'
 ROM = r'[IVXLC]+'
 DET = (r'(?:, (?:caput|parágrafo único|§§ ?\d+º? e \d+º?|§ ?\d+º?|incisos? ' + ROM + r'(?:(?:, | e | ou )' + ROM + r')*|alíneas? [a-z](?: e [a-z](?![a-zà-ú]))?)'

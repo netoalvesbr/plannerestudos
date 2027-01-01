@@ -8,8 +8,12 @@
 //     de API (a própria documentação deles pede isso).
 //  2. Nada do que chega no aviso é levado a sério sobre dinheiro. O aviso diz "olhe a
 //     cobrança tal"; quem responde se ela foi paga é a API do Asaas, consultada aqui.
-//  3. O mesmo aviso pode chegar duas vezes. Por isso gravamos o id do evento como chave
-//     primária em "pagamentos": se já estiver lá, não fazemos nada de novo.
+//  3. O mesmo aviso pode chegar duas vezes, e também pode falhar no meio. Por isso o id do
+//     evento só entra em "pagamentos" DEPOIS que o acesso foi liberado: se algo falhar antes,
+//     o Asaas manda de novo e o aviso é processado outra vez. Repetir não faz mal, porque a
+//     data do plano é calculada pela cobrança e nunca anda para trás.
+//  4. A conta do Asaas é usada por mais de um site. Aviso que não é de uma conta do EstudaAí
+//     é ignorado e não fica guardado aqui.
 //
 // Cancelamento NÃO corta o acesso na hora: quem pagou o mês tem direito ao mês, como está
 // nos Termos de Uso. A data gravada em "planos" expira sozinha.
@@ -44,10 +48,11 @@ function tokenConfere(req) {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
-async function asaas(caminho) {
+async function asaas(caminho, opcional = false) {
   const r = await fetch(`${baseAsaas()}${caminho}`, {
     headers: { accept: 'application/json', access_token: env('ASAAS_API_KEY') },
   });
+  if (r.status === 404 && opcional) return null;
   if (!r.ok) throw new Error(`Asaas respondeu ${r.status} em ${caminho}`);
   return r.json();
 }
@@ -64,57 +69,79 @@ async function supa(caminho, opcoes = {}) {
   });
 }
 
-// Registra o aviso. Devolve false se esse evento já tinha sido processado antes.
-async function registrarEvento(dados) {
-  const r = await supa('pagamentos', {
-    method: 'POST',
-    headers: { Prefer: 'return=minimal' },
-    body: JSON.stringify(dados),
-  });
-  if (r.status === 409) return false; // chave primária repetida = aviso duplicado
+async function exigirOk(r) {
   if (!r.ok) throw new Error(`Supabase respondeu ${r.status}: ${await r.text()}`);
-  return true;
+  return r;
 }
 
-async function salvarPlano(userId, ate, obs) {
-  const r = await supa('planos?on_conflict=user_id', {
+// Já liberamos o acesso por causa deste aviso? (sem user_id, ele foi gravado mas não concluído)
+async function jaProcessado(eventoId) {
+  const r = await exigirOk(await supa(`pagamentos?evento_id=eq.${encodeURIComponent(eventoId)}&select=user_id`));
+  return !!(await r.json())[0]?.user_id;
+}
+
+async function registrarEvento(dados) {
+  await exigirOk(await supa('pagamentos?on_conflict=evento_id', {
     method: 'POST',
     headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
-    body: JSON.stringify({
-      user_id: userId,
-      plano: 'mensal',
-      ate,
-      obs,
-      atualizado_em: new Date().toISOString(),
-    }),
-  });
-  if (!r.ok) throw new Error(`Supabase respondeu ${r.status}: ${await r.text()}`);
+    body: JSON.stringify(dados),
+  }));
+}
+
+// Nunca encurta o que a pessoa já tem (aviso atrasado, liberação feita à mão pelo administrador).
+async function salvarPlano(userId, ate, obs) {
+  const r = await exigirOk(await supa(`planos?user_id=eq.${userId}&select=plano,ate`));
+  const atual = (await r.json())[0];
+  if (atual?.plano === 'ilimitado' || (atual?.plano === 'mensal' && (!atual.ate || new Date(atual.ate) >= new Date(ate)))) return atual.ate;
+  await exigirOk(await supa('planos?on_conflict=user_id', {
+    method: 'POST',
+    headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+    body: JSON.stringify({ user_id: userId, plano: 'mensal', ate, obs, atualizado_em: new Date().toISOString() }),
+  }));
+  return ate;
 }
 
 async function salvarAssinatura(userId, campos) {
-  await supa('assinaturas?on_conflict=user_id', {
+  await exigirOk(await supa('assinaturas?on_conflict=user_id', {
     method: 'POST',
     headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
     body: JSON.stringify({ user_id: userId, ...campos, atualizado_em: new Date().toISOString() }),
+  }));
+}
+
+// O id que veio no aviso é mesmo de uma conta do EstudaAí? (outro site pode usar ids parecidos)
+async function contaExiste(userId) {
+  if (!UUID.test(userId)) return false;
+  const r = await fetch(`${env('SUPABASE_URL')}/auth/v1/admin/users/${userId}`, {
+    headers: { apikey: env('SUPABASE_SERVICE_ROLE_KEY'), Authorization: `Bearer ${env('SUPABASE_SERVICE_ROLE_KEY')}` },
   });
+  if (r.status === 404) return false;
+  await exigirOk(r);
+  return true;
 }
 
-// Quando o aviso não traz o id da pessoa, procuramos pela assinatura ou pelo checkout
-// que guardamos na hora em que ela clicou em "Assinar agora".
-async function donoDe({ assinaturaId, checkoutId }) {
-  const campo = assinaturaId ? 'assinatura_id' : 'checkout_id';
-  const valor = assinaturaId || checkoutId;
+async function donoPor(campo, valor) {
   if (!valor) return '';
-  const r = await supa(`assinaturas?${campo}=eq.${encodeURIComponent(valor)}&select=user_id`);
-  if (!r.ok) return '';
-  const linhas = await r.json().catch(() => []);
-  return linhas[0]?.user_id || '';
+  const r = await exigirOk(await supa(`assinaturas?${campo}=eq.${encodeURIComponent(valor)}&select=user_id`));
+  return (await r.json())[0]?.user_id || '';
 }
 
-// Até quando o acesso vale: a próxima cobrança mais a carência.
-function valeAte(proxima) {
-  const base = proxima ? new Date(proxima) : new Date();
-  if (!proxima) base.setMonth(base.getMonth() + 1);
+// Procura o dono por todos os caminhos: o id que mandamos ao criar o checkout, a assinatura
+// já conhecida ou o checkout guardado quando a pessoa clicou em "Assinar agora".
+async function donoDe({ referencia, assinaturaId, checkoutId }) {
+  if (await contaExiste(String(referencia || ''))) return String(referencia);
+  return (await donoPor('assinatura_id', assinaturaId)) || (await donoPor('checkout_id', checkoutId));
+}
+
+// Até quando o acesso vale: a próxima cobrança mais a carência. Sem saber a próxima, um mês
+// depois do pagamento (e não de hoje: o aviso pode chegar dias depois).
+function valeAte(proxima, pagoEm) {
+  const dia = (x) => { const d = x ? new Date(String(x).replace(' ', 'T')) : null; return d && !Number.isNaN(d.getTime()) ? d : null; };
+  let base = dia(proxima);
+  if (!base) {
+    base = dia(pagoEm) || new Date();
+    base.setMonth(base.getMonth() + 1);
+  }
   base.setDate(base.getDate() + DIAS_CARENCIA);
   return base.toISOString();
 }
@@ -137,88 +164,80 @@ export default async function handler(req, res) {
   const checkout = corpo.checkout || null;
   const cobranca = corpo.payment || null;
 
+  const registro = (userId, situacao, assinaturaId) => registrarEvento({
+    evento_id: eventoId,
+    evento,
+    checkout_id: checkout?.id || cobranca?.checkoutSession || null,
+    assinatura_id: assinaturaId || null,
+    cobranca_id: cobranca?.id || null,
+    valor: cobranca?.value ?? checkout?.value ?? null,
+    situacao: situacao || null,
+    dados: corpo,
+    user_id: userId,
+  });
+
   try {
-    const novo = await registrarEvento({
-      evento_id: eventoId,
-      evento,
-      checkout_id: checkout?.id || cobranca?.checkoutSession || null,
-      assinatura_id: cobranca?.subscription || checkout?.subscription?.id || null,
-      cobranca_id: cobranca?.id || null,
-      valor: cobranca?.value ?? checkout?.value ?? null,
-      situacao: cobranca?.status || checkout?.status || null,
-      dados: corpo,
-    });
-    if (!novo) return res.status(200).json({ ok: true, repetido: true });
+    if (await jaProcessado(eventoId)) return res.status(200).json({ ok: true, repetido: true });
 
     // --- checkout pago: é a primeira cobrança, e traz o id da pessoa ---------------------
     if (evento === 'CHECKOUT_PAID') {
-      const userId = String(checkout?.externalReference || '');
-      if (!UUID.test(userId)) {
-        return res.status(200).json({ ok: true, ignorado: 'checkout sem externalReference válido' });
+      const userId = await donoDe({ referencia: checkout?.externalReference, checkoutId: checkout?.id });
+      if (!userId) return res.status(200).json({ ok: true, ignorado: 'checkout que não é do EstudaAí' });
+
+      // libera primeiro; a renovação atualiza a data depois
+      const ate = await salvarPlano(userId, valeAte(null, corpo.dateCreated), `Asaas · checkout ${checkout?.id || ''}`);
+
+      // O aviso do checkout não traz o id da assinatura: ele está na cobrança que o checkout gerou.
+      let assinaturaId = null;
+      if (checkout?.id) {
+        const lista = await asaas(`/v3/payments?checkoutSession=${encodeURIComponent(checkout.id)}&limit=10`);
+        assinaturaId = lista?.data?.find((c) => c.subscription)?.subscription || null;
       }
-      const assinaturaId = checkout?.subscription?.id || checkout?.subscription || null;
       await salvarAssinatura(userId, {
         checkout_id: checkout?.id || null,
-        assinatura_id: assinaturaId ? String(assinaturaId) : null,
+        ...(assinaturaId ? { assinatura_id: String(assinaturaId) } : {}),
         situacao: 'ativa',
       });
-      const ate = valeAte(null); // um mês a partir de agora; a renovação atualiza depois
-      await salvarPlano(userId, ate, `Asaas · checkout ${checkout?.id || ''}`);
-      await supa(`pagamentos?evento_id=eq.${encodeURIComponent(eventoId)}`, {
-        method: 'PATCH',
-        headers: { Prefer: 'return=minimal' },
-        body: JSON.stringify({ user_id: userId }),
-      });
+      await registro(userId, checkout?.status, assinaturaId);
       return res.status(200).json({ ok: true, liberado: true, ate });
     }
 
-    // --- cobrança da renovação -----------------------------------------------------------
+    // --- cobrança da assinatura (a primeira e as renovações) -------------------------------
     if (evento.startsWith('PAYMENT_')) {
       if (!cobranca?.id) return res.status(200).json({ ok: true, ignorado: 'aviso sem cobrança' });
 
       // Não acreditamos no aviso: perguntamos ao Asaas como está a cobrança de verdade.
-      const real = await asaas(`/v3/payments/${cobranca.id}`);
+      const real = await asaas(`/v3/payments/${encodeURIComponent(cobranca.id)}`, true);
+      if (!real) return res.status(200).json({ ok: true, ignorado: 'cobrança não existe mais' });
       if (!PAGOU.includes(String(real.status))) {
         return res.status(200).json({ ok: true, liberado: false, situacao: real.status });
       }
 
-      let userId = String(real.externalReference || '');
-      if (!UUID.test(userId)) {
-        userId = await donoDe({
-          assinaturaId: real.subscription ? String(real.subscription) : '',
-          checkoutId: checkout?.id || '',
-        });
-      }
-      if (!UUID.test(userId)) {
-        return res.status(200).json({ ok: true, ignorado: 'não achei de quem é esta cobrança' });
-      }
-
-      // A assinatura diz quando vem a próxima; sem isso, vale um mês.
-      let proxima = null;
-      if (real.subscription) {
-        try {
-          proxima = (await asaas(`/v3/subscriptions/${real.subscription}`))?.nextDueDate || null;
-        } catch {
-          proxima = null; // a assinatura pode ter sido removida; seguimos com um mês
-        }
-      }
-      const ate = valeAte(proxima);
-      await salvarPlano(userId, ate, `Asaas · cobrança ${real.id}`);
-      if (real.subscription) {
-        await salvarAssinatura(userId, { assinatura_id: String(real.subscription), situacao: 'ativa' });
-      }
-      await supa(`pagamentos?evento_id=eq.${encodeURIComponent(eventoId)}`, {
-        method: 'PATCH',
-        headers: { Prefer: 'return=minimal' },
-        body: JSON.stringify({ user_id: userId, situacao: real.status }),
+      // A assinatura diz quando vem a próxima; sem ela (removida), vale um mês do pagamento.
+      const assinaturaId = real.subscription ? String(real.subscription) : '';
+      const assinatura = assinaturaId ? await asaas(`/v3/subscriptions/${encodeURIComponent(assinaturaId)}`, true) : null;
+      const userId = await donoDe({
+        referencia: real.externalReference || assinatura?.externalReference,
+        assinaturaId,
+        checkoutId: real.checkoutSession || assinatura?.checkoutSession,
       });
+      if (!userId) return res.status(200).json({ ok: true, ignorado: 'cobrança que não é do EstudaAí' });
+
+      const ate = await salvarPlano(
+        userId,
+        valeAte(assinatura?.deleted ? null : assinatura?.nextDueDate, real.confirmedDate || real.paymentDate || real.dueDate),
+        `Asaas · cobrança ${real.id}`,
+      );
+      if (assinaturaId) await salvarAssinatura(userId, { assinatura_id: assinaturaId, situacao: 'ativa' });
+      await registro(userId, real.status, assinaturaId);
       return res.status(200).json({ ok: true, liberado: true, ate });
     }
 
-    // Outros eventos (checkout criado, expirado, assinatura alterada) ficam só registrados.
-    return res.status(200).json({ ok: true, registrado: evento });
+    // Outros eventos (checkout criado, expirado, assinatura alterada) não mudam o acesso.
+    return res.status(200).json({ ok: true, ignorado: evento });
   } catch (e) {
     // 500 faz o Asaas tentar de novo mais tarde, que é o que queremos numa falha nossa.
+    console.error('Aviso do Asaas não processado', evento, eventoId, e.message);
     return res.status(500).json({ erro: e.message });
   }
 }

@@ -3,6 +3,7 @@
 // - Sem eles: "modo local" – tudo fica salvo apenas neste navegador.
 // Em ambos os casos, mantém uma cópia local de segurança.
 import { createClient } from '@supabase/supabase-js';
+import { criarSincronia } from './sincronia.js';
 import { ADMIN_EMAILS, SUPABASE_CHAVE_PUBLICA, SUPABASE_URL } from '../data/config.js';
 
 // Na página publicada no Claude (que não acessa outros sites) usa o modo do Claude; nos demais lugares, o Supabase.
@@ -79,14 +80,95 @@ const lsGet = (k, def) => {
 const lsSet = (k, v) => {
   try {
     localStorage.setItem(k, JSON.stringify(v));
+    return true;
   } catch {
-    /* armazenamento indisponível */
+    return false; /* armazenamento indisponível */
   }
 };
 
 let userId = 'local';
 const kResp = () => `estudaai:${userId}:respostas`;
 const kPrefs = () => `estudaai:${userId}:prefs`;
+const kBase = () => `estudaai:${userId}:prefsBase`; // última versão das preferências que a conta confirmou
+
+// ---------- sincronia com a conta ----------
+let sinc = null; // preferências da conta aberta (ver sincronia.js)
+let sincDe = null;
+let semEnviar = new Set(); // respostas que ainda não chegaram à conta
+let ouvintes = { aoReceber: null, aoMudarEstado: null };
+// aoReceber(origem, prefs): chegou algo de outro aparelho; aoMudarEstado(true/false): está tudo salvo na conta?
+export function ouvirSincronia(o) {
+  ouvintes = o;
+  return () => { ouvintes = { aoReceber: null, aoMudarEstado: null }; };
+}
+
+function sincronia() {
+  if (sinc && sincDe === userId) return sinc;
+  const dono = userId;
+  const [chavePrefs, chaveBase] = [kPrefs(), kBase()];
+  const prefs = lsGet(chavePrefs, null);
+  sincDe = dono;
+  semEnviar = new Set();
+  sinc = criarSincronia({
+    async ler() {
+      const { data, error } = await supabase.from('preferencias').select('dados,atualizado').eq('user_id', dono).maybeSingle();
+      if (error) throw error;
+      // sem linha nenhuma só é normal em conta nova; com a sessão vencida o banco também responde vazio
+      if (!data) {
+        const { data: s } = await supabase.auth.getSession();
+        if (s.session?.user?.id !== dono) throw new Error('sessão vencida');
+      }
+      return data && { dados: data.dados, versao: data.atualizado };
+    },
+    async gravar(dados, versao) {
+      const linha = { dados, atualizado: new Date().toISOString() };
+      const q = versao === null
+        ? supabase.from('preferencias').insert({ user_id: dono, ...linha })
+        : supabase.from('preferencias').update(linha).eq('user_id', dono).eq('atualizado', versao);
+      const { data, error } = await q.select('atualizado');
+      if (error?.code === '23505') return null; // outro aparelho criou primeiro
+      if (error) throw error;
+      return data[0]?.atualizado ?? null;
+    },
+    guardar(x) {
+      lsSet(chavePrefs, x.prefs);
+      // sem espaço para a base, é melhor ficar sem ela do que com uma antiga
+      if (!lsSet(chaveBase, { base: x.base, primeira: x.primeira })) localStorage.removeItem(chaveBase);
+    },
+    aoReceber: (origem, novas) => sincDe === dono && ouvintes.aoReceber?.(origem, novas),
+  }, { prefs: prefs || {}, ...(prefs ? lsGet(chaveBase, null) || {} : { base: {} }) });
+  return sinc;
+}
+
+// avisa a tela e, se algo não subiu, tenta de novo sozinho (30 s, depois 1, 2, 4 e 5 min; e ao voltar a internet)
+let espera = 0;
+let relogio = null;
+function conferirEstado() {
+  const ok = !!sinc?.emDia() && !semEnviar.size;
+  ouvintes.aoMudarEstado?.(ok);
+  clearTimeout(relogio);
+  if (ok) espera = 0;
+  else {
+    espera = Math.min(espera ? espera * 2 : 30000, 300000);
+    relogio = setTimeout(enviarPendentes, espera);
+  }
+  return ok;
+}
+export async function enviarPendentes() {
+  if (!supabase || !sinc || sincDe !== userId) return;
+  const dono = userId;
+  const todas = lsGet(kResp(), {});
+  const pares = [...semEnviar].filter((u) => todas[u]).map((u) => [u, todas[u]]);
+  try {
+    for (let i = 0; i < pares.length; i += 500) await enviarRespostas(pares.slice(i, i + 500));
+    pares.forEach(([u]) => semEnviar.delete(u));
+  } catch (e) {
+    console.warn('Respostas ainda não enviadas', e);
+  }
+  await sinc.enviar();
+  if (dono === userId) conferirEstado();
+}
+if (supabase) window.addEventListener('online', () => { espera = 0; enviarPendentes(); });
 
 // ---------- sessão ----------
 export async function obterUsuario() {
@@ -170,7 +252,11 @@ export async function definirNovaSenha(senha) {
 
 export async function sair() {
   if (supabase) await (await import('./avisosAparelho.js')).esquecerAparelho();
-  if (supabase) await supabase.auth.signOut();
+  if (supabase) {
+    if (sinc && !conferirEstado()) await comPrazo(enviarPendentes(), 5000); // última chance antes de sair
+    clearTimeout(relogio);
+    await supabase.auth.signOut();
+  }
   else if (modo === 'claude') return;
   else localStorage.removeItem('estudaai:local:nome');
 }
@@ -206,6 +292,7 @@ export async function carregarDados() {
     }
   }
   if (supabase) {
+    const lidas = sincronia().buscar();
     try {
       // o banco devolve no máximo 1000 linhas por consulta: lê as respostas em páginas
       const lerRespostas = async () => {
@@ -217,20 +304,25 @@ export async function carregarDados() {
           if (data.length < 1000) return todas;
         }
       };
-      const [linhas, p] = await Promise.all([lerRespostas(), supabase.from('preferencias').select('dados').maybeSingle()]);
+      const linhas = await lerRespostas();
       const daConta = {};
       for (const x of linhas) daConta[x.uid] = [x.letra, x.acertou ? 1 : 0, Number(x.ts), x.segundos || 0];
       // mescla: o que estiver só no aparelho (ex.: respondido offline) sobe para a conta
-      const pendentes = Object.entries(respostas).filter(([uid]) => !daConta[uid]);
-      respostas = { ...respostas, ...daConta };
-      for (let i = 0; i < pendentes.length; i += 500) await enviarRespostas(pendentes.slice(i, i + 500));
-      if (!p.error && p.data?.dados) prefs = { ...prefs, ...p.data.dados };
+      const pendentes = Object.entries({ ...lsGet(kResp(), {}), ...respostas }).filter(([uid]) => !daConta[uid]);
+      respostas = { ...respostas, ...Object.fromEntries(pendentes), ...daConta };
       lsSet(kResp(), respostas);
-      lsSet(kPrefs(), prefs);
+      pendentes.forEach(([uid]) => semEnviar.add(uid));
+      for (let i = 0; i < pendentes.length; i += 500) {
+        await enviarRespostas(pendentes.slice(i, i + 500));
+        pendentes.slice(i, i + 500).forEach(([uid]) => semEnviar.delete(uid));
+      }
     } catch (e) {
       console.warn('Falha ao carregar da conta', e);
       somenteLocal = true;
     }
+    if (!(await lidas)) somenteLocal = true;
+    prefs = sinc.atuais();
+    conferirEstado();
   }
   return { respostas, prefs, somenteLocal };
 }
@@ -258,24 +350,21 @@ export async function salvarResposta(respostas, uid) {
     return true;
   } catch (e) {
     console.warn('Resposta salva só localmente', e);
+    semEnviar.add(uid);
+    conferirEstado();
     return false;
   }
 }
 
 export async function salvarPrefs(prefs) {
+  if (supabase) {
+    const ok = await sincronia().salvar(prefs);
+    conferirEstado();
+    return ok;
+  }
   lsSet(kPrefs(), prefs);
   if (modo === 'claude') return gravar('prefs', { p: prefs });
-  if (!supabase) return false;
-  try {
-    const { error } = await supabase
-      .from('preferencias')
-      .upsert({ user_id: userId, dados: prefs, atualizado: new Date().toISOString() });
-    if (error) throw error;
-    return true;
-  } catch (e) {
-    console.warn('Preferências salvas só localmente', e);
-    return false;
-  }
+  return false;
 }
 
 export async function zerarRespostas(respostas, uids) {

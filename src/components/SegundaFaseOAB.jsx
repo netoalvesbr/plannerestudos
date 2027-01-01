@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { registrarTentativaOAB } from '../lib/oab2.js';
+import { buscarTreinosOAB } from '../lib/treinosOAB.js';
 import { fontesDe } from '../lib/fontesOAB.js';
 import { SoNoCompleto } from './Planos.jsx';
 import { TREINOS_OAB_GRATIS } from '../data/planos.js';
@@ -153,12 +154,14 @@ export default function SegundaFaseOAB({ ctx }) {
   const [D, setD] = useState(null);
   const [cat, setCat] = useState(null);
   const [erro, setErro] = useState(null);
+  const [vez, setVez] = useState(0);
   useEffect(() => {
     let vivo = true;
-    fetch('/dados/oab2fase-treinos.json').then((r) => r.json()).then((j) => vivo && setD(j)).catch(() => vivo && setErro('Não foi possível carregar os treinos. Recarregue a página.'));
+    setErro(null);
+    buscarTreinosOAB().then((j) => vivo && setD(j)).catch((e) => vivo && setErro(e.message));
     fetch('/dados/oab2-pedidos.json').then((r) => r.json()).then((j) => vivo && setCat(j)).catch(() => {});
     return () => { vivo = false; };
-  }, []);
+  }, [ctx.acesso.completo, vez]); // assinou com a tela aberta: busca de novo, agora com todos
 
   const E = ctx.prefs.oab2 || {};
   const cur = E.cur || 1;
@@ -175,7 +178,7 @@ export default function SegundaFaseOAB({ ctx }) {
 
   const feito = (n) => !!E.t?.[n]?.fim;
   // plano gratuito: os primeiros treinos; o que a pessoa já tinha começado continua aberto
-  const aberto = (n) => ctx.acesso.completo || n <= TREINOS_OAB_GRATIS || temResposta(E.t?.[n]);
+  const aberto = (n) => !D?.[n - 1]?.trancado && (ctx.acesso.completo || n <= TREINOS_OAB_GRATIS || temResposta(E.t?.[n]));
   const salvos = salvosDe(E);
   const idAtual = s.sid || 'a' + cur;
   const copia = salvos.find((x) => x.id === idAtual && x.n === cur);
@@ -209,7 +212,7 @@ export default function SegundaFaseOAB({ ctx }) {
     return { feitos: feitos.length, media };
   }, [D, E.t]);
 
-  if (erro) return <p className="aviso">{erro}</p>;
+  if (erro) return <div className="aviso" role="alert"><p>{erro}</p><button className="btn peq" onClick={() => setVez(vez + 1)}>Tentar de novo</button></div>;
   if (!D) return <p className="centro">Carregando os 70 treinos…</p>;
 
   const proximo = () => D.find((x) => x.n > cur && !feito(x.n)) || D.find((x) => !feito(x.n) && x.n !== cur) || null;

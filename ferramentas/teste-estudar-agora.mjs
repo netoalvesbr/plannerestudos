@@ -52,3 +52,15 @@ assert.equal(emTrechos(longo).join(' '), longo);
 const fila = filaDaAula([{ titulo: '1. Regra', itens: ['Texto.', { tipo: 'pergunta', titulo: '', linhas: ['Pode?', '---', 'Sim.'] }] }], { pergunta: 'Pergunta' });
 assert.deepEqual(fila.map((f) => f.texto), ['Regra.', 'Texto.', 'Pergunta.', 'Pode?', 'Resposta.', 'Sim.']);
 console.log('✓ estudar agora');
+
+// aulas da plataforma: índice igual ao arquivo, caixas fechadas e um resumo em cada uma
+const { AULAS_BASE } = await import('../src/data/estudos/index.js');
+for (const a of AULAS_BASE) {
+  const x = (await a.carregar()).default;
+  assert.deepEqual([x.id, x.materia, x.topico], [a.id, a.materia, a.topico]);
+  assert.equal(resumoDaAula(x.conteudo).length, 1, a.id);
+  assert.equal((x.conteudo.match(/^:::\w/gm) || []).length, (x.conteudo.match(/^:::$/gm) || []).length, a.id);
+  const bloco = { disciplina: a.materia, tema: a.topico, itens: [a.topico] };
+  assert.equal(aulasDaSessao(AULAS_BASE, bloco)[0].id, a.id);
+}
+console.log(`✓ ${AULAS_BASE.length} aulas prontas`);

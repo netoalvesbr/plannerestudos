@@ -48,5 +48,10 @@
       "path": "/api/enviar-avisos",
       "schedule": "0 12 * * *"
     }
-  ]
+  ],
+  "functions": {
+    "api/oab-treinos.js": {
+      "includeFiles": "conteudo/oab2fase-treinos.json"
+    }
+  }
 }
